@@ -26,6 +26,31 @@ class Destination(models.Model):
         null=True
     )
     is_featured = models.BooleanField(default=False)
+
+    # Travel information shown on the destination and package pages.
+    best_season = models.CharField(
+        max_length=100,
+        blank=True,
+        help_text="For example: March to May, October to November."
+    )
+    altitude_m = models.PositiveIntegerField(
+        blank=True,
+        null=True,
+        help_text="Approximate altitude in metres."
+    )
+    permit_info = models.TextField(
+        blank=True,
+        help_text="Permits needed (for example Inner Line Permit) and how they are arranged."
+    )
+    how_to_reach = models.TextField(
+        blank=True,
+        help_text="How travellers reach the start point (nearest airport, railway station)."
+    )
+    safety_notes = models.TextField(
+        blank=True,
+        help_text="Altitude, weather, road and health advice."
+    )
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

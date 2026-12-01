@@ -4,7 +4,7 @@ import uuid
 from django.db import models
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
-from django.core.validators import MinValueValidator
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.utils import timezone
 
 from apps.destinations.models import Destination
@@ -39,6 +39,12 @@ class TravelPackage(models.Model):
     PUBLICATION_STATUS_CHOICES = [
         ("draft", "Draft"),
         ("published", "Published"),
+    ]
+
+    DIFFICULTY_CHOICES = [
+        ("easy", "Easy"),
+        ("moderate", "Moderate"),
+        ("challenging", "Challenging"),
     ]
 
     name = models.CharField(max_length=200)
@@ -111,6 +117,67 @@ class TravelPackage(models.Model):
         null=True
     )
 
+    # ----- Package content shown on the package page -----
+    highlights = models.TextField(
+        blank=True,
+        help_text="Key highlights, one per line."
+    )
+    inclusions = models.TextField(
+        blank=True,
+        help_text="What is included, one item per line."
+    )
+    exclusions = models.TextField(
+        blank=True,
+        help_text="What is not included, one item per line."
+    )
+    difficulty = models.CharField(
+        max_length=20,
+        choices=DIFFICULTY_CHOICES,
+        blank=True
+    )
+
+    # ----- Booking rules -----
+    booking_cutoff_days = models.PositiveIntegerField(
+        default=15,
+        help_text="Bookings close this many days before departure."
+    )
+    min_travellers = models.PositiveIntegerField(
+        default=1,
+        validators=[MinValueValidator(1)],
+        help_text="Minimum travellers needed for a group departure to run."
+    )
+    min_age = models.PositiveIntegerField(
+        blank=True,
+        null=True,
+        help_text="Youngest allowed traveller (leave empty for no limit)."
+    )
+    max_age = models.PositiveIntegerField(
+        blank=True,
+        null=True,
+        help_text="Oldest allowed traveller (leave empty for no limit)."
+    )
+    students_per_teacher = models.PositiveIntegerField(
+        default=10,
+        validators=[MinValueValidator(1)],
+        help_text="Student trips: one teacher is required for every this many students."
+    )
+    refund_percent = models.PositiveSmallIntegerField(
+        default=100,
+        validators=[MaxValueValidator(100)],
+        help_text="Refund percentage when a customer cancels before the deadline."
+    )
+
+    # ----- Icebreaker meetup (stranger trips) -----
+    icebreaker_enabled = models.BooleanField(
+        default=False,
+        help_text="Stranger trips only: highlight the icebreaker meetup."
+    )
+    icebreaker_minutes = models.PositiveIntegerField(
+        default=30,
+        validators=[MinValueValidator(5)],
+        help_text="Length of the icebreaker meetup in minutes."
+    )
+
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -137,6 +204,25 @@ class TravelPackage(models.Model):
         ):
             raise ValidationError({
                 "duration_nights": "Nights must be fewer than days."
+            })
+
+        if (
+            self.min_age is not None
+            and self.max_age is not None
+            and self.min_age > self.max_age
+        ):
+            raise ValidationError({
+                "min_age": "Minimum age cannot be higher than maximum age."
+            })
+
+        if self.icebreaker_enabled and not (
+            self.trip_mode == "group" and self.group_type == "open_group"
+        ):
+            raise ValidationError({
+                "icebreaker_enabled": (
+                    "The icebreaker meetup is only for stranger "
+                    "(open group) trips."
+                )
             })
 
     def save(self, *args, **kwargs):
@@ -172,6 +258,15 @@ class GroupSize(models.Model):
 
 
 class PackageDay(models.Model):
+
+    STAY_TYPE_CHOICES = [
+        ("homestay", "Homestay"),
+        ("hotel", "Hotel"),
+        ("guesthouse", "Guesthouse"),
+        ("camp", "Camp"),
+        ("none", "No overnight stay"),
+    ]
+
     package = models.ForeignKey(
         TravelPackage,
         on_delete=models.CASCADE,
@@ -185,6 +280,48 @@ class PackageDay(models.Model):
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True)
     activities = models.TextField(blank=True)
+
+    # ----- Day details -----
+    overnight_place = models.CharField(
+        max_length=150,
+        blank=True,
+        help_text="Where travellers sleep this night."
+    )
+    stay_type = models.CharField(
+        max_length=20,
+        choices=STAY_TYPE_CHOICES,
+        blank=True
+    )
+    breakfast_included = models.BooleanField(default=False)
+    lunch_included = models.BooleanField(default=False)
+    dinner_included = models.BooleanField(default=False)
+    route = models.CharField(
+        max_length=200,
+        blank=True,
+        help_text="For example: Dirang to Tawang."
+    )
+    distance_km = models.PositiveIntegerField(
+        blank=True,
+        null=True
+    )
+    drive_hours = models.DecimalField(
+        max_digits=4,
+        decimal_places=1,
+        blank=True,
+        null=True,
+        validators=[MinValueValidator(Decimal("0"))],
+        help_text="Approximate driving time in hours."
+    )
+    altitude_m = models.PositiveIntegerField(
+        blank=True,
+        null=True,
+        help_text="Altitude at the overnight stay, in metres."
+    )
+    image = models.ImageField(
+        upload_to="itinerary/",
+        blank=True,
+        null=True
+    )
 
     class Meta:
         ordering = ["day_number"]
@@ -264,6 +401,21 @@ class PackageDeparture(models.Model):
         choices=AVAILABILITY_CHOICES,
         default="available"
     )
+
+    # ----- Meeting details -----
+    pickup_time = models.TimeField(
+        blank=True,
+        null=True,
+        help_text="Time travellers are picked up on the first day."
+    )
+    icebreaker_venue = models.CharField(
+        max_length=200,
+        blank=True,
+        help_text="Where the icebreaker meetup happens (if the package has one)."
+    )
+
+    # Filled in when a manager cancels the departure.
+    cancellation_reason = models.TextField(blank=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
 

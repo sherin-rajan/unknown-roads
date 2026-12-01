@@ -32,6 +32,16 @@ class PackageDaySerializer(serializers.ModelSerializer):
             "title",
             "description",
             "activities",
+            "overnight_place",
+            "stay_type",
+            "breakfast_included",
+            "lunch_included",
+            "dinner_included",
+            "route",
+            "distance_km",
+            "drive_hours",
+            "altitude_m",
+            "image",
         ]
 
 
@@ -53,6 +63,8 @@ class PackageDepartureSerializer(serializers.ModelSerializer):
             "total_seats",
             "available_seats",
             "availability_status",
+            "pickup_time",
+            "icebreaker_venue",
         ]
 
 
@@ -78,6 +90,8 @@ class TravelPackageListSerializer(serializers.ModelSerializer):
             "status",
             "publication_status",
             "cover_image",
+            "difficulty",
+            "icebreaker_enabled",
         ]
 
 
@@ -88,13 +102,37 @@ class TravelPackageDetailSerializer(TravelPackageListSerializer):
         read_only=True,
     )
     departures = serializers.SerializerMethodField()
+    destination_info = serializers.SerializerMethodField()
 
     class Meta(TravelPackageListSerializer.Meta):
         fields = TravelPackageListSerializer.Meta.fields + [
             "description",
+            "highlights",
+            "inclusions",
+            "exclusions",
+            "cancellation_days_before",
+            "refund_percent",
+            "booking_cutoff_days",
+            "min_travellers",
+            "min_age",
+            "max_age",
+            "students_per_teacher",
+            "icebreaker_minutes",
+            "destination_info",
             "itinerary",
             "departures",
         ]
+
+    def get_destination_info(self, obj):
+        destination = obj.main_destination
+
+        return {
+            "best_season": destination.best_season,
+            "altitude_m": destination.altitude_m,
+            "permit_info": destination.permit_info,
+            "how_to_reach": destination.how_to_reach,
+            "safety_notes": destination.safety_notes,
+        }
 
     def get_departures(self, obj):
         departures = obj.departures.all().order_by("start_date")
@@ -131,6 +169,18 @@ class ManagerTravelPackageSerializer(serializers.ModelSerializer):
             "status",
             "publication_status",
             "cover_image",
+            "highlights",
+            "inclusions",
+            "exclusions",
+            "difficulty",
+            "booking_cutoff_days",
+            "min_travellers",
+            "min_age",
+            "max_age",
+            "students_per_teacher",
+            "refund_percent",
+            "icebreaker_enabled",
+            "icebreaker_minutes",
             "created_at",
             "updated_at",
         ]
@@ -146,6 +196,16 @@ class ManagerPackageDaySerializer(serializers.ModelSerializer):
             "title",
             "description",
             "activities",
+            "overnight_place",
+            "stay_type",
+            "breakfast_included",
+            "lunch_included",
+            "dinner_included",
+            "route",
+            "distance_km",
+            "drive_hours",
+            "altitude_m",
+            "image",
         ]
         read_only_fields = ["id"]
 
@@ -191,6 +251,9 @@ class ManagerPackageDepartureSerializer(serializers.ModelSerializer):
             "total_seats",
             "available_seats",
             "availability_status",
+            "pickup_time",
+            "icebreaker_venue",
+            "cancellation_reason",
         ]
         read_only_fields = [
             "id",
