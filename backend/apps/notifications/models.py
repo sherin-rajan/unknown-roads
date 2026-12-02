@@ -6,6 +6,7 @@ class Notification(models.Model):
 
     NOTIFICATION_TYPES = [
         ("new_booking", "New Booking"),
+        ("booking_awaiting_payment", "Booking Awaiting Payment"),
         ("booking_confirmed", "Booking Confirmed"),
         ("booking_rejected", "Booking Rejected"),
         ("booking_cancelled", "Booking Cancelled"),

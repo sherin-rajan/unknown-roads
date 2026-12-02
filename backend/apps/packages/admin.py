@@ -10,6 +10,8 @@ from .models import (
     PackageBooking,
     BookingTraveller,
     BookingStatusHistory,
+    PrivateOption,
+    StartPoint,
 )
 
 
@@ -54,6 +56,18 @@ class PackageDayAdmin(admin.ModelAdmin):
     ordering = ("package", "day_number")
 
 
+@admin.register(StartPoint)
+class StartPointAdmin(admin.ModelAdmin):
+    list_display = ("id", "name", "city", "state", "point_type", "code", "is_active")
+    list_filter = ("point_type", "is_active")
+    search_fields = ("name", "city", "code")
+
+
+class PrivateOptionInline(admin.TabularInline):
+    model = PrivateOption
+    extra = 0
+
+
 @admin.register(PackageDeparture)
 class PackageDepartureAdmin(admin.ModelAdmin):
     list_display = (
@@ -70,6 +84,7 @@ class PackageDepartureAdmin(admin.ModelAdmin):
     list_filter = ("availability_status", "group_size")
     search_fields = ("package__name",)
     ordering = ("start_date",)
+    inlines = [PrivateOptionInline]
 
 
 @admin.register(PackageEnquiry)

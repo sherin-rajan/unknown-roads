@@ -21,7 +21,11 @@ from .views import (
     ManagerPackageBookingListView,
     ManagerPackageBookingDetailView,
     ManagerPackageBookingStatusUpdateView,
-    CustomerPackageBookingCancelView
+    CustomerPackageBookingCancelView,
+    ManagerStartPointListCreateView,
+    ManagerStartPointDetailView,
+    ManagerPrivateOptionListCreateView,
+    ManagerPrivateOptionDetailView,
 )
 
 urlpatterns = [
@@ -72,6 +76,26 @@ urlpatterns = [
         "manager/<int:package_id>/departures/<int:departure_id>/",
         ManagerPackageDepartureDetailView.as_view(),
         name="manager-package-departure-detail",
+    ),
+    path(
+        "manager/start-points/",
+        ManagerStartPointListCreateView.as_view(),
+        name="manager-start-point-list-create",
+    ),
+    path(
+        "manager/start-points/<int:pk>/",
+        ManagerStartPointDetailView.as_view(),
+        name="manager-start-point-detail",
+    ),
+    path(
+        "manager/<int:package_id>/departures/<int:departure_id>/options/",
+        ManagerPrivateOptionListCreateView.as_view(),
+        name="manager-private-option-list-create",
+    ),
+    path(
+        "manager/<int:package_id>/departures/<int:departure_id>/options/<int:option_id>/",
+        ManagerPrivateOptionDetailView.as_view(),
+        name="manager-private-option-detail",
     ),
     path(
     "group-sizes/",

@@ -11,15 +11,17 @@ from apps.packages.models import (
 
 
 class Command(BaseCommand):
-    help = "Expire overdue pending group bookings and release reserved seats."
+    help = (
+        "Expire bookings whose approval or payment window has ended "
+        "and release any reserved group seats."
+    )
 
     def handle(self, *args, **options):
         now = timezone.now()
 
         expired_booking_ids = list(
             PackageBooking.objects.filter(
-                booking_status="pending",
-                package__trip_mode="group",
+                booking_status__in=["pending", "awaiting_payment"],
                 reservation_expires_at__isnull=False,
                 reservation_expires_at__lte=now,
             ).values_list("id", flat=True)
@@ -41,8 +43,7 @@ class Command(BaseCommand):
 
                 # Recheck because another request may have changed it.
                 if (
-                    booking.booking_status != "pending"
-                    or booking.package.trip_mode != "group"
+                    booking.booking_status not in ["pending", "awaiting_payment"]
                     or booking.reservation_expires_at is None
                     or booking.reservation_expires_at > timezone.now()
                 ):
@@ -59,7 +60,10 @@ class Command(BaseCommand):
                 booking.save(update_fields=["booking_status", "updated_at"])
 
                 # Release seats unless the departure itself was cancelled.
-                if departure.availability_status != "cancelled":
+                if (
+                    booking.package.trip_mode == "group"
+                    and departure.availability_status != "cancelled"
+                ):
                     departure.available_seats = min(
                         departure.total_seats,
                         departure.available_seats
@@ -92,7 +96,11 @@ class Command(BaseCommand):
                     title="Booking expired",
                     message=(
                         f"Your booking for {booking.package.name} expired "
-                        "because the reservation period ended."
+                        + (
+                            "because the payment was not completed in time."
+                            if old_status == "awaiting_payment"
+                            else "because the reservation period ended."
+                        )
                     ),
                     notification_type="booking_expired",
                 )

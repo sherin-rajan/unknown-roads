@@ -1,3 +1,7 @@
+from datetime import timedelta
+
+from django.db.models import ProtectedError
+from django.utils import timezone
 from rest_framework import generics
 from rest_framework.permissions import AllowAny
 from accounts.permissions import IsManager, IsCustomer
@@ -12,7 +16,9 @@ from .models import (TravelPackage,
                      GroupSize, 
                      PackageEnquiry, 
                      PackageBooking,
-                     BookingStatusHistory)
+                     BookingStatusHistory,
+                     PrivateOption,
+                     StartPoint)
 from apps.notifications.services import (
     create_notification,
     notify_managers,
@@ -32,8 +38,13 @@ from .serializers import (
     CustomerPackageBookingListSerializer,
     ManagerPackageBookingSerializer,
     ManagerPackageBookingStatusSerializer,
-    CustomerPackageBookingCancelSerializer
+    CustomerPackageBookingCancelSerializer,
+    ManagerPrivateOptionSerializer,
+    StartPointSerializer,
 )
+
+# How long a customer has to pay after the manager approves a booking.
+PAYMENT_WINDOW = timedelta(hours=24)
 
 
 class PackageCategoryListView(generics.ListAPIView):
@@ -181,6 +192,90 @@ class ManagerPackageDepartureDetailView(generics.RetrieveUpdateDestroyAPIView):
         context["package"] = self.get_package()
         return context
 
+class ManagerStartPointListCreateView(generics.ListCreateAPIView):
+    permission_classes = [IsManager]
+    serializer_class = StartPointSerializer
+    queryset = StartPoint.objects.all()
+
+
+class ManagerStartPointDetailView(generics.RetrieveUpdateDestroyAPIView):
+    permission_classes = [IsManager]
+    serializer_class = StartPointSerializer
+    queryset = StartPoint.objects.all()
+
+    def destroy(self, request, *args, **kwargs):
+        try:
+            return super().destroy(request, *args, **kwargs)
+        except ProtectedError:
+            return Response(
+                {
+                    "detail": (
+                        "This start point is used by a package. "
+                        "Mark it inactive instead of deleting it."
+                    )
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+
+class ManagerPrivateOptionListCreateView(generics.ListCreateAPIView):
+    permission_classes = [IsManager]
+    serializer_class = ManagerPrivateOptionSerializer
+
+    def get_departure(self):
+        return generics.get_object_or_404(
+            PackageDeparture,
+            pk=self.kwargs["departure_id"],
+            package_id=self.kwargs["package_id"],
+        )
+
+    def get_queryset(self):
+        return PrivateOption.objects.filter(departure=self.get_departure())
+
+    def get_serializer_context(self):
+        context = super().get_serializer_context()
+        context["departure"] = self.get_departure()
+        return context
+
+    def perform_create(self, serializer):
+        serializer.save(departure=self.get_departure())
+
+
+class ManagerPrivateOptionDetailView(generics.RetrieveUpdateDestroyAPIView):
+    permission_classes = [IsManager]
+    serializer_class = ManagerPrivateOptionSerializer
+    lookup_url_kwarg = "option_id"
+
+    def destroy(self, request, *args, **kwargs):
+        try:
+            return super().destroy(request, *args, **kwargs)
+        except ProtectedError:
+            return Response(
+                {
+                    "detail": (
+                        "This option has bookings. "
+                        "Mark it inactive instead of deleting it."
+                    )
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+    def get_departure(self):
+        return generics.get_object_or_404(
+            PackageDeparture,
+            pk=self.kwargs["departure_id"],
+            package_id=self.kwargs["package_id"],
+        )
+
+    def get_queryset(self):
+        return PrivateOption.objects.filter(departure=self.get_departure())
+
+    def get_serializer_context(self):
+        context = super().get_serializer_context()
+        context["departure"] = self.get_departure()
+        return context
+
+
 class GroupSizeListView(generics.ListAPIView):
     queryset = GroupSize.objects.all().order_by("capacity")
     serializer_class = GroupSizeSerializer
@@ -310,6 +405,13 @@ class ManagerPackageBookingStatusUpdateView(generics.UpdateAPIView):
 
         serializer.save()
 
+        # Approved bookings must be paid for within the payment window.
+        if new_status == "awaiting_payment":
+            booking.reservation_expires_at = timezone.now() + PAYMENT_WINDOW
+            PackageBooking.objects.filter(pk=booking.pk).update(
+                reservation_expires_at=booking.reservation_expires_at
+            )
+
         # Release reserved seats for rejected or cancelled group bookings.
         if (
             booking.package.trip_mode == "group"
@@ -340,6 +442,11 @@ class ManagerPackageBookingStatusUpdateView(generics.UpdateAPIView):
             note="Booking status updated by manager."
         )
         notification_details = {
+            "awaiting_payment": (
+                "Booking approved - payment required",
+                f"Your booking for {booking.package.name} has been approved. "
+                "Please complete the payment within 24 hours.",
+            ),
             "confirmed": (
                 "Booking confirmed",
                 f"Your booking for {booking.package.name} has been confirmed.",

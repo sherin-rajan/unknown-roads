@@ -18,6 +18,43 @@ class PackageCategory(models.Model):
         return self.name
 
 
+class StartPoint(models.Model):
+    """A place where trips begin or end, such as a gateway airport or station."""
+
+    TYPE_CHOICES = [
+        ("airport", "Airport"),
+        ("railway", "Railway station"),
+        ("bus", "Bus station"),
+        ("city", "City meeting point"),
+    ]
+
+    name = models.CharField(max_length=150)
+    city = models.CharField(max_length=100)
+    state = models.CharField(max_length=100, blank=True)
+    point_type = models.CharField(
+        max_length=20,
+        choices=TYPE_CHOICES,
+        default="city"
+    )
+    code = models.CharField(
+        max_length=10,
+        blank=True,
+        help_text="Airport or station code, for example GAU."
+    )
+    notes = models.TextField(
+        blank=True,
+        help_text="Meeting instructions and landmarks."
+    )
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["city", "name"]
+
+    def __str__(self):
+        return f"{self.name} ({self.city})"
+
+
 class TravelPackage(models.Model):
 
     TRIP_MODE_CHOICES = [
@@ -113,6 +150,22 @@ class TravelPackage(models.Model):
 
     cover_image = models.ImageField(
         upload_to="packages/",
+        blank=True,
+        null=True
+    )
+
+    # ----- Where the trip starts and ends -----
+    start_point = models.ForeignKey(
+        "StartPoint",
+        on_delete=models.PROTECT,
+        related_name="starting_packages",
+        blank=True,
+        null=True
+    )
+    end_point = models.ForeignKey(
+        "StartPoint",
+        on_delete=models.PROTECT,
+        related_name="ending_packages",
         blank=True,
         null=True
     )
@@ -486,6 +539,96 @@ class PackageDeparture(models.Model):
         return f"{self.package.name} - {self.start_date}"
 
 
+class PrivateOption(models.Model):
+    """
+    One way of booking a private departure: a traveller type with a vehicle,
+    its own price and its own limit on how many bookings it accepts.
+    """
+
+    TRAVELLER_TYPE_CHOICES = [
+        ("solo", "Solo"),
+        ("couple", "Couple"),
+        ("family", "Family"),
+    ]
+
+    VEHICLE_CHOICES = [
+        ("two_wheeler", "Two-wheeler"),
+        ("auto", "Auto"),
+        ("car", "Car"),
+    ]
+
+    PRICE_BASIS_CHOICES = [
+        ("per_booking", "Per booking"),
+        ("per_person", "Per person"),
+    ]
+
+    departure = models.ForeignKey(
+        PackageDeparture,
+        on_delete=models.CASCADE,
+        related_name="private_options"
+    )
+    traveller_type = models.CharField(
+        max_length=20,
+        choices=TRAVELLER_TYPE_CHOICES
+    )
+    vehicle = models.CharField(
+        max_length=20,
+        choices=VEHICLE_CHOICES
+    )
+    max_bookings = models.PositiveIntegerField(
+        validators=[MinValueValidator(1)],
+        help_text="How many bookings this option accepts for the departure."
+    )
+    price = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        validators=[MinValueValidator(Decimal("0.01"))]
+    )
+    price_basis = models.CharField(
+        max_length=20,
+        choices=PRICE_BASIS_CHOICES,
+        default="per_booking",
+        help_text="Solo and couple prices are per booking. Family can be per person."
+    )
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["traveller_type", "vehicle"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["departure", "traveller_type", "vehicle"],
+                name="unique_private_option_per_departure"
+            )
+        ]
+
+    def clean(self):
+        super().clean()
+
+        if self.departure_id and self.departure.package.trip_mode != "private":
+            raise ValidationError({
+                "departure": "Private options can only be added to private departures."
+            })
+
+        if (
+            self.traveller_type in ("solo", "couple")
+            and self.price_basis != "per_booking"
+        ):
+            raise ValidationError({
+                "price_basis": "Solo and couple prices must be per booking."
+            })
+
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return (
+            f"{self.get_traveller_type_display()} - "
+            f"{self.get_vehicle_display()} ({self.departure})"
+        )
+
+
 class PackageEnquiry(models.Model):
 
     STATUS_CHOICES = [
@@ -537,12 +680,16 @@ class PackageBooking(models.Model):
 
     BOOKING_STATUS_CHOICES = [
         ("pending", "Pending"),
+        ("awaiting_payment", "Awaiting payment"),
         ("confirmed", "Confirmed"),
         ("rejected", "Rejected"),
         ("cancelled", "Cancelled"),
         ("completed", "Completed"),
         ("expired", "Expired"),
     ]
+
+    # Statuses that hold a seat (group) or a private option slot.
+    SLOT_HOLDING_STATUSES = ["pending", "awaiting_payment", "confirmed"]
 
     booking_reference = models.UUIDField(
         default=uuid.uuid4,
@@ -572,6 +719,25 @@ class PackageBooking(models.Model):
     traveller_type = models.CharField(
         max_length=20,
         choices=TRAVELLER_TYPE_CHOICES,
+        blank=True
+    )
+
+    # Only used for Private bookings made through a private option.
+    private_option = models.ForeignKey(
+        PrivateOption,
+        on_delete=models.PROTECT,
+        related_name="bookings",
+        blank=True,
+        null=True
+    )
+    vehicle = models.CharField(
+        max_length=20,
+        choices=PrivateOption.VEHICLE_CHOICES,
+        blank=True
+    )
+    price_basis = models.CharField(
+        max_length=20,
+        choices=PrivateOption.PRICE_BASIS_CHOICES,
         blank=True
     )
 
@@ -643,10 +809,29 @@ class PackageBooking(models.Model):
                     "traveller_type": "Traveller type is only used for Private bookings."
                 })
 
+        if self.private_option_id:
+            option = self.private_option
+
+            if option.departure_id != self.departure_id:
+                raise ValidationError({
+                    "private_option": "This option belongs to a different departure."
+                })
+
+            if option.traveller_type != self.traveller_type:
+                raise ValidationError({
+                    "private_option": "This option is for a different traveller type."
+                })
+
+            if option.vehicle != self.vehicle:
+                raise ValidationError({
+                    "vehicle": "Vehicle does not match the selected option."
+                })
+
         if (
             self.price_per_person is not None
             and self.number_of_travellers is not None
             and self.total_amount is not None
+            and not self.private_option_id
         ):
             expected_total = self.price_per_person * self.number_of_travellers
 
@@ -656,7 +841,11 @@ class PackageBooking(models.Model):
                 })
 
     def save(self, *args, **kwargs):
-        if self.price_per_person is not None and self.number_of_travellers:
+        if (
+            self.price_per_person is not None
+            and self.number_of_travellers
+            and not self.private_option_id
+        ):
             self.total_amount = self.price_per_person * self.number_of_travellers
 
         self.full_clean()

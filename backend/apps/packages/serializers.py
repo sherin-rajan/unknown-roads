@@ -1,5 +1,7 @@
 from rest_framework import serializers
 from datetime import timedelta
+from decimal import Decimal
+from django.db.models import Count
 from django.db import transaction
 from django.utils import timezone
 from apps.notifications.services import notify_managers
@@ -14,7 +16,25 @@ from .models import (
     PackageBooking,
     BookingTraveller,
     BookingStatusHistory,
+    PrivateOption,
+    StartPoint,
 )
+
+
+class StartPointSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = StartPoint
+        fields = [
+            "id",
+            "name",
+            "city",
+            "state",
+            "point_type",
+            "code",
+            "notes",
+            "is_active",
+        ]
+        read_only_fields = ["id"]
 
 
 class PackageCategorySerializer(serializers.ModelSerializer):
@@ -50,6 +70,7 @@ class PackageDepartureSerializer(serializers.ModelSerializer):
         source="group_size.get_name_display",
         read_only=True,
     )
+    private_options = serializers.SerializerMethodField()
 
     class Meta:
         model = PackageDeparture
@@ -65,6 +86,36 @@ class PackageDepartureSerializer(serializers.ModelSerializer):
             "availability_status",
             "pickup_time",
             "icebreaker_venue",
+            "private_options",
+        ]
+
+    def get_private_options(self, obj):
+        options = list(obj.private_options.filter(is_active=True))
+
+        if not options:
+            return []
+
+        taken = {
+            row["private_option"]: row["total"]
+            for row in PackageBooking.objects.filter(
+                private_option__departure=obj,
+                booking_status__in=PackageBooking.SLOT_HOLDING_STATUSES,
+            ).values("private_option").annotate(total=Count("id"))
+        }
+
+        return [
+            {
+                "id": option.id,
+                "traveller_type": option.traveller_type,
+                "vehicle": option.vehicle,
+                "price": str(option.price),
+                "price_basis": option.price_basis,
+                "max_bookings": option.max_bookings,
+                "slots_left": max(
+                    0, option.max_bookings - taken.get(option.id, 0)
+                ),
+            }
+            for option in options
         ]
 
 
@@ -103,6 +154,8 @@ class TravelPackageDetailSerializer(TravelPackageListSerializer):
     )
     departures = serializers.SerializerMethodField()
     destination_info = serializers.SerializerMethodField()
+    start_point = StartPointSerializer(read_only=True)
+    end_point = StartPointSerializer(read_only=True)
 
     class Meta(TravelPackageListSerializer.Meta):
         fields = TravelPackageListSerializer.Meta.fields + [
@@ -119,6 +172,8 @@ class TravelPackageDetailSerializer(TravelPackageListSerializer):
             "students_per_teacher",
             "icebreaker_minutes",
             "destination_info",
+            "start_point",
+            "end_point",
             "itinerary",
             "departures",
         ]
@@ -135,7 +190,12 @@ class TravelPackageDetailSerializer(TravelPackageListSerializer):
         }
 
     def get_departures(self, obj):
-        departures = obj.departures.all().order_by("start_date")
+        departures = (
+            obj.departures
+            .filter(start_date__gt=timezone.localdate())
+            .exclude(availability_status="cancelled")
+            .order_by("start_date")
+        )
         return PackageDepartureSerializer(
             departures,
             many=True,
@@ -181,6 +241,8 @@ class ManagerTravelPackageSerializer(serializers.ModelSerializer):
             "refund_percent",
             "icebreaker_enabled",
             "icebreaker_minutes",
+            "start_point",
+            "end_point",
             "created_at",
             "updated_at",
         ]
@@ -295,6 +357,75 @@ class ManagerPackageDepartureSerializer(serializers.ModelSerializer):
 
         return attrs
 
+class ManagerPrivateOptionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = PrivateOption
+        fields = [
+            "id",
+            "traveller_type",
+            "vehicle",
+            "max_bookings",
+            "price",
+            "price_basis",
+            "is_active",
+        ]
+        read_only_fields = ["id"]
+
+    def _value(self, attrs, name, default=None):
+        if name in attrs:
+            return attrs[name]
+
+        if self.instance is not None:
+            return getattr(self.instance, name)
+
+        return default
+
+    def validate(self, attrs):
+        departure = self.context["departure"]
+
+        if departure.package.trip_mode != "private":
+            raise serializers.ValidationError(
+                "Private options can only be added to private departures."
+            )
+
+        traveller_type = self._value(attrs, "traveller_type")
+        vehicle = self._value(attrs, "vehicle")
+        price_basis = self._value(attrs, "price_basis", "per_booking")
+
+        if traveller_type in ("solo", "couple") and price_basis != "per_booking":
+            raise serializers.ValidationError({
+                "price_basis": "Solo and couple prices must be per booking."
+            })
+
+        if self.instance is not None and self.instance.bookings.exists():
+            if (
+                traveller_type != self.instance.traveller_type
+                or vehicle != self.instance.vehicle
+            ):
+                raise serializers.ValidationError(
+                    "This option already has bookings, so its traveller type "
+                    "and vehicle cannot change. Mark it inactive and add a "
+                    "new option instead."
+                )
+
+        duplicates = PrivateOption.objects.filter(
+            departure=departure,
+            traveller_type=traveller_type,
+            vehicle=vehicle,
+        )
+
+        if self.instance is not None:
+            duplicates = duplicates.exclude(pk=self.instance.pk)
+
+        if duplicates.exists():
+            raise serializers.ValidationError(
+                "This departure already has an option for that traveller "
+                "type and vehicle."
+            )
+
+        return attrs
+
+
 class GroupSizeSerializer(serializers.ModelSerializer):
     class Meta:
         model = GroupSize
@@ -395,6 +526,9 @@ class CustomerPackageBookingSerializer(serializers.ModelSerializer):
             "package",
             "departure",
             "traveller_type",
+            "vehicle",
+            "price_basis",
+            "private_option",
             "number_of_travellers",
             "travellers",
             "price_per_person",
@@ -408,6 +542,8 @@ class CustomerPackageBookingSerializer(serializers.ModelSerializer):
             "id",
             "booking_reference",
             "package",
+            "price_basis",
+            "private_option",
             "price_per_person",
             "total_amount",
             "booking_status",
@@ -421,6 +557,7 @@ class CustomerPackageBookingSerializer(serializers.ModelSerializer):
 
         number = attrs["number_of_travellers"]
         traveller_type = attrs.get("traveller_type", "")
+        vehicle = attrs.get("vehicle", "")
         travellers = attrs["travellers"]
 
         if package.status != "scheduled":
@@ -469,7 +606,37 @@ class CustomerPackageBookingSerializer(serializers.ModelSerializer):
                 "Traveller type is not required for Group bookings."
             )
 
+        if package.trip_mode == "private":
+            self._check_private_option(departure, traveller_type, vehicle)
+        elif vehicle:
+            raise serializers.ValidationError(
+                "Vehicle choice is only used for Private bookings."
+            )
+
         return attrs
+
+    def _check_private_option(self, departure, traveller_type, vehicle):
+        options = departure.private_options.all()
+
+        # Departures without options use the older single-price booking.
+        if not options.exists():
+            if vehicle:
+                raise serializers.ValidationError(
+                    "This departure has no vehicle options."
+                )
+            return
+
+        if not vehicle:
+            raise serializers.ValidationError("Select a vehicle option.")
+
+        if not options.filter(
+            traveller_type=traveller_type,
+            vehicle=vehicle,
+            is_active=True,
+        ).exists():
+            raise serializers.ValidationError(
+                "That option is not available for this departure."
+            )
 
     def create(self, validated_data):
         travellers_data = validated_data.pop("travellers")
@@ -510,12 +677,53 @@ class CustomerPackageBookingSerializer(serializers.ModelSerializer):
                         "Not enough seats are available."
                     )
 
-            price = departure.price_per_person
-            total = price * number
+            private_option = None
+
+            if package.trip_mode == "private" and departure.private_options.exists():
+                # The departure row is locked, so no other booking for this
+                # departure can slip in while we count.
+                private_option = (
+                    PrivateOption.objects
+                    .select_for_update()
+                    .filter(
+                        departure=departure,
+                        traveller_type=validated_data.get("traveller_type", ""),
+                        vehicle=validated_data.get("vehicle", ""),
+                        is_active=True,
+                    )
+                    .first()
+                )
+
+                if private_option is None:
+                    raise serializers.ValidationError(
+                        "That option is no longer available."
+                    )
+
+                taken = PackageBooking.objects.filter(
+                    private_option=private_option,
+                    booking_status__in=PackageBooking.SLOT_HOLDING_STATUSES,
+                ).count()
+
+                if taken >= private_option.max_bookings:
+                    raise serializers.ValidationError(
+                        "This option is fully booked for the selected departure."
+                    )
+
+            # The server always works out the price.
+            if private_option is not None:
+                if private_option.price_basis == "per_person":
+                    price = private_option.price
+                    total = price * number
+                else:
+                    total = private_option.price
+                    price = (total / number).quantize(Decimal("0.01"))
+            else:
+                price = departure.price_per_person
+                total = price * number
 
             expires_at = None
 
-            if package.trip_mode == "group":
+            if package.trip_mode == "group" or private_option is not None:
                 expires_at = timezone.now() + timedelta(hours=24)
 
             booking = PackageBooking.objects.create(
@@ -523,6 +731,9 @@ class CustomerPackageBookingSerializer(serializers.ModelSerializer):
                 departure=departure,
                 user=self.context["request"].user,
                 traveller_type=validated_data.get("traveller_type", ""),
+                private_option=private_option,
+                vehicle=private_option.vehicle if private_option else "",
+                price_basis=private_option.price_basis if private_option else "",
                 number_of_travellers=number,
                 price_per_person=price,
                 total_amount=total,
@@ -600,6 +811,9 @@ class CustomerPackageBookingListSerializer(serializers.ModelSerializer):
             "departure_start_date",
             "departure_end_date",
             "traveller_type",
+            "vehicle",
+            "price_basis",
+            "private_option",
             "number_of_travellers",
             "travellers",
             "price_per_person",
@@ -703,6 +917,9 @@ class ManagerPackageBookingSerializer(serializers.ModelSerializer):
             "customer_username",
             "customer_email",
             "traveller_type",
+            "vehicle",
+            "price_basis",
+            "private_option",
             "number_of_travellers",
             "travellers",
             "price_per_person",
@@ -724,7 +941,13 @@ class ManagerPackageBookingStatusSerializer(serializers.ModelSerializer):
         current_status = self.instance.booking_status
 
         allowed_transitions = {
-            "pending": ["confirmed", "rejected", "cancelled"],
+            "pending": [
+                "awaiting_payment",
+                "confirmed",
+                "rejected",
+                "cancelled",
+            ],
+            "awaiting_payment": ["confirmed", "cancelled"],
             "confirmed": ["cancelled", "completed"],
         }
 
@@ -741,11 +964,12 @@ class CustomerPackageBookingCancelSerializer(serializers.Serializer):
     def validate(self, attrs):
         booking = self.context["booking"]
 
-        allowed_statuses = ["pending", "confirmed"]
+        allowed_statuses = ["pending", "awaiting_payment", "confirmed"]
 
         if booking.booking_status not in allowed_statuses:
             raise serializers.ValidationError(
-                "Only pending or confirmed bookings can be cancelled."
+                "Only pending, awaiting payment or confirmed "
+                "bookings can be cancelled."
             )
 
         cancellation_deadline = (
