@@ -62,3 +62,18 @@ class NotificationMarkAllReadView(APIView):
             },
             status=status.HTTP_200_OK
         )
+
+
+class NotificationUnreadCountView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        count = Notification.objects.filter(
+            recipient=request.user,
+            is_read=False
+        ).count()
+
+        return Response(
+            {"unread_count": count},
+            status=status.HTTP_200_OK
+        )

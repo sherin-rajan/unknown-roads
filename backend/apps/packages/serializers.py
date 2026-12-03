@@ -1,4 +1,5 @@
 from rest_framework import serializers
+import math
 from datetime import timedelta
 from decimal import Decimal
 from django.db.models import Count
@@ -6,6 +7,7 @@ from django.db import transaction
 from django.utils import timezone
 from apps.notifications.services import notify_managers
 
+from .guide_serializers import DepartureGuideSerializer, check_guide_assignment
 from .models import (
     PackageCategory,
     TravelPackage,
@@ -71,6 +73,9 @@ class PackageDepartureSerializer(serializers.ModelSerializer):
         read_only=True,
     )
     private_options = serializers.SerializerMethodField()
+    booking_closes_on = serializers.SerializerMethodField()
+    is_booking_open = serializers.SerializerMethodField()
+    guide = DepartureGuideSerializer(read_only=True)
 
     class Meta:
         model = PackageDeparture
@@ -87,7 +92,16 @@ class PackageDepartureSerializer(serializers.ModelSerializer):
             "pickup_time",
             "icebreaker_venue",
             "private_options",
+            "booking_closes_on",
+            "is_booking_open",
+            "guide",
         ]
+
+    def get_booking_closes_on(self, obj):
+        return obj.booking_closes_on
+
+    def get_is_booking_open(self, obj):
+        return obj.is_booking_open
 
     def get_private_options(self, obj):
         options = list(obj.private_options.filter(is_active=True))
@@ -125,6 +139,40 @@ class TravelPackageListSerializer(serializers.ModelSerializer):
         read_only=True,
     )
     categories = PackageCategorySerializer(many=True, read_only=True)
+    starting_price = serializers.SerializerMethodField()
+    next_departure_date = serializers.SerializerMethodField()
+
+    def _open_departures(self, obj):
+        today = timezone.localdate()
+
+        return [
+            departure
+            for departure in obj.departures.all()
+            if departure.start_date > today
+            and departure.availability_status != "cancelled"
+            and departure.is_booking_open
+        ]
+
+    def get_next_departure_date(self, obj):
+        dates = [d.start_date for d in self._open_departures(obj)]
+        return min(dates) if dates else None
+
+    def get_starting_price(self, obj):
+        prices = []
+
+        for departure in self._open_departures(obj):
+            options = [
+                option
+                for option in departure.private_options.all()
+                if option.is_active
+            ]
+
+            if obj.trip_mode == "private" and options:
+                prices.extend(option.price for option in options)
+            elif departure.price_per_person is not None:
+                prices.append(departure.price_per_person)
+
+        return str(min(prices)) if prices else None
 
     class Meta:
         model = TravelPackage
@@ -143,6 +191,8 @@ class TravelPackageListSerializer(serializers.ModelSerializer):
             "cover_image",
             "difficulty",
             "icebreaker_enabled",
+            "starting_price",
+            "next_departure_date",
         ]
 
 
@@ -316,6 +366,7 @@ class ManagerPackageDepartureSerializer(serializers.ModelSerializer):
             "pickup_time",
             "icebreaker_venue",
             "cancellation_reason",
+            "guide",
         ]
         read_only_fields = [
             "id",
@@ -355,7 +406,75 @@ class ManagerPackageDepartureSerializer(serializers.ModelSerializer):
                 "Select a group size for Group departures."
             )
 
+        guide = attrs.get(
+            "guide",
+            self.instance.guide if self.instance else None,
+        )
+        already_cancelled = (
+            self.instance is not None
+            and self.instance.availability_status == "cancelled"
+        )
+
+        if guide is not None and not already_cancelled:
+            check_guide_assignment(
+                guide,
+                package,
+                start_date,
+                end_date,
+                departure_id=self.instance.pk if self.instance else None,
+            )
+
+        if self.instance is not None:
+            new_availability = attrs.get("availability_status")
+
+            if (
+                new_availability == "cancelled"
+                and self.instance.availability_status != "cancelled"
+            ):
+                raise serializers.ValidationError({
+                    "availability_status": (
+                        "Use the cancel endpoint so bookings are cancelled "
+                        "and customers are notified."
+                    )
+                })
+
+            has_active_bookings = self.instance.bookings.filter(
+                booking_status__in=PackageBooking.SLOT_HOLDING_STATUSES
+            ).exists()
+
+            if has_active_bookings:
+                for field in ("start_date", "end_date", "group_size"):
+                    if (
+                        field in attrs
+                        and attrs[field] != getattr(self.instance, field)
+                    ):
+                        raise serializers.ValidationError({
+                            field: (
+                                "This cannot change while the departure has "
+                                "active bookings. Cancel the departure and "
+                                "create a new one instead."
+                            )
+                        })
+
         return attrs
+
+    def update(self, instance, validated_data):
+        new_size = validated_data.get("group_size")
+        size_changed = new_size is not None and new_size != instance.group_size
+
+        instance = super().update(instance, validated_data)
+
+        # Seats follow the group size (only possible with no active bookings).
+        if size_changed:
+            instance.total_seats = new_size.capacity
+            instance.available_seats = new_size.capacity
+
+            if instance.availability_status != "cancelled":
+                instance.availability_status = "available"
+
+            instance.save()
+
+        return instance
 
 class ManagerPrivateOptionSerializer(serializers.ModelSerializer):
     class Meta:
@@ -505,7 +624,14 @@ class CustomerPackageEnquirySerializer(serializers.ModelSerializer):
 class BookingTravellerSerializer(serializers.ModelSerializer):
     class Meta:
         model = BookingTraveller
-        fields = ["full_name", "age"]
+        fields = [
+            "full_name",
+            "age",
+            "role",
+            "guardian_name",
+            "guardian_phone",
+            "guardian_consent",
+        ]
         extra_kwargs = {
             "age": {"required": False, "allow_null": True}
         }
@@ -513,6 +639,16 @@ class BookingTravellerSerializer(serializers.ModelSerializer):
 
 class CustomerPackageBookingSerializer(serializers.ModelSerializer):
     travellers = BookingTravellerSerializer(many=True)
+
+    terms_accepted = serializers.BooleanField(
+        write_only=True,
+        required=False,
+        default=False
+    )
+    has_proof = serializers.SerializerMethodField()
+
+    def get_has_proof(self, obj):
+        return hasattr(obj, "proof")
 
     departure = serializers.PrimaryKeyRelatedField(
         queryset=PackageDeparture.objects.select_related("package").all()
@@ -525,10 +661,16 @@ class CustomerPackageBookingSerializer(serializers.ModelSerializer):
             "booking_reference",
             "package",
             "departure",
+            "terms_accepted",
             "traveller_type",
             "vehicle",
             "price_basis",
             "private_option",
+            "institution_name",
+            "institution_designation",
+            "health_declared",
+            "terms_accepted_at",
+            "has_proof",
             "number_of_travellers",
             "travellers",
             "price_per_person",
@@ -544,6 +686,7 @@ class CustomerPackageBookingSerializer(serializers.ModelSerializer):
             "package",
             "price_basis",
             "private_option",
+            "terms_accepted_at",
             "price_per_person",
             "total_amount",
             "booking_status",
@@ -606,6 +749,8 @@ class CustomerPackageBookingSerializer(serializers.ModelSerializer):
                 "Traveller type is not required for Group bookings."
             )
 
+        self._check_booking_rules(attrs, departure, package, travellers)
+
         if package.trip_mode == "private":
             self._check_private_option(departure, traveller_type, vehicle)
         elif vehicle:
@@ -614,6 +759,119 @@ class CustomerPackageBookingSerializer(serializers.ModelSerializer):
             )
 
         return attrs
+
+    @staticmethod
+    def _age_on(born, today):
+        return today.year - born.year - (
+            (today.month, today.day) < (born.month, born.day)
+        )
+
+    @staticmethod
+    def _needs_health_declaration(package):
+        altitude = package.main_destination.altitude_m or 0
+        return package.difficulty == "challenging" or altitude >= 3000
+
+    def _check_booking_rules(self, attrs, departure, package, travellers):
+        today = timezone.localdate()
+
+        if today > departure.booking_closes_on:
+            raise serializers.ValidationError(
+                f"Bookings for this departure closed on "
+                f"{departure.booking_closes_on}."
+            )
+
+        if not attrs.get("terms_accepted"):
+            raise serializers.ValidationError(
+                "You must accept the terms and the cancellation policy."
+            )
+
+        if (
+            self._needs_health_declaration(package)
+            and not attrs.get("health_declared")
+        ):
+            raise serializers.ValidationError(
+                "A health declaration is required for this trip."
+            )
+
+        profile = getattr(self.context["request"].user, "profile", None)
+        born = getattr(profile, "date_of_birth", None)
+
+        if born and self._age_on(born, today) < 18:
+            raise serializers.ValidationError(
+                "You must be 18 or older to make a booking."
+            )
+
+        if package.min_age is not None or package.max_age is not None:
+            for traveller in travellers:
+                age = traveller.get("age")
+
+                if age is None:
+                    raise serializers.ValidationError(
+                        "Age is required for every traveller on this trip."
+                    )
+
+                too_young = package.min_age is not None and age < package.min_age
+                too_old = package.max_age is not None and age > package.max_age
+
+                if too_young or too_old:
+                    raise serializers.ValidationError(
+                        f"{traveller['full_name']} is outside the allowed "
+                        "age range for this trip."
+                    )
+
+        if package.group_type == "student_group":
+            self._check_student_rules(attrs, package, travellers)
+
+    def _check_student_rules(self, attrs, package, travellers):
+        if (
+            not attrs.get("institution_name")
+            or not attrs.get("institution_designation")
+        ):
+            raise serializers.ValidationError(
+                "Student trips need the school or college name and "
+                "your designation."
+            )
+
+        roles = [traveller.get("role", "") for traveller in travellers]
+
+        if any(role not in ("student", "teacher") for role in roles):
+            raise serializers.ValidationError(
+                "Mark every traveller as a student or a teacher."
+            )
+
+        students = [t for t in travellers if t["role"] == "student"]
+        teachers = [t for t in travellers if t["role"] == "teacher"]
+
+        if not students:
+            raise serializers.ValidationError(
+                "A student trip needs at least one student."
+            )
+
+        needed = math.ceil(len(students) / package.students_per_teacher)
+
+        if len(teachers) < needed:
+            raise serializers.ValidationError(
+                f"This trip needs at least {needed} teacher(s) for "
+                f"{len(students)} student(s)."
+            )
+
+        for student in students:
+            age = student.get("age")
+
+            if age is None:
+                raise serializers.ValidationError(
+                    f"Age is required for student {student['full_name']}."
+                )
+
+            if age < 18 and not (
+                student.get("guardian_name")
+                and student.get("guardian_phone")
+                and student.get("guardian_consent")
+            ):
+                raise serializers.ValidationError(
+                    f"{student['full_name']} is under 18 and needs a "
+                    "guardian name, phone number and consent."
+                )
 
     def _check_private_option(self, departure, traveller_type, vehicle):
         options = departure.private_options.all()
@@ -664,6 +922,20 @@ class CustomerPackageBookingSerializer(serializers.ModelSerializer):
             if departure.availability_status != "available":
                 raise serializers.ValidationError(
                     "This departure is not available."
+                )
+
+            if timezone.localdate() > departure.booking_closes_on:
+                raise serializers.ValidationError(
+                    "Bookings for this departure are closed."
+                )
+
+            if PackageBooking.objects.filter(
+                user=self.context["request"].user,
+                departure=departure,
+                booking_status__in=PackageBooking.SLOT_HOLDING_STATUSES,
+            ).exists():
+                raise serializers.ValidationError(
+                    "You already have an active booking for this departure."
                 )
 
             if package.trip_mode == "group":
@@ -734,6 +1006,12 @@ class CustomerPackageBookingSerializer(serializers.ModelSerializer):
                 private_option=private_option,
                 vehicle=private_option.vehicle if private_option else "",
                 price_basis=private_option.price_basis if private_option else "",
+                institution_name=validated_data.get("institution_name", ""),
+                institution_designation=validated_data.get(
+                    "institution_designation", ""
+                ),
+                health_declared=validated_data.get("health_declared", False),
+                terms_accepted_at=timezone.now(),
                 number_of_travellers=number,
                 price_per_person=price,
                 total_amount=total,
@@ -776,6 +1054,15 @@ class CustomerPackageBookingSerializer(serializers.ModelSerializer):
 
             return booking
 
+class CustomerStatusHistorySerializer(serializers.ModelSerializer):
+    """What a customer may see of a booking's history (no staff names)."""
+
+    class Meta:
+        model = BookingStatusHistory
+        fields = ["id", "old_status", "new_status", "note", "changed_at"]
+        read_only_fields = fields
+
+
 class CustomerPackageBookingListSerializer(serializers.ModelSerializer):
     package_name = serializers.CharField(
         source="package.name",
@@ -797,8 +1084,17 @@ class CustomerPackageBookingListSerializer(serializers.ModelSerializer):
         read_only=True
     )
 
+    status_history = CustomerStatusHistorySerializer(
+        many=True,
+        read_only=True
+    )
+
     cancellation_deadline = serializers.SerializerMethodField()
     can_cancel = serializers.SerializerMethodField()
+    has_proof = serializers.SerializerMethodField()
+
+    def get_has_proof(self, obj):
+        return hasattr(obj, "proof")
 
     class Meta:
         model = PackageBooking
@@ -814,6 +1110,11 @@ class CustomerPackageBookingListSerializer(serializers.ModelSerializer):
             "vehicle",
             "price_basis",
             "private_option",
+            "institution_name",
+            "institution_designation",
+            "health_declared",
+            "terms_accepted_at",
+            "has_proof",
             "number_of_travellers",
             "travellers",
             "price_per_person",
@@ -822,6 +1123,7 @@ class CustomerPackageBookingListSerializer(serializers.ModelSerializer):
             "cancellation_deadline",
             "can_cancel",
             "reservation_expires_at",
+            "status_history",
             "booked_at",
             "updated_at",
         ]
@@ -835,7 +1137,7 @@ class CustomerPackageBookingListSerializer(serializers.ModelSerializer):
 
 
     def get_can_cancel(self, obj):
-        allowed_statuses = ["pending", "confirmed"]
+        allowed_statuses = ["pending", "awaiting_payment", "confirmed"]
 
         cancellation_deadline = (
             obj.departure.start_date
@@ -902,6 +1204,10 @@ class ManagerPackageBookingSerializer(serializers.ModelSerializer):
         many=True,
         read_only=True
     )
+    has_proof = serializers.SerializerMethodField()
+
+    def get_has_proof(self, obj):
+        return hasattr(obj, "proof")
 
     class Meta:
         model = PackageBooking
@@ -920,6 +1226,11 @@ class ManagerPackageBookingSerializer(serializers.ModelSerializer):
             "vehicle",
             "price_basis",
             "private_option",
+            "institution_name",
+            "institution_designation",
+            "health_declared",
+            "terms_accepted_at",
+            "has_proof",
             "number_of_travellers",
             "travellers",
             "price_per_person",
@@ -957,6 +1268,19 @@ class ManagerPackageBookingStatusSerializer(serializers.ModelSerializer):
                 f"{current_status} to {value}."
             )
 
+        booking = self.instance
+
+        if (
+            current_status == "pending"
+            and value in ("awaiting_payment", "confirmed")
+            and booking.package.group_type == "student_group"
+            and not hasattr(booking, "proof")
+        ):
+            raise serializers.ValidationError(
+                "Student trip bookings need an uploaded authorisation "
+                "letter before they can be approved."
+            )
+
         return value
 
 class CustomerPackageBookingCancelSerializer(serializers.Serializer):
@@ -986,3 +1310,7 @@ class CustomerPackageBookingCancelSerializer(serializers.Serializer):
             )
 
         return attrs
+
+
+class DepartureCancelSerializer(serializers.Serializer):
+    reason = serializers.CharField(max_length=500)

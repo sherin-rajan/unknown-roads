@@ -1,6 +1,9 @@
+from datetime import timedelta
 from decimal import Decimal
 import uuid
 
+from django.conf import settings
+from django.core.files.storage import FileSystemStorage
 from django.db import models
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
@@ -8,6 +11,15 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.utils import timezone
 
 from apps.destinations.models import Destination
+
+
+def get_private_storage():
+    """Files here are NOT served from the public media URL."""
+    return FileSystemStorage(location=settings.BASE_DIR / "private_media")
+
+
+def proof_upload_path(instance, filename):
+    return f"student_proofs/booking_{instance.booking_id}/{filename}"
 
 
 class PackageCategory(models.Model):
@@ -455,6 +467,16 @@ class PackageDeparture(models.Model):
         default="available"
     )
 
+    # ----- Local guide -----
+    guide = models.ForeignKey(
+        "Guide",
+        on_delete=models.PROTECT,
+        related_name="departures",
+        blank=True,
+        null=True,
+        help_text="The local guide who travels with this departure."
+    )
+
     # ----- Meeting details -----
     pickup_time = models.TimeField(
         blank=True,
@@ -481,6 +503,15 @@ class PackageDeparture(models.Model):
             )
         ]
 
+    @property
+    def booking_closes_on(self):
+        """Last day bookings are accepted for this departure."""
+        return self.start_date - timedelta(days=self.package.booking_cutoff_days)
+
+    @property
+    def is_booking_open(self):
+        return timezone.localdate() <= self.booking_closes_on
+
     def clean(self):
         super().clean()
 
@@ -488,6 +519,34 @@ class PackageDeparture(models.Model):
             raise ValidationError({
                 "end_date": "End date cannot be earlier than start date."
             })
+
+        if self.guide_id and self.start_date and self.end_date:
+            guide = self.guide
+
+            if not guide.is_active:
+                raise ValidationError({"guide": "This guide is not active."})
+
+            if (
+                self.package_id
+                and not guide.destinations.filter(
+                    pk=self.package.main_destination_id
+                ).exists()
+            ):
+                raise ValidationError({
+                    "guide": "This guide does not work in the package destination."
+                })
+
+            if (
+                self.availability_status != "cancelled"
+                and not guide.is_free(
+                    self.start_date,
+                    self.end_date,
+                    exclude_departure_id=self.pk,
+                )
+            ):
+                raise ValidationError({
+                    "guide": "This guide is already booked or unavailable on those dates."
+                })
 
         if self.package_id:
             if self.package.trip_mode == "private":
@@ -722,6 +781,18 @@ class PackageBooking(models.Model):
         blank=True
     )
 
+    # Student trips: the school or college making the booking.
+    institution_name = models.CharField(max_length=200, blank=True)
+    institution_designation = models.CharField(
+        max_length=100,
+        blank=True,
+        help_text="For example: Teacher, Head of department."
+    )
+
+    # Accepted when the booking is made.
+    terms_accepted_at = models.DateTimeField(blank=True, null=True)
+    health_declared = models.BooleanField(default=False)
+
     # Only used for Private bookings made through a private option.
     private_option = models.ForeignKey(
         PrivateOption,
@@ -857,6 +928,12 @@ class PackageBooking(models.Model):
 
 class BookingTraveller(models.Model):
 
+    ROLE_CHOICES = [
+        ("student", "Student"),
+        ("teacher", "Teacher"),
+        ("adult", "Adult"),
+    ]
+
     booking = models.ForeignKey(
         PackageBooking,
         on_delete=models.CASCADE,
@@ -869,6 +946,16 @@ class BookingTraveller(models.Model):
         null=True
     )
 
+    # Student trips.
+    role = models.CharField(
+        max_length=20,
+        choices=ROLE_CHOICES,
+        blank=True
+    )
+    guardian_name = models.CharField(max_length=200, blank=True)
+    guardian_phone = models.CharField(max_length=20, blank=True)
+    guardian_consent = models.BooleanField(default=False)
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -876,6 +963,24 @@ class BookingTraveller(models.Model):
 
     def __str__(self):
         return f"{self.full_name} - {self.booking.booking_reference}"
+
+
+class StudentProof(models.Model):
+    """Authorisation letter for a student trip. Stored privately."""
+
+    booking = models.OneToOneField(
+        PackageBooking,
+        on_delete=models.CASCADE,
+        related_name="proof"
+    )
+    file = models.FileField(
+        upload_to=proof_upload_path,
+        storage=get_private_storage
+    )
+    uploaded_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Proof for booking {self.booking_id}"
 
 
 class BookingStatusHistory(models.Model):
@@ -905,3 +1010,265 @@ class BookingStatusHistory(models.Model):
 
     def __str__(self):
         return f"{self.booking.booking_reference}: {self.new_status}"
+
+
+class Guide(models.Model):
+    """A local guide who can travel with a departure or be booked alone."""
+
+    name = models.CharField(max_length=120)
+    photo = models.ImageField(upload_to="guides/", blank=True, null=True)
+    bio = models.TextField(blank=True)
+    languages = models.CharField(
+        max_length=200,
+        blank=True,
+        help_text="Comma separated, for example: English, Hindi, Monpa."
+    )
+    years_experience = models.PositiveSmallIntegerField(default=0)
+    destinations = models.ManyToManyField(
+        "destinations.Destination",
+        related_name="guides",
+        blank=True
+    )
+    daily_rate = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        validators=[MinValueValidator(Decimal("0.01"))],
+        help_text="Price for one day when booked on their own."
+    )
+    is_verified = models.BooleanField(default=False)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self):
+        return self.name
+
+    def is_free(
+        self,
+        start_date,
+        end_date,
+        exclude_departure_id=None,
+        exclude_booking_id=None,
+    ):
+        """
+        True when nothing else uses this guide between the two dates.
+
+        Three things can make a guide busy: a departure they lead, a guide
+        booking that is waiting or confirmed, or a period set as unavailable.
+        """
+        departures = PackageDeparture.objects.filter(
+            guide=self,
+            start_date__lte=end_date,
+            end_date__gte=start_date,
+        ).exclude(availability_status="cancelled")
+
+        if exclude_departure_id:
+            departures = departures.exclude(pk=exclude_departure_id)
+
+        if departures.exists():
+            return False
+
+        bookings = GuideBooking.objects.filter(
+            guide=self,
+            start_date__lte=end_date,
+            end_date__gte=start_date,
+            booking_status__in=GuideBooking.SLOT_HOLDING_STATUSES,
+        )
+
+        if exclude_booking_id:
+            bookings = bookings.exclude(pk=exclude_booking_id)
+
+        if bookings.exists():
+            return False
+
+        return not self.unavailable_periods.filter(
+            start_date__lte=end_date,
+            end_date__gte=start_date,
+        ).exists()
+
+    def busy_ranges(self):
+        """Upcoming busy periods, merged. No reasons are given away."""
+        today = timezone.localdate()
+        ranges = []
+
+        for departure in (
+            self.departures
+            .exclude(availability_status="cancelled")
+            .filter(end_date__gte=today)
+        ):
+            ranges.append((departure.start_date, departure.end_date))
+
+        for booking in self.bookings.filter(
+            booking_status__in=GuideBooking.SLOT_HOLDING_STATUSES,
+            end_date__gte=today,
+        ):
+            ranges.append((booking.start_date, booking.end_date))
+
+        for period in self.unavailable_periods.filter(end_date__gte=today):
+            ranges.append((period.start_date, period.end_date))
+
+        ranges.sort()
+        merged = []
+
+        for start, end in ranges:
+            if merged and start <= merged[-1][1] + timedelta(days=1):
+                merged[-1][1] = max(merged[-1][1], end)
+            else:
+                merged.append([start, end])
+
+        return [
+            {"start_date": start, "end_date": end}
+            for start, end in merged
+        ]
+
+
+class GuideUnavailable(models.Model):
+    """Dates when a guide cannot work (leave, other commitments)."""
+
+    guide = models.ForeignKey(
+        Guide,
+        on_delete=models.CASCADE,
+        related_name="unavailable_periods"
+    )
+    start_date = models.DateField()
+    end_date = models.DateField()
+    reason = models.CharField(max_length=200, blank=True)
+
+    class Meta:
+        ordering = ["start_date"]
+
+    def clean(self):
+        super().clean()
+
+        if self.start_date and self.end_date and self.end_date < self.start_date:
+            raise ValidationError({
+                "end_date": "End date cannot be earlier than start date."
+            })
+
+    def __str__(self):
+        return f"{self.guide} unavailable {self.start_date} to {self.end_date}"
+
+
+class GuideBooking(models.Model):
+    """A customer booking a guide on their own, for a destination."""
+
+    STATUS_CHOICES = [
+        ("pending", "Pending"),
+        ("confirmed", "Confirmed"),
+        ("rejected", "Rejected"),
+        ("cancelled", "Cancelled"),
+        ("completed", "Completed"),
+        ("expired", "Expired"),
+    ]
+
+    # Statuses that keep the guide's dates reserved.
+    SLOT_HOLDING_STATUSES = ["pending", "confirmed"]
+
+    MAX_DAYS = 15
+    CANCEL_DAYS_BEFORE = 3
+
+    booking_reference = models.UUIDField(
+        default=uuid.uuid4,
+        editable=False,
+        unique=True
+    )
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="guide_bookings"
+    )
+    guide = models.ForeignKey(
+        Guide,
+        on_delete=models.PROTECT,
+        related_name="bookings"
+    )
+    destination = models.ForeignKey(
+        "destinations.Destination",
+        on_delete=models.PROTECT,
+        related_name="guide_bookings"
+    )
+    start_date = models.DateField()
+    end_date = models.DateField()
+    number_of_people = models.PositiveSmallIntegerField(
+        default=1,
+        validators=[MinValueValidator(1), MaxValueValidator(10)]
+    )
+    notes = models.TextField(blank=True)
+
+    # The price is a snapshot of the guide's rate when the booking was made.
+    daily_rate = models.DecimalField(max_digits=10, decimal_places=2)
+    total_amount = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        default=Decimal("0.00")
+    )
+
+    booking_status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default="pending"
+    )
+    reservation_expires_at = models.DateTimeField(blank=True, null=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    @property
+    def days(self):
+        return (self.end_date - self.start_date).days + 1
+
+    @property
+    def cancellation_deadline(self):
+        return self.start_date - timedelta(days=self.CANCEL_DAYS_BEFORE)
+
+    def can_be_cancelled_by_customer(self):
+        today = timezone.localdate()
+
+        if self.booking_status == "pending":
+            return today < self.start_date
+
+        if self.booking_status == "confirmed":
+            return today <= self.cancellation_deadline
+
+        return False
+
+    def clean(self):
+        super().clean()
+
+        if self.start_date and self.end_date:
+            if self.end_date < self.start_date:
+                raise ValidationError({
+                    "end_date": "End date cannot be earlier than start date."
+                })
+
+            if self.days > self.MAX_DAYS:
+                raise ValidationError({
+                    "end_date": (
+                        f"A guide can be booked for at most "
+                        f"{self.MAX_DAYS} days at a time."
+                    )
+                })
+
+        if (
+            self.guide_id
+            and self.destination_id
+            and not self.guide.destinations.filter(pk=self.destination_id).exists()
+        ):
+            raise ValidationError({
+                "destination": "This guide does not work in that destination."
+            })
+
+    def save(self, *args, **kwargs):
+        if self.start_date and self.end_date and self.daily_rate is not None:
+            self.total_amount = self.daily_rate * self.days
+
+        self.full_clean()
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f"{self.guide} for {self.user} ({self.start_date})"

@@ -4,6 +4,7 @@ from .views import (
     NotificationListView,
     NotificationMarkReadView,
     NotificationMarkAllReadView,
+    NotificationUnreadCountView,
 )
 
 
@@ -12,6 +13,11 @@ urlpatterns = [
         "",
         NotificationListView.as_view(),
         name="notification-list"
+    ),
+    path(
+        "unread-count/",
+        NotificationUnreadCountView.as_view(),
+        name="notification-unread-count"
     ),
     path(
         "read-all/",

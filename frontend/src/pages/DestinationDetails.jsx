@@ -2,6 +2,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getDestinationById } from '../services/destinationService'
+import DestinationPackages from '../components/DestinationPackages'
+import DestinationGuides from '../components/DestinationGuides'
 import './DestinationDetails.css'
 
 function DestinationDetails() {
@@ -158,6 +160,12 @@ function DestinationDetails() {
           <p className="details-section-label">
             YOUR NEXT ADVENTURE
           </p>
+
+          <h3>Trips to {destination.name}</h3>
+
+          <DestinationPackages destinationId={destination.id} />
+
+          <DestinationGuides destinationId={destination.id} />
 
           <h3>Ready to explore?</h3>
 

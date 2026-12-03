@@ -1,5 +1,17 @@
 from django.urls import path
 
+from .guide_views import (
+    CustomerGuideBookingCancelView,
+    CustomerGuideBookingCreateView,
+    CustomerGuideBookingDetailView,
+    CustomerGuideBookingListView,
+    GuideDetailView,
+    GuideListView,
+    ManagerGuideBookingListView,
+    ManagerGuideBookingStatusView,
+    ManagerGuideDetailView,
+    ManagerGuideListCreateView,
+)
 from .views import (
     PackageCategoryListView,
     PublishedPackageListView,
@@ -26,6 +38,9 @@ from .views import (
     ManagerStartPointDetailView,
     ManagerPrivateOptionListCreateView,
     ManagerPrivateOptionDetailView,
+    ManagerPackageDepartureCancelView,
+    CustomerStudentProofView,
+    ManagerStudentProofView,
 )
 
 urlpatterns = [
@@ -96,6 +111,63 @@ urlpatterns = [
         "manager/<int:package_id>/departures/<int:departure_id>/options/<int:option_id>/",
         ManagerPrivateOptionDetailView.as_view(),
         name="manager-private-option-detail",
+    ),
+    path(
+        "manager/<int:package_id>/departures/<int:departure_id>/cancel/",
+        ManagerPackageDepartureCancelView.as_view(),
+        name="manager-package-departure-cancel",
+    ),
+    path(
+        "my-bookings/<int:pk>/proof/",
+        CustomerStudentProofView.as_view(),
+        name="customer-booking-proof",
+    ),
+    path(
+        "manager/bookings/<int:pk>/proof/",
+        ManagerStudentProofView.as_view(),
+        name="manager-booking-proof",
+    ),
+    path("guides/", GuideListView.as_view(), name="guide-list"),
+    path("guides/<int:pk>/", GuideDetailView.as_view(), name="guide-detail"),
+    path(
+        "guide-bookings/",
+        CustomerGuideBookingCreateView.as_view(),
+        name="customer-guide-booking-create",
+    ),
+    path(
+        "my-guide-bookings/",
+        CustomerGuideBookingListView.as_view(),
+        name="customer-guide-booking-list",
+    ),
+    path(
+        "my-guide-bookings/<int:pk>/",
+        CustomerGuideBookingDetailView.as_view(),
+        name="customer-guide-booking-detail",
+    ),
+    path(
+        "my-guide-bookings/<int:pk>/cancel/",
+        CustomerGuideBookingCancelView.as_view(),
+        name="customer-guide-booking-cancel",
+    ),
+    path(
+        "manager/guides/",
+        ManagerGuideListCreateView.as_view(),
+        name="manager-guide-list-create",
+    ),
+    path(
+        "manager/guides/<int:pk>/",
+        ManagerGuideDetailView.as_view(),
+        name="manager-guide-detail",
+    ),
+    path(
+        "manager/guide-bookings/",
+        ManagerGuideBookingListView.as_view(),
+        name="manager-guide-booking-list",
+    ),
+    path(
+        "manager/guide-bookings/<int:pk>/status/",
+        ManagerGuideBookingStatusView.as_view(),
+        name="manager-guide-booking-status",
     ),
     path(
     "group-sizes/",

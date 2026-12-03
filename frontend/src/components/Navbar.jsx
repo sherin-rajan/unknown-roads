@@ -1,6 +1,7 @@
 
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import NotificationBell from './NotificationBell'
 
 function Navbar() {
   const { user, loading, logout } = useAuth()
@@ -24,6 +25,8 @@ function Navbar() {
       <div className="nav-links">
         <Link to="/">Home</Link>
         <Link to="/#destinations">Destinations</Link>
+        <Link to="/packages">Packages</Link>
+        <Link to="/guides">Guides</Link>
 
         {!loading && (
           user ? (
@@ -33,7 +36,11 @@ function Navbar() {
               </Link>
 
               {user.role === 'customer' && (
-                <Link to="/favorites">Saved Destinations</Link>
+                <>
+                  <Link to="/my-bookings">My Bookings</Link>
+                  <Link to="/favorites">Saved Destinations</Link>
+                  <NotificationBell />
+                </>
               )}
 
               <button

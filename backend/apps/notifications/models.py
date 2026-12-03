@@ -12,6 +12,14 @@ class Notification(models.Model):
         ("booking_cancelled", "Booking Cancelled"),
         ("customer_cancelled", "Customer Cancelled Booking"),
         ("booking_expired", "Booking Expired"),
+        ("departure_cancelled", "Departure Cancelled"),
+        ("guide_booking_new", "New Guide Booking"),
+        ("guide_booking_confirmed", "Guide Booking Confirmed"),
+        ("guide_booking_rejected", "Guide Booking Rejected"),
+        ("guide_booking_cancelled", "Guide Booking Cancelled"),
+        ("guide_booking_customer_cancelled", "Customer Cancelled Guide Booking"),
+        ("guide_booking_expired", "Guide Booking Expired"),
+        ("guide_booking_completed", "Guide Booking Completed"),
     ]
 
     recipient = models.ForeignKey(
@@ -27,6 +35,9 @@ class Notification(models.Model):
         blank=True,
         related_name="notifications"
     )
+
+    # Set for guide bookings (a plain number, not a link).
+    guide_booking_id = models.PositiveIntegerField(null=True, blank=True)
 
     title = models.CharField(max_length=200)
     message = models.TextField()

@@ -12,6 +12,10 @@ from .models import (
     BookingStatusHistory,
     PrivateOption,
     StartPoint,
+    StudentProof,
+    Guide,
+    GuideBooking,
+    GuideUnavailable,
 )
 
 
@@ -169,3 +173,44 @@ class BookingStatusHistoryAdmin(admin.ModelAdmin):
         "note",
         "changed_at",
     )
+
+
+@admin.register(StudentProof)
+class StudentProofAdmin(admin.ModelAdmin):
+    list_display = ("id", "booking", "uploaded_at")
+
+
+class GuideUnavailableInline(admin.TabularInline):
+    model = GuideUnavailable
+    extra = 0
+
+
+@admin.register(Guide)
+class GuideAdmin(admin.ModelAdmin):
+    list_display = (
+        "id",
+        "name",
+        "years_experience",
+        "daily_rate",
+        "is_verified",
+        "is_active",
+    )
+    list_filter = ("is_verified", "is_active", "destinations")
+    search_fields = ("name", "languages")
+    filter_horizontal = ("destinations",)
+    inlines = [GuideUnavailableInline]
+
+
+@admin.register(GuideBooking)
+class GuideBookingAdmin(admin.ModelAdmin):
+    list_display = (
+        "id",
+        "guide",
+        "user",
+        "destination",
+        "start_date",
+        "end_date",
+        "booking_status",
+    )
+    list_filter = ("booking_status", "destination")
+    search_fields = ("guide__name", "user__username")

@@ -11,8 +11,19 @@ import ProtectedRoute from './components/ProtectedRoute'
 import Profile from './pages/Profile'
 import Favorites from './pages/Favorites'
 import ChangePassword from './pages/ChangePassword'
+import Packages from './pages/Packages'
+import PackageDetails from './pages/PackageDetails'
+import BookingForm from './pages/BookingForm'
+import MyBookings from './pages/MyBookings'
+import BookingDetails from './pages/BookingDetails'
+import Notifications from './pages/Notifications'
+import MyEnquiries from './pages/MyEnquiries'
+import Guides from './pages/Guides'
+import GuideDetails from './pages/GuideDetails'
+import MyGuideBookings from './pages/MyGuideBookings'
 
 import './App.css'
+import './styles/packages.css'
 
 function App() {
   return (
@@ -24,6 +35,12 @@ function App() {
         element={<DestinationDetails />}
       />
 
+      {/* Public trip pages */}
+      <Route path="/packages" element={<Packages />} />
+      <Route path="/packages/:id" element={<PackageDetails />} />
+      <Route path="/guides" element={<Guides />} />
+      <Route path="/guides/:id" element={<GuideDetails />} />
+
       <Route path="/register" element={<Register />} />
       <Route path="/login" element={<Login />} />
 
@@ -33,6 +50,13 @@ function App() {
         <Route path="/profile" element={<Profile />} />
         <Route path="/favorites" element={<Favorites />} />
         <Route path="/change-password" element={<ChangePassword />} />
+
+        <Route path="/packages/:id/book" element={<BookingForm />} />
+        <Route path="/my-bookings" element={<MyBookings />} />
+        <Route path="/my-bookings/:id" element={<BookingDetails />} />
+        <Route path="/my-enquiries" element={<MyEnquiries />} />
+        <Route path="/my-guide-bookings" element={<MyGuideBookings />} />
+        <Route path="/notifications" element={<Notifications />} />
       </Route>
 
       {/* Manager-only pages */}

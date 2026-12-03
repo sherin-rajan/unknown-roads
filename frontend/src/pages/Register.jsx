@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { registerUser } from '../services/authService'
 
 function Register() {
   const navigate = useNavigate()
+  const location = useLocation()
 
   const [formData, setFormData] = useState({
     username: '',
@@ -32,7 +33,10 @@ function Register() {
     try {
       await registerUser(formData)
       navigate('/login', {
-        state: { message: 'Account created successfully. Please log in.' },
+        state: {
+          message: 'Account created successfully. Please log in.',
+          from: location.state?.from,
+        },
       })
     } catch (err) {
       const data = err.response?.data

@@ -15,6 +15,11 @@ class NotificationSerializer(serializers.ModelSerializer):
         read_only=True
     )
 
+    guide_booking = serializers.IntegerField(
+        source="guide_booking_id",
+        read_only=True
+    )
+
     class Meta:
         model = Notification
         fields = [
@@ -23,6 +28,7 @@ class NotificationSerializer(serializers.ModelSerializer):
             "message",
             "notification_type",
             "booking",
+            "guide_booking",
             "booking_reference",
             "package_name",
             "is_read",

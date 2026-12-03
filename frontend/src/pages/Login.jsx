@@ -104,7 +104,7 @@ function Login() {
         </form>
 
         <p className="auth-footer">
-          Don't have an account? <Link to="/register">Create one</Link>
+          Don't have an account? <Link to="/register" state={{ from: location.state?.from }}>Create one</Link>
         </p>
       </section>
     </main>

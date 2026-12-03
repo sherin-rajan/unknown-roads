@@ -35,4 +35,4 @@ frontend/dist/
 .DS_Store
 Thumbs.db
 
-
+private_media/

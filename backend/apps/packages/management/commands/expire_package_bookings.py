@@ -4,6 +4,7 @@ from django.utils import timezone
 
 from apps.notifications.services import create_notification
 from apps.packages.models import (
+    GuideBooking,
     PackageBooking,
     PackageDeparture,
     BookingStatusHistory,
@@ -107,8 +108,61 @@ class Command(BaseCommand):
 
                 expired_count += 1
 
+        expired_guide_count = self.expire_guide_bookings()
+
         self.stdout.write(
             self.style.SUCCESS(
-                f"Booking expiry completed. {expired_count} booking(s) expired."
+                f"Booking expiry completed. {expired_count} booking(s) and "
+                f"{expired_guide_count} guide booking(s) expired."
             )
         )
+
+    def expire_guide_bookings(self):
+        """Pending guide bookings that were not answered in time."""
+        overdue_ids = list(
+            GuideBooking.objects.filter(
+                booking_status="pending",
+                reservation_expires_at__isnull=False,
+                reservation_expires_at__lte=timezone.now(),
+            ).values_list("id", flat=True)
+        )
+
+        count = 0
+
+        for booking_id in overdue_ids:
+            with transaction.atomic():
+                try:
+                    booking = (
+                        GuideBooking.objects
+                        .select_for_update()
+                        .select_related("guide")
+                        .get(pk=booking_id)
+                    )
+                except GuideBooking.DoesNotExist:
+                    continue
+
+                if (
+                    booking.booking_status != "pending"
+                    or booking.reservation_expires_at is None
+                    or booking.reservation_expires_at > timezone.now()
+                ):
+                    continue
+
+                booking.booking_status = "expired"
+                booking.save(update_fields=["booking_status", "updated_at"])
+
+                create_notification(
+                    recipient=booking.user,
+                    booking=None,
+                    title="Guide booking expired",
+                    message=(
+                        f"Your request for {booking.guide.name} expired "
+                        "because it was not confirmed in time."
+                    ),
+                    notification_type="guide_booking_expired",
+                    guide_booking_id=booking.id,
+                )
+
+                count += 1
+
+        return count

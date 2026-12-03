@@ -6,6 +6,15 @@ import { getCategories } from '../services/categoryService'
 import Navbar from '../components/Navbar'
 import Hero from '../components/Hero'
 import DestinationFilters from '../components/DestinationFilters'
+import Footer from '../components/Footer'
+import {
+  FinalCta,
+  GuidesTeaser,
+  HomePackages,
+  HowItWorks,
+  TripTypes,
+  TrustStrip,
+} from '../components/home/HomeSections'
 
 function Home() {
   const [destinations, setDestinations] = useState([])
@@ -106,6 +115,8 @@ function Home() {
       <main>
         <Hero />
 
+        <TrustStrip />
+
         <section className="intro" id="about">
           <p className="section-label">EXPLORE THE WORLD</p>
           <h2>Where will your next journey take you?</h2>
@@ -114,6 +125,12 @@ function Home() {
             your next unforgettable experience awaits.
           </p>
         </section>
+
+        <HomePackages />
+
+        <TripTypes />
+
+        <GuidesTeaser />
 
         <section className="destinations-section" id="destinations">
           <div className="destinations-heading">
@@ -227,7 +244,13 @@ function Home() {
             </div>
           )}
         </section>
+
+        <HowItWorks />
+
+        <FinalCta />
       </main>
+
+      <Footer />
     </div>
   )
 }

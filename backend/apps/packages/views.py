@@ -1,6 +1,10 @@
+import os
 from datetime import timedelta
 
-from django.db.models import ProtectedError
+from django.http import FileResponse
+from rest_framework.parsers import FormParser, MultiPartParser
+
+from django.db.models import ProtectedError, Q
 from django.utils import timezone
 from rest_framework import generics
 from rest_framework.permissions import AllowAny
@@ -18,7 +22,8 @@ from .models import (TravelPackage,
                      PackageBooking,
                      BookingStatusHistory,
                      PrivateOption,
-                     StartPoint)
+                     StartPoint,
+                     StudentProof)
 from apps.notifications.services import (
     create_notification,
     notify_managers,
@@ -41,7 +46,9 @@ from .serializers import (
     CustomerPackageBookingCancelSerializer,
     ManagerPrivateOptionSerializer,
     StartPointSerializer,
+    DepartureCancelSerializer,
 )
+from .services import DepartureAlreadyCancelled, cancel_departure
 
 # How long a customer has to pay after the manager approves a booking.
 PAYMENT_WINDOW = timedelta(hours=24)
@@ -58,13 +65,45 @@ class PublishedPackageListView(generics.ListAPIView):
     serializer_class = TravelPackageListSerializer
 
     def get_queryset(self):
-        return (
+        queryset = (
             TravelPackage.objects
             .filter(publication_status="published")
             .select_related("main_destination")
-            .prefetch_related("categories")
+            .prefetch_related(
+                "categories",
+                "departures",
+                "departures__private_options",
+            )
             .order_by("-created_at")
         )
+
+        params = self.request.query_params
+
+        destination = params.get("destination", "")
+        if destination.isdigit():
+            queryset = queryset.filter(main_destination_id=int(destination))
+
+        trip_mode = params.get("trip_mode", "")
+        if trip_mode in ("private", "group"):
+            queryset = queryset.filter(trip_mode=trip_mode)
+
+        group_type = params.get("group_type", "")
+        if group_type in ("open_group", "student_group"):
+            queryset = queryset.filter(group_type=group_type)
+
+        category = params.get("category", "")
+        if category.isdigit():
+            queryset = queryset.filter(categories__id=int(category))
+
+        search = params.get("search", "").strip()
+        if search:
+            queryset = queryset.filter(
+                Q(name__icontains=search)
+                | Q(description__icontains=search)
+                | Q(main_destination__name__icontains=search)
+            )
+
+        return queryset.distinct()
 
 
 class PublishedPackageDetailView(generics.RetrieveAPIView):
@@ -276,6 +315,139 @@ class ManagerPrivateOptionDetailView(generics.RetrieveUpdateDestroyAPIView):
         return context
 
 
+class ManagerPackageDepartureCancelView(generics.GenericAPIView):
+    permission_classes = [IsManager]
+    serializer_class = DepartureCancelSerializer
+
+    def post(self, request, package_id, departure_id):
+        departure = generics.get_object_or_404(
+            PackageDeparture,
+            pk=departure_id,
+            package_id=package_id,
+        )
+
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        try:
+            cancelled = cancel_departure(
+                departure.id,
+                serializer.validated_data["reason"],
+                changed_by=request.user,
+            )
+        except DepartureAlreadyCancelled:
+            return Response(
+                {"detail": "This departure is already cancelled."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        return Response(
+            {
+                "message": "Departure cancelled.",
+                "cancelled_bookings": cancelled,
+            },
+            status=status.HTTP_200_OK,
+        )
+
+
+ALLOWED_PROOF_EXTENSIONS = {".pdf", ".jpg", ".jpeg", ".png"}
+MAX_PROOF_SIZE = 5 * 1024 * 1024  # 5 MB
+
+
+def proof_response(booking):
+    proof = StudentProof.objects.filter(booking=booking).first()
+
+    if proof is None:
+        return Response(
+            {"detail": "No authorisation letter has been uploaded."},
+            status=status.HTTP_404_NOT_FOUND,
+        )
+
+    return FileResponse(
+        proof.file.open("rb"),
+        filename=os.path.basename(proof.file.name),
+    )
+
+
+class CustomerStudentProofView(generics.GenericAPIView):
+    """Upload (POST) or view (GET) the authorisation letter of own booking."""
+
+    permission_classes = [IsCustomer]
+    parser_classes = [MultiPartParser, FormParser]
+    serializer_class = DepartureCancelSerializer  # unused, file upload only
+
+    def get_booking(self):
+        return generics.get_object_or_404(
+            PackageBooking.objects.select_related("package"),
+            pk=self.kwargs["pk"],
+            user=self.request.user,
+        )
+
+    def get(self, request, pk):
+        return proof_response(self.get_booking())
+
+    @transaction.atomic
+    def post(self, request, pk):
+        booking = self.get_booking()
+
+        if booking.package.group_type != "student_group":
+            return Response(
+                {"detail": "Only student trip bookings need a letter."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        if booking.booking_status not in ("pending", "awaiting_payment"):
+            return Response(
+                {"detail": "The letter can no longer be changed for this booking."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        uploaded = request.FILES.get("file")
+
+        if uploaded is None:
+            return Response(
+                {"file": ["Choose a file to upload."]},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        extension = os.path.splitext(uploaded.name)[1].lower()
+
+        if extension not in ALLOWED_PROOF_EXTENSIONS:
+            return Response(
+                {"file": ["Upload a PDF, JPG or PNG file."]},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        if uploaded.size > MAX_PROOF_SIZE:
+            return Response(
+                {"file": ["The file must be 5 MB or smaller."]},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        existing = StudentProof.objects.filter(booking=booking).first()
+
+        if existing is not None:
+            existing.file.delete(save=False)
+            existing.file = uploaded
+            existing.save()
+        else:
+            StudentProof.objects.create(booking=booking, file=uploaded)
+
+        return Response(
+            {"message": "Authorisation letter uploaded."},
+            status=status.HTTP_201_CREATED,
+        )
+
+
+class ManagerStudentProofView(generics.GenericAPIView):
+    permission_classes = [IsManager]
+    serializer_class = DepartureCancelSerializer  # unused
+
+    def get(self, request, pk):
+        booking = generics.get_object_or_404(PackageBooking, pk=pk)
+        return proof_response(booking)
+
+
 class GroupSizeListView(generics.ListAPIView):
     queryset = GroupSize.objects.all().order_by("capacity")
     serializer_class = GroupSizeSerializer
@@ -355,7 +527,7 @@ class CustomerPackageBookingDetailView(generics.RetrieveAPIView):
             PackageBooking.objects
             .filter(user=self.request.user)
             .select_related("package", "departure")
-            .prefetch_related("travellers")
+            .prefetch_related("travellers", "status_history")
         )
 
 class ManagerPackageBookingListView(generics.ListAPIView):
