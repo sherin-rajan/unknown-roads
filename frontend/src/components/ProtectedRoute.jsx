@@ -1,16 +1,13 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { getDashboardPath } from '../utils/roleRoutes'
 
 function ProtectedRoute({ allowedRoles }) {
   const { user, loading } = useAuth()
   const location = useLocation()
 
   if (loading) {
-    return (
-      <div className="empty-message">
-        Checking your account...
-      </div>
-    )
+    return <div className="empty-message">Checking your account...</div>
   }
 
   if (!user) {
@@ -23,13 +20,10 @@ function ProtectedRoute({ allowedRoles }) {
     )
   }
 
-  if (allowedRoles && !allowedRoles.includes(user.role)) {
-    const correctDashboard =
-      user.role === 'manager'
-        ? '/manager-dashboard'
-        : '/dashboard'
-
-    return <Navigate to={correctDashboard} replace />
+  // Django superusers are the supreme administrators and may access all
+  // application routes, regardless of the stored profile role.
+  if (user.role !== 'admin' && allowedRoles && !allowedRoles.includes(user.role)) {
+    return <Navigate to={getDashboardPath(user.role)} replace />
   }
 
   return <Outlet />

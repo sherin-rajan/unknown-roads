@@ -153,6 +153,7 @@ class CustomerGuideBookingCancelView(APIView):
 class ManagerGuideListCreateView(generics.ListCreateAPIView):
     serializer_class = ManagerGuideSerializer
     permission_classes = [IsManager]
+    pagination_class = None
     queryset = Guide.objects.all().prefetch_related("destinations")
 
 
@@ -179,6 +180,7 @@ class ManagerGuideDetailView(generics.RetrieveUpdateDestroyAPIView):
 class ManagerGuideBookingListView(generics.ListAPIView):
     serializer_class = ManagerGuideBookingSerializer
     permission_classes = [IsManager]
+    pagination_class = None
 
     def get_queryset(self):
         queryset = GuideBooking.objects.select_related(

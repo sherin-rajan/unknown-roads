@@ -6,7 +6,7 @@ from rest_framework.response import Response
 from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
 from .models import UserProfile
-from .permissions import IsCustomer, IsManager
+from .permissions import IsCustomer, IsManager, IsTeacher
 from .serializers.register import (RegisterSerializer,CurrentUserSerializer,)
 from .serializers.profile import CustomerProfileSerializer
 from .serializers.password import ChangePasswordSerializer
@@ -17,6 +17,7 @@ from apps.packages.models import (
     TravelPackage,
     PackageBooking,
     PackageEnquiry,
+    Guide,
 )
 from apps.notifications.models import Notification
 
@@ -64,7 +65,7 @@ def logout_view(request):
     )
 
 @api_view(["GET", "PATCH", "PUT"])
-@permission_classes([IsAuthenticated, IsCustomer])
+@permission_classes([IsAuthenticated])
 def customer_profile(request):
     profile = request.user.profile
 
@@ -244,8 +245,29 @@ def manager_dashboard(request):
             status="pending"
         ).count(),
 
+        "total_guides": Guide.objects.count(),
+    })
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated, IsTeacher])
+def teacher_dashboard(request):
+    """Basic teacher overview; detailed student-trip tools come in Phase 5."""
+    user = request.user
+    today = timezone.localdate()
+    bookings = PackageBooking.objects.filter(user=user)
+
+    return Response({
+        "total_bookings": bookings.count(),
+        "upcoming_trips": bookings.filter(
+            booking_status="confirmed",
+            departure__start_date__gte=today
+        ).count(),
+        "pending_bookings": bookings.filter(
+            booking_status="pending"
+        ).count(),
+        "total_enquiries": PackageEnquiry.objects.filter(user=user).count(),
         "unread_notifications": Notification.objects.filter(
-            recipient=request.user,
+            recipient=user,
             is_read=False
         ).count(),
     })

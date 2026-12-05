@@ -1,0 +1,217 @@
+[
+{
+  "model": "destinations.category",
+  "pk": 1,
+  "fields": {
+    "name": "Nature & Scenic Beauty",
+    "description": "Explore beautiful natural landscapes, lush green surroundings, peaceful valleys and breathtaking viewpoints."
+  }
+},
+{
+  "model": "destinations.category",
+  "pk": 2,
+  "fields": {
+    "name": "Hills & Mountains",
+    "description": "Discover stunning hill regions, mountain landscapes, scenic peaks and refreshing high-altitude destinations."
+  }
+},
+{
+  "model": "destinations.category",
+  "pk": 3,
+  "fields": {
+    "name": "Waterfalls & Water Bodies",
+    "description": "Visit beautiful waterfalls, rivers, lakes and other water attractions surrounded by nature."
+  }
+},
+{
+  "model": "destinations.category",
+  "pk": 4,
+  "fields": {
+    "name": "Culture & Heritage",
+    "description": "Experience the traditions, history, architecture, monasteries, historical landmarks and cultural heritage of the region."
+  }
+},
+{
+  "model": "destinations.category",
+  "pk": 5,
+  "fields": {
+    "name": "Wildlife & Biodiversity",
+    "description": "Discover rich biodiversity, wildlife sanctuaries, national parks, rare species and natural habitats."
+  }
+},
+{
+  "model": "destinations.category",
+  "pk": 6,
+  "fields": {
+    "name": "Adventure & Outdoor Activities",
+    "description": "Enjoy outdoor experiences such as trekking, hiking, camping, rafting and exploring exciting natural trails."
+  }
+},
+{
+  "model": "destinations.category",
+  "pk": 7,
+  "fields": {
+    "name": "Islands & River Islands",
+    "description": "Explore unique islands and river islands, their scenic surroundings, local communities and distinctive natural beauty."
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 1,
+  "fields": {
+    "name": "Tawang",
+    "state": "Arunachal Pradesh",
+    "location": "Tawang, Arunachal Pradesh",
+    "description": "Discover breathtaking Himalayan landscapes, ancient monasteries, peaceful lakes, and the unique culture of the Monpa people.",
+    "image": "destinations/tawang.jpg",
+    "is_featured": true,
+    "best_season": "",
+    "altitude_m": null,
+    "permit_info": "",
+    "how_to_reach": "",
+    "safety_notes": "",
+    "created_at": "2026-10-13T14:11:56.749Z",
+    "categories": [
+      1,
+      2,
+      4
+    ]
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 2,
+  "fields": {
+    "name": "Dawki",
+    "state": "Meghalaya",
+    "location": "Dawki, West Jaintia Hills, Meghalaya",
+    "description": "Experience the crystal-clear waters of the Umngot River, enjoy boating, and explore the beautiful natural scenery near the India–Bangladesh border.",
+    "image": "destinations/Dawki.jpg",
+    "is_featured": true,
+    "best_season": "",
+    "altitude_m": null,
+    "permit_info": "",
+    "how_to_reach": "",
+    "safety_notes": "",
+    "created_at": "2026-10-13T14:14:42.018Z",
+    "categories": [
+      2,
+      4,
+      5,
+      7
+    ]
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 3,
+  "fields": {
+    "name": "Ziro Valley",
+    "state": "Arunachal Pradesh",
+    "location": "Ziro, Lower Subansiri district, Arunachal Pradesh",
+    "description": "Escape into a peaceful valley surrounded by green rice fields, pine-covered hills, and traditional Apatani villages. Enjoy nature, local culture, and a slower pace of travel.",
+    "image": "destinations/ziro_valley.jpg",
+    "is_featured": false,
+    "best_season": "",
+    "altitude_m": null,
+    "permit_info": "",
+    "how_to_reach": "",
+    "safety_notes": "",
+    "created_at": "2026-10-14T08:42:52.973Z",
+    "categories": [
+      1,
+      4
+    ]
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 7,
+  "fields": {
+    "name": "Majuli Island",
+    "state": "Assam",
+    "location": "Majuli, Assam",
+    "description": "Explore river-island landscapes, traditional satras, local art, and Assamese cultural heritage. Discover the traditions and everyday life of the island's communities.",
+    "image": "destinations/mujuli_island.jpg",
+    "is_featured": false,
+    "best_season": "",
+    "altitude_m": null,
+    "permit_info": "",
+    "how_to_reach": "",
+    "safety_notes": "",
+    "created_at": "2026-10-14T08:58:22.090Z",
+    "categories": [
+      2,
+      3,
+      6
+    ]
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 8,
+  "fields": {
+    "name": "Majuli",
+    "state": "Assam",
+    "location": "Brahmaputra river, Assam",
+    "description": "One of the largest river islands in the world, known for its Vaishnavite monasteries (satras), mask making and birdlife.",
+    "image": "",
+    "is_featured": true,
+    "best_season": "",
+    "altitude_m": null,
+    "permit_info": "",
+    "how_to_reach": "",
+    "safety_notes": "",
+    "created_at": "2026-12-01T12:52:53.438Z",
+    "categories": [
+      4,
+      5,
+      7
+    ]
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 9,
+  "fields": {
+    "name": "Dzükou Valley",
+    "state": "Nagaland",
+    "location": "Near Kohima, Nagaland",
+    "description": "A rolling high valley reached by trek, known for seasonal flowers and open camping.",
+    "image": "",
+    "is_featured": false,
+    "best_season": "",
+    "altitude_m": null,
+    "permit_info": "",
+    "how_to_reach": "",
+    "safety_notes": "",
+    "created_at": "2026-12-01T12:52:53.443Z",
+    "categories": [
+      2,
+      6
+    ]
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 10,
+  "fields": {
+    "name": "Dawki & Mawlynnong",
+    "state": "Meghalaya",
+    "location": "Khasi and Jaintia Hills, Meghalaya",
+    "description": "A clear river on the Bangladesh border and a clean village known for living root bridges nearby.",
+    "image": "",
+    "is_featured": false,
+    "best_season": "",
+    "altitude_m": null,
+    "permit_info": "",
+    "how_to_reach": "",
+    "safety_notes": "",
+    "created_at": "2026-12-01T12:52:53.446Z",
+    "categories": [
+      1,
+      3
+    ]
+  }
+}
+]

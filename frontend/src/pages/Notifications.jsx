@@ -9,11 +9,13 @@ import {
   markNotificationRead,
 } from '../services/notificationService'
 import { formatDateTime } from '../utils/format'
+import { useAuth } from '../context/AuthContext'
 
 const PAGE_SIZE = 5
 
 function Notifications() {
   const navigate = useNavigate()
+  const { user } = useAuth()
 
   const [items, setItems] = useState([])
   const [totalCount, setTotalCount] = useState(0)
@@ -51,9 +53,9 @@ function Notifications() {
     }
 
     if (notification.booking) {
-      navigate(`/my-bookings/${notification.booking}`)
+      navigate(user?.role === 'manager' ? `/manager/bookings/${notification.booking}` : `/my-bookings/${notification.booking}`)
     } else if (notification.guide_booking) {
-      navigate('/my-guide-bookings')
+      navigate(user?.role === 'manager' ? '/manager/guides?tab=bookings' : '/my-guide-bookings')
     } else {
       load()
     }

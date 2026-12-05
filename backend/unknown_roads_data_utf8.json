@@ -1,0 +1,3903 @@
+[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$JwZ0ZiGfPTXoArayNjVfsg$N19yBGmbGNpcXSLr2ywYW5ExbW1004p2Xlqga6XCvfU=",
+    "last_login": "2026-11-02T06:33:33.600Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-10-13T13:45:58.203Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$wqv7WJNFUNMLi4pyDfAb5b$9vNpmbEnHLg4cjk1QivGO75MxmHrEcfV+o5Kt/gRhsQ=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "jacob_sebastian",
+    "first_name": "Jacob",
+    "last_name": "Sebastian",
+    "email": "jacob@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-23T17:00:17.169Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$G8BZPRMAqJjzHZEUKnryH0$rkZutdOIURGhC5ySoNMRLfJviFC9NoV9v9/zfoDJikg=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "anna_john",
+    "first_name": "Anna",
+    "last_name": "John",
+    "email": "anna@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-10-28T14:57:54.758Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 4,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$5EpEDDX5TLXJQZg3EG7ZUk$SMVhUZ9FoqLUyhm9+mbLkhtHFh3FDBLGeRwChzhuhgM=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "manager",
+    "first_name": "Unknown Roads",
+    "last_name": "Manager",
+    "email": "manager@gmail.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-05T06:26:32.350Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 5,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$KEIHcPynQfnVOQWhbikTGv$ORQdgl3MwXKD7fClkqsvfcJKKqBOQl50rMvTFPkRmF8=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "manager_demo",
+    "first_name": "Manager",
+    "last_name": "",
+    "email": "manager_demo@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-01T12:52:53.686Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 6,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$S3Fe77w5KJtdSveTdmpuJr$urgUhi5kj7jUQWsXiTSqTHplDyzG6iZ5VNX0p3Wfc6w=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "customer_demo",
+    "first_name": "Asha",
+    "last_name": "",
+    "email": "customer_demo@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-01T12:52:54.552Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 7,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$yIZATbsYFfsKOvjjR501IK$zgu4ZMbgx/uASj+Oy2ek6KJEQPQJxJOME31cxaayczQ=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "teacher_demo",
+    "first_name": "Rahul",
+    "last_name": "",
+    "email": "teacher_demo@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-01T12:52:55.228Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "destinations.category",
+  "pk": 1,
+  "fields": {
+    "name": "Nature & Scenic Beauty",
+    "description": "Explore beautiful natural landscapes, lush green surroundings, peaceful valleys and breathtaking viewpoints."
+  }
+},
+{
+  "model": "destinations.category",
+  "pk": 2,
+  "fields": {
+    "name": "Hills & Mountains",
+    "description": "Discover stunning hill regions, mountain landscapes, scenic peaks and refreshing high-altitude destinations."
+  }
+},
+{
+  "model": "destinations.category",
+  "pk": 3,
+  "fields": {
+    "name": "Waterfalls & Water Bodies",
+    "description": "Visit beautiful waterfalls, rivers, lakes and other water attractions surrounded by nature."
+  }
+},
+{
+  "model": "destinations.category",
+  "pk": 4,
+  "fields": {
+    "name": "Culture & Heritage",
+    "description": "Experience the traditions, history, architecture, monasteries, historical landmarks and cultural heritage of the region."
+  }
+},
+{
+  "model": "destinations.category",
+  "pk": 5,
+  "fields": {
+    "name": "Wildlife & Biodiversity",
+    "description": "Discover rich biodiversity, wildlife sanctuaries, national parks, rare species and natural habitats."
+  }
+},
+{
+  "model": "destinations.category",
+  "pk": 6,
+  "fields": {
+    "name": "Adventure & Outdoor Activities",
+    "description": "Enjoy outdoor experiences such as trekking, hiking, camping, rafting and exploring exciting natural trails."
+  }
+},
+{
+  "model": "destinations.category",
+  "pk": 7,
+  "fields": {
+    "name": "Islands & River Islands",
+    "description": "Explore unique islands and river islands, their scenic surroundings, local communities and distinctive natural beauty."
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 1,
+  "fields": {
+    "name": "Tawang",
+    "state": "Arunachal Pradesh",
+    "location": "Tawang, Arunachal Pradesh",
+    "description": "Discover breathtaking Himalayan landscapes, ancient monasteries, peaceful lakes, and the unique culture of the Monpa people.",
+    "image": "destinations/tawang.jpg",
+    "is_featured": true,
+    "best_season": "",
+    "altitude_m": null,
+    "permit_info": "",
+    "how_to_reach": "",
+    "safety_notes": "",
+    "created_at": "2026-10-13T14:11:56.749Z",
+    "categories": [
+      1,
+      2,
+      4
+    ]
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 2,
+  "fields": {
+    "name": "Dawki",
+    "state": "Meghalaya",
+    "location": "Dawki, West Jaintia Hills, Meghalaya",
+    "description": "Experience the crystal-clear waters of the Umngot River, enjoy boating, and explore the beautiful natural scenery near the India–Bangladesh border.",
+    "image": "destinations/Dawki.jpg",
+    "is_featured": true,
+    "best_season": "",
+    "altitude_m": null,
+    "permit_info": "",
+    "how_to_reach": "",
+    "safety_notes": "",
+    "created_at": "2026-10-13T14:14:42.018Z",
+    "categories": [
+      2,
+      4,
+      5,
+      7
+    ]
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 3,
+  "fields": {
+    "name": "Ziro Valley",
+    "state": "Arunachal Pradesh",
+    "location": "Ziro, Lower Subansiri district, Arunachal Pradesh",
+    "description": "Escape into a peaceful valley surrounded by green rice fields, pine-covered hills, and traditional Apatani villages. Enjoy nature, local culture, and a slower pace of travel.",
+    "image": "destinations/ziro_valley.jpg",
+    "is_featured": false,
+    "best_season": "",
+    "altitude_m": null,
+    "permit_info": "",
+    "how_to_reach": "",
+    "safety_notes": "",
+    "created_at": "2026-10-14T08:42:52.973Z",
+    "categories": [
+      1,
+      4
+    ]
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 7,
+  "fields": {
+    "name": "Majuli Island",
+    "state": "Assam",
+    "location": "Majuli, Assam",
+    "description": "Explore river-island landscapes, traditional satras, local art, and Assamese cultural heritage. Discover the traditions and everyday life of the island's communities.",
+    "image": "destinations/mujuli_island.jpg",
+    "is_featured": false,
+    "best_season": "",
+    "altitude_m": null,
+    "permit_info": "",
+    "how_to_reach": "",
+    "safety_notes": "",
+    "created_at": "2026-10-14T08:58:22.090Z",
+    "categories": [
+      2,
+      3,
+      6
+    ]
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 8,
+  "fields": {
+    "name": "Majuli",
+    "state": "Assam",
+    "location": "Brahmaputra river, Assam",
+    "description": "One of the largest river islands in the world, known for its Vaishnavite monasteries (satras), mask making and birdlife.",
+    "image": "",
+    "is_featured": true,
+    "best_season": "",
+    "altitude_m": null,
+    "permit_info": "",
+    "how_to_reach": "",
+    "safety_notes": "",
+    "created_at": "2026-12-01T12:52:53.438Z",
+    "categories": [
+      4,
+      5,
+      7
+    ]
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 9,
+  "fields": {
+    "name": "Dzükou Valley",
+    "state": "Nagaland",
+    "location": "Near Kohima, Nagaland",
+    "description": "A rolling high valley reached by trek, known for seasonal flowers and open camping.",
+    "image": "",
+    "is_featured": false,
+    "best_season": "",
+    "altitude_m": null,
+    "permit_info": "",
+    "how_to_reach": "",
+    "safety_notes": "",
+    "created_at": "2026-12-01T12:52:53.443Z",
+    "categories": [
+      2,
+      6
+    ]
+  }
+},
+{
+  "model": "destinations.destination",
+  "pk": 10,
+  "fields": {
+    "name": "Dawki & Mawlynnong",
+    "state": "Meghalaya",
+    "location": "Khasi and Jaintia Hills, Meghalaya",
+    "description": "A clear river on the Bangladesh border and a clean village known for living root bridges nearby.",
+    "image": "",
+    "is_featured": false,
+    "best_season": "",
+    "altitude_m": null,
+    "permit_info": "",
+    "how_to_reach": "",
+    "safety_notes": "",
+    "created_at": "2026-12-01T12:52:53.446Z",
+    "categories": [
+      1,
+      3
+    ]
+  }
+},
+{
+  "model": "destinations.favorite",
+  "pk": 2,
+  "fields": {
+    "user": 2,
+    "destination": 1,
+    "created_at": "2026-10-28T17:12:57.395Z"
+  }
+},
+{
+  "model": "notifications.notification",
+  "pk": 1,
+  "fields": {
+    "recipient": 4,
+    "booking": 6,
+    "guide_booking_id": null,
+    "title": "New package booking",
+    "message": "jacob_sebastian submitted a booking for Test Group Departure Package.",
+    "notification_type": "new_booking",
+    "is_read": false,
+    "created_at": "2026-11-09T07:25:58.533Z"
+  }
+},
+{
+  "model": "notifications.notification",
+  "pk": 2,
+  "fields": {
+    "recipient": 2,
+    "booking": 6,
+    "guide_booking_id": null,
+    "title": "Booking confirmed",
+    "message": "Your booking for Test Group Departure Package has been confirmed.",
+    "notification_type": "booking_confirmed",
+    "is_read": true,
+    "created_at": "2026-11-09T07:28:48.657Z"
+  }
+},
+{
+  "model": "notifications.notification",
+  "pk": 3,
+  "fields": {
+    "recipient": 2,
+    "booking": 6,
+    "guide_booking_id": null,
+    "title": "Booking cancelled",
+    "message": "Your booking for Test Group Departure Package has been cancelled by the manager.",
+    "notification_type": "booking_cancelled",
+    "is_read": true,
+    "created_at": "2026-11-09T07:29:49.113Z"
+  }
+},
+{
+  "model": "notifications.notification",
+  "pk": 4,
+  "fields": {
+    "recipient": 4,
+    "booking": 7,
+    "guide_booking_id": null,
+    "title": "New package booking",
+    "message": "jacob_sebastian submitted a booking for Test Group Departure Package.",
+    "notification_type": "new_booking",
+    "is_read": false,
+    "created_at": "2026-11-09T07:30:43.364Z"
+  }
+},
+{
+  "model": "notifications.notification",
+  "pk": 5,
+  "fields": {
+    "recipient": 4,
+    "booking": 7,
+    "guide_booking_id": null,
+    "title": "Customer cancelled booking",
+    "message": "jacob_sebastian cancelled the booking for Test Group Departure Package.",
+    "notification_type": "customer_cancelled",
+    "is_read": false,
+    "created_at": "2026-11-09T07:31:19.591Z"
+  }
+},
+{
+  "model": "notifications.notification",
+  "pk": 6,
+  "fields": {
+    "recipient": 4,
+    "booking": 8,
+    "guide_booking_id": null,
+    "title": "New package booking",
+    "message": "jacob_sebastian submitted a booking for Test Group Departure Package.",
+    "notification_type": "new_booking",
+    "is_read": false,
+    "created_at": "2026-11-09T07:33:04.072Z"
+  }
+},
+{
+  "model": "notifications.notification",
+  "pk": 7,
+  "fields": {
+    "recipient": 2,
+    "booking": 8,
+    "guide_booking_id": null,
+    "title": "Booking expired",
+    "message": "Your booking for Test Group Departure Package expired because the reservation period ended.",
+    "notification_type": "booking_expired",
+    "is_read": true,
+    "created_at": "2026-11-09T07:35:16.164Z"
+  }
+},
+{
+  "model": "notifications.notification",
+  "pk": 8,
+  "fields": {
+    "recipient": 4,
+    "booking": 9,
+    "guide_booking_id": null,
+    "title": "New package booking",
+    "message": "jacob_sebastian submitted a booking for Test Departure Package.",
+    "notification_type": "new_booking",
+    "is_read": false,
+    "created_at": "2026-11-12T02:01:41.092Z"
+  }
+},
+{
+  "model": "notifications.notification",
+  "pk": 9,
+  "fields": {
+    "recipient": 4,
+    "booking": 9,
+    "guide_booking_id": null,
+    "title": "Customer cancelled booking",
+    "message": "jacob_sebastian cancelled the booking for Test Departure Package.",
+    "notification_type": "customer_cancelled",
+    "is_read": false,
+    "created_at": "2026-11-12T02:03:52.348Z"
+  }
+},
+{
+  "model": "notifications.notification",
+  "pk": 10,
+  "fields": {
+    "recipient": 4,
+    "booking": 10,
+    "guide_booking_id": null,
+    "title": "New package booking",
+    "message": "jacob_sebastian submitted a booking for Test Group Departure Package.",
+    "notification_type": "new_booking",
+    "is_read": false,
+    "created_at": "2026-11-12T02:10:39.003Z"
+  }
+},
+{
+  "model": "notifications.notification",
+  "pk": 11,
+  "fields": {
+    "recipient": 4,
+    "booking": 10,
+    "guide_booking_id": null,
+    "title": "Customer cancelled booking",
+    "message": "jacob_sebastian cancelled the booking for Test Group Departure Package.",
+    "notification_type": "customer_cancelled",
+    "is_read": false,
+    "created_at": "2026-11-12T02:11:46.894Z"
+  }
+},
+{
+  "model": "trips.trip",
+  "pk": 1,
+  "fields": {
+    "user": 2,
+    "name": "North East",
+    "description": "My first planned trip",
+    "start_date": "2026-11-10",
+    "end_date": "2026-11-15",
+    "created_at": "2026-10-29T04:10:24.014Z",
+    "updated_at": "2026-10-29T04:10:24.014Z"
+  }
+},
+{
+  "model": "trips.tripdestination",
+  "pk": 1,
+  "fields": {
+    "trip": 1,
+    "destination": 1,
+    "visit_date": "2026-11-11",
+    "notes": "Explore the area",
+    "order": 1,
+    "created_at": "2026-10-29T04:19:06.668Z"
+  }
+},
+{
+  "model": "packages.packagecategory",
+  "pk": 1,
+  "fields": {
+    "name": "Nature & Scenic Beauty",
+    "description": ""
+  }
+},
+{
+  "model": "packages.packagecategory",
+  "pk": 2,
+  "fields": {
+    "name": "Adventure & Trekking",
+    "description": ""
+  }
+},
+{
+  "model": "packages.packagecategory",
+  "pk": 3,
+  "fields": {
+    "name": "Culture & Heritage",
+    "description": ""
+  }
+},
+{
+  "model": "packages.packagecategory",
+  "pk": 4,
+  "fields": {
+    "name": "Festival & Cultural Experiences",
+    "description": ""
+  }
+},
+{
+  "model": "packages.packagecategory",
+  "pk": 5,
+  "fields": {
+    "name": "Wildlife & Nature Exploration",
+    "description": ""
+  }
+},
+{
+  "model": "packages.packagecategory",
+  "pk": 6,
+  "fields": {
+    "name": "Relaxation & Leisure",
+    "description": ""
+  }
+},
+{
+  "model": "packages.packagecategory",
+  "pk": 7,
+  "fields": {
+    "name": "Adventure",
+    "description": "Treks, passes and outdoor challenges."
+  }
+},
+{
+  "model": "packages.packagecategory",
+  "pk": 8,
+  "fields": {
+    "name": "Festival",
+    "description": "Trips timed around local festivals and culture."
+  }
+},
+{
+  "model": "packages.packagecategory",
+  "pk": 9,
+  "fields": {
+    "name": "Calm",
+    "description": "Slow, relaxed trips with time to rest and explore."
+  }
+},
+{
+  "model": "packages.startpoint",
+  "pk": 1,
+  "fields": {
+    "name": "Guwahati Airport",
+    "city": "Guwahati",
+    "state": "Assam",
+    "point_type": "airport",
+    "code": "GAU",
+    "notes": "Meet the trip leader at the arrival area. Reaching this point is the traveller's responsibility.",
+    "is_active": true,
+    "created_at": "2026-12-02T11:53:48.940Z"
+  }
+},
+{
+  "model": "packages.startpoint",
+  "pk": 2,
+  "fields": {
+    "name": "Guwahati Railway Station",
+    "city": "Guwahati",
+    "state": "Assam",
+    "point_type": "railway",
+    "code": "GHY",
+    "notes": "Meet the trip leader outside the main entrance. Reaching this point is the traveller's responsibility.",
+    "is_active": true,
+    "created_at": "2026-12-02T11:53:48.945Z"
+  }
+},
+{
+  "model": "packages.startpoint",
+  "pk": 3,
+  "fields": {
+    "name": "Dimapur Railway Station",
+    "city": "Dimapur",
+    "state": "Nagaland",
+    "point_type": "railway",
+    "code": "DMV",
+    "notes": "Meet the trip leader outside the main entrance. Reaching this point is the traveller's responsibility.",
+    "is_active": true,
+    "created_at": "2026-12-02T11:53:48.949Z"
+  }
+},
+{
+  "model": "packages.startpoint",
+  "pk": 4,
+  "fields": {
+    "name": "Jorhat Airport",
+    "city": "Jorhat",
+    "state": "Assam",
+    "point_type": "airport",
+    "code": "JRH",
+    "notes": "Meet the trip leader at the arrival area. Reaching this point is the traveller's responsibility.",
+    "is_active": true,
+    "created_at": "2026-12-02T11:53:48.953Z"
+  }
+},
+{
+  "model": "packages.travelpackage",
+  "pk": 3,
+  "fields": {
+    "name": "Test Departure Package",
+    "description": "Temporary package for testing departure management.",
+    "cancellation_days_before": 7,
+    "main_destination": 2,
+    "trip_mode": "private",
+    "group_type": "",
+    "traveller_type": "",
+    "duration_days": 3,
+    "duration_nights": 2,
+    "status": "scheduled",
+    "publication_status": "published",
+    "cover_image": "",
+    "start_point": null,
+    "end_point": null,
+    "highlights": "",
+    "inclusions": "",
+    "exclusions": "",
+    "difficulty": "",
+    "booking_cutoff_days": 15,
+    "min_travellers": 1,
+    "min_age": null,
+    "max_age": null,
+    "students_per_teacher": 10,
+    "refund_percent": 100,
+    "icebreaker_enabled": false,
+    "icebreaker_minutes": 30,
+    "created_at": "2026-11-05T12:44:18.795Z",
+    "updated_at": "2026-11-11T15:56:25.953Z",
+    "categories": [
+      1
+    ]
+  }
+},
+{
+  "model": "packages.travelpackage",
+  "pk": 4,
+  "fields": {
+    "name": "Test Group Departure Package",
+    "description": "Temporary package for testing group departure capacity.",
+    "cancellation_days_before": 7,
+    "main_destination": 2,
+    "trip_mode": "group",
+    "group_type": "open_group",
+    "traveller_type": "",
+    "duration_days": 3,
+    "duration_nights": 2,
+    "status": "scheduled",
+    "publication_status": "draft",
+    "cover_image": "",
+    "start_point": null,
+    "end_point": null,
+    "highlights": "",
+    "inclusions": "",
+    "exclusions": "",
+    "difficulty": "",
+    "booking_cutoff_days": 15,
+    "min_travellers": 1,
+    "min_age": null,
+    "max_age": null,
+    "students_per_teacher": 10,
+    "refund_percent": 100,
+    "icebreaker_enabled": false,
+    "icebreaker_minutes": 30,
+    "created_at": "2026-11-05T13:24:48.066Z",
+    "updated_at": "2026-11-06T14:53:21.529Z",
+    "categories": [
+      1
+    ]
+  }
+},
+{
+  "model": "packages.travelpackage",
+  "pk": 5,
+  "fields": {
+    "name": "Tawang Monastery & Sela Pass Explorer",
+    "description": "Six days through the mountains of Tawang: the monastery, high passes, frozen lakes and quiet border villages, with a local guide.",
+    "cancellation_days_before": 10,
+    "main_destination": 1,
+    "trip_mode": "group",
+    "group_type": "open_group",
+    "traveller_type": "",
+    "duration_days": 6,
+    "duration_nights": 5,
+    "status": "scheduled",
+    "publication_status": "published",
+    "cover_image": "",
+    "start_point": 2,
+    "end_point": 2,
+    "highlights": "Tawang monastery\nSela Pass crossing\nBorder villages with a local guide",
+    "inclusions": "Stay in homestays and hotels\nBreakfast and dinner\nTransport during the trip\nLocal guide\nPermit arrangement",
+    "exclusions": "Travel to the start point\nLunch\nPersonal expenses\nTravel insurance",
+    "difficulty": "moderate",
+    "booking_cutoff_days": 15,
+    "min_travellers": 1,
+    "min_age": null,
+    "max_age": null,
+    "students_per_teacher": 10,
+    "refund_percent": 100,
+    "icebreaker_enabled": true,
+    "icebreaker_minutes": 30,
+    "created_at": "2026-12-01T12:52:53.469Z",
+    "updated_at": "2026-12-02T11:53:48.963Z",
+    "categories": [
+      7,
+      9
+    ]
+  }
+},
+{
+  "model": "packages.travelpackage",
+  "pk": 6,
+  "fields": {
+    "name": "Ziro Valley Festival Escape",
+    "description": "Five days in Ziro timed around local celebrations, with village walks, music and home-cooked food.",
+    "cancellation_days_before": 10,
+    "main_destination": 3,
+    "trip_mode": "group",
+    "group_type": "open_group",
+    "traveller_type": "",
+    "duration_days": 5,
+    "duration_nights": 4,
+    "status": "scheduled",
+    "publication_status": "published",
+    "cover_image": "",
+    "start_point": 2,
+    "end_point": 2,
+    "highlights": "Apatani villages\nFestival day\nPaddy field walks",
+    "inclusions": "Homestay\nAll meals\nTransport during the trip\nLocal guide",
+    "exclusions": "Travel to the start point\nPersonal expenses\nTravel insurance",
+    "difficulty": "easy",
+    "booking_cutoff_days": 15,
+    "min_travellers": 1,
+    "min_age": null,
+    "max_age": null,
+    "students_per_teacher": 10,
+    "refund_percent": 100,
+    "icebreaker_enabled": true,
+    "icebreaker_minutes": 30,
+    "created_at": "2026-12-01T12:52:53.535Z",
+    "updated_at": "2026-12-02T11:53:48.973Z",
+    "categories": [
+      8,
+      9
+    ]
+  }
+},
+{
+  "model": "packages.travelpackage",
+  "pk": 7,
+  "fields": {
+    "name": "Dzükou Valley Student Trek",
+    "description": "A supervised trek for school and college groups: camping, guided walks and team activities. Booked by a teacher.",
+    "cancellation_days_before": 14,
+    "main_destination": 9,
+    "trip_mode": "group",
+    "group_type": "student_group",
+    "traveller_type": "",
+    "duration_days": 5,
+    "duration_nights": 4,
+    "status": "scheduled",
+    "publication_status": "published",
+    "cover_image": "",
+    "start_point": 3,
+    "end_point": 3,
+    "highlights": "Supervised valley trek\nCamping\nTeam activities",
+    "inclusions": "Camping gear\nAll meals\nTrek guides\nTransport during the trip",
+    "exclusions": "Travel to the start point\nPersonal gear\nTravel insurance",
+    "difficulty": "challenging",
+    "booking_cutoff_days": 15,
+    "min_travellers": 1,
+    "min_age": null,
+    "max_age": null,
+    "students_per_teacher": 10,
+    "refund_percent": 100,
+    "icebreaker_enabled": false,
+    "icebreaker_minutes": 30,
+    "created_at": "2026-12-01T12:52:53.572Z",
+    "updated_at": "2026-12-02T11:53:48.981Z",
+    "categories": [
+      7
+    ]
+  }
+},
+{
+  "model": "packages.travelpackage",
+  "pk": 8,
+  "fields": {
+    "name": "Majuli Island Retreat",
+    "description": "A slow private trip across the river island: monasteries, mask makers, village stays and birdwatching.",
+    "cancellation_days_before": 7,
+    "main_destination": 8,
+    "trip_mode": "private",
+    "group_type": "",
+    "traveller_type": "",
+    "duration_days": 4,
+    "duration_nights": 3,
+    "status": "scheduled",
+    "publication_status": "published",
+    "cover_image": "",
+    "start_point": 4,
+    "end_point": 4,
+    "highlights": "Satras and mask making\nVillage stay\nBirdwatching",
+    "inclusions": "Village stay\nAll meals\nFerry crossing\nLocal guide",
+    "exclusions": "Travel to the start point\nPersonal expenses",
+    "difficulty": "easy",
+    "booking_cutoff_days": 15,
+    "min_travellers": 1,
+    "min_age": null,
+    "max_age": null,
+    "students_per_teacher": 10,
+    "refund_percent": 100,
+    "icebreaker_enabled": false,
+    "icebreaker_minutes": 30,
+    "created_at": "2026-12-01T12:52:53.607Z",
+    "updated_at": "2026-12-02T11:53:48.988Z",
+    "categories": [
+      9
+    ]
+  }
+},
+{
+  "model": "packages.travelpackage",
+  "pk": 9,
+  "fields": {
+    "name": "Meghalaya Living Roots & Dawki",
+    "description": "A private trip to the clear river at Dawki and the root bridges of the Khasi Hills. Bookings open soon.",
+    "cancellation_days_before": 7,
+    "main_destination": 10,
+    "trip_mode": "private",
+    "group_type": "",
+    "traveller_type": "",
+    "duration_days": 4,
+    "duration_nights": 3,
+    "status": "upcoming",
+    "publication_status": "published",
+    "cover_image": "",
+    "start_point": 1,
+    "end_point": 1,
+    "highlights": "Living root bridges\nDawki river boat ride",
+    "inclusions": "Hotel stay\nBreakfast\nPrivate vehicle\nLocal guide",
+    "exclusions": "Travel to the start point\nLunch and dinner\nPersonal expenses",
+    "difficulty": "moderate",
+    "booking_cutoff_days": 15,
+    "min_travellers": 1,
+    "min_age": null,
+    "max_age": null,
+    "students_per_teacher": 10,
+    "refund_percent": 100,
+    "icebreaker_enabled": false,
+    "icebreaker_minutes": 30,
+    "created_at": "2026-12-01T12:52:53.639Z",
+    "updated_at": "2026-12-02T11:53:49.033Z",
+    "categories": [
+      7,
+      9
+    ]
+  }
+},
+{
+  "model": "packages.groupsize",
+  "pk": 1,
+  "fields": {
+    "name": "small",
+    "capacity": 10
+  }
+},
+{
+  "model": "packages.groupsize",
+  "pk": 2,
+  "fields": {
+    "name": "medium",
+    "capacity": 15
+  }
+},
+{
+  "model": "packages.groupsize",
+  "pk": 3,
+  "fields": {
+    "name": "large",
+    "capacity": 30
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 2,
+  "fields": {
+    "package": 5,
+    "day_number": 1,
+    "title": "Meet and begin the journey",
+    "description": "Group meetup and first drive towards the hills.",
+    "activities": "Icebreaker meetup, drive, overnight stay",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 3,
+  "fields": {
+    "package": 5,
+    "day_number": 2,
+    "title": "Into the mountains",
+    "description": "Long scenic drive with stops at viewpoints.",
+    "activities": "Viewpoint stops, local lunch",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 4,
+  "fields": {
+    "package": 5,
+    "day_number": 3,
+    "title": "Sela Pass and Tawang",
+    "description": "Cross the high pass and reach Tawang.",
+    "activities": "Pass crossing, lake stop, evening walk",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 5,
+  "fields": {
+    "package": 5,
+    "day_number": 4,
+    "title": "Tawang monastery day",
+    "description": "Explore the monastery and the town.",
+    "activities": "Monastery visit, market walk",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 6,
+  "fields": {
+    "package": 5,
+    "day_number": 5,
+    "title": "Border villages",
+    "description": "Visit nearby villages with the guide.",
+    "activities": "Village walk, local food",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 7,
+  "fields": {
+    "package": 5,
+    "day_number": 6,
+    "title": "Return",
+    "description": "Start the return drive.",
+    "activities": "Drive back, trip ends",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 8,
+  "fields": {
+    "package": 6,
+    "day_number": 1,
+    "title": "Meet and travel",
+    "description": "Group meetup and drive to the valley.",
+    "activities": "Icebreaker meetup, drive",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 9,
+  "fields": {
+    "package": 6,
+    "day_number": 2,
+    "title": "Arrive in Ziro",
+    "description": "Settle in and walk through the paddy fields.",
+    "activities": "Field walk, sunset point",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 10,
+  "fields": {
+    "package": 6,
+    "day_number": 3,
+    "title": "Village and culture day",
+    "description": "Visit Apatani villages with the guide.",
+    "activities": "Village visit, craft demo",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 11,
+  "fields": {
+    "package": 6,
+    "day_number": 4,
+    "title": "Festival day",
+    "description": "Spend the day at the local celebration.",
+    "activities": "Festival, music, local dinner",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 12,
+  "fields": {
+    "package": 6,
+    "day_number": 5,
+    "title": "Return",
+    "description": "Morning drive back.",
+    "activities": "Drive back, trip ends",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 13,
+  "fields": {
+    "package": 7,
+    "day_number": 1,
+    "title": "Meet and travel",
+    "description": "Group meetup and drive to the base village.",
+    "activities": "Briefing, drive",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 14,
+  "fields": {
+    "package": 7,
+    "day_number": 2,
+    "title": "Trek begins",
+    "description": "Walk up to the valley with the guide.",
+    "activities": "Guided trek, camp setup",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 15,
+  "fields": {
+    "package": 7,
+    "day_number": 3,
+    "title": "Valley day",
+    "description": "Explore the valley and join team activities.",
+    "activities": "Walks, camp activities",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 16,
+  "fields": {
+    "package": 7,
+    "day_number": 4,
+    "title": "Trek down",
+    "description": "Walk down and drive to the town.",
+    "activities": "Trek, drive",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 17,
+  "fields": {
+    "package": 7,
+    "day_number": 5,
+    "title": "Return",
+    "description": "Morning departure.",
+    "activities": "Trip ends",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 18,
+  "fields": {
+    "package": 8,
+    "day_number": 1,
+    "title": "Arrive and cross the river",
+    "description": "Ferry to the island and check in.",
+    "activities": "Ferry ride, evening walk",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 19,
+  "fields": {
+    "package": 8,
+    "day_number": 2,
+    "title": "Monasteries and masks",
+    "description": "Visit satras and a mask-making workshop.",
+    "activities": "Satra visit, workshop",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 20,
+  "fields": {
+    "package": 8,
+    "day_number": 3,
+    "title": "Villages and birds",
+    "description": "Cycle or walk through villages and wetlands.",
+    "activities": "Birdwatching, village lunch",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 21,
+  "fields": {
+    "package": 8,
+    "day_number": 4,
+    "title": "Return",
+    "description": "Ferry back and trip ends.",
+    "activities": "Ferry, trip ends",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 22,
+  "fields": {
+    "package": 9,
+    "day_number": 1,
+    "title": "Arrive and settle in",
+    "description": "Arrive and rest.",
+    "activities": "Check in, evening stroll",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 23,
+  "fields": {
+    "package": 9,
+    "day_number": 2,
+    "title": "Root bridges",
+    "description": "Walk to the living root bridges.",
+    "activities": "Guided walk",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 24,
+  "fields": {
+    "package": 9,
+    "day_number": 3,
+    "title": "Dawki river",
+    "description": "A day on the clear river.",
+    "activities": "Boat ride, border viewpoint",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packageday",
+  "pk": 25,
+  "fields": {
+    "package": 9,
+    "day_number": 4,
+    "title": "Return",
+    "description": "Morning departure.",
+    "activities": "Trip ends",
+    "overnight_place": "",
+    "stay_type": "",
+    "breakfast_included": false,
+    "lunch_included": false,
+    "dinner_included": false,
+    "route": "",
+    "distance_km": null,
+    "drive_hours": null,
+    "altitude_m": null,
+    "image": ""
+  }
+},
+{
+  "model": "packages.packagedeparture",
+  "pk": 1,
+  "fields": {
+    "package": 3,
+    "start_date": "2026-12-10",
+    "end_date": "2026-12-12",
+    "price_per_person": "8500.00",
+    "group_size": null,
+    "total_seats": null,
+    "available_seats": null,
+    "availability_status": "available",
+    "guide": null,
+    "pickup_time": null,
+    "icebreaker_venue": "",
+    "cancellation_reason": "",
+    "created_at": "2026-11-05T13:20:44.351Z"
+  }
+},
+{
+  "model": "packages.packagedeparture",
+  "pk": 3,
+  "fields": {
+    "package": 4,
+    "start_date": "2027-01-15",
+    "end_date": "2027-01-17",
+    "price_per_person": "7500.00",
+    "group_size": 1,
+    "total_seats": 10,
+    "available_seats": 10,
+    "availability_status": "available",
+    "guide": null,
+    "pickup_time": null,
+    "icebreaker_venue": "",
+    "cancellation_reason": "",
+    "created_at": "2026-11-06T14:54:44.092Z"
+  }
+},
+{
+  "model": "packages.packagedeparture",
+  "pk": 4,
+  "fields": {
+    "package": 5,
+    "start_date": "2027-01-15",
+    "end_date": "2027-01-20",
+    "price_per_person": "24500.00",
+    "group_size": 2,
+    "total_seats": 15,
+    "available_seats": 15,
+    "availability_status": "available",
+    "guide": null,
+    "pickup_time": null,
+    "icebreaker_venue": "",
+    "cancellation_reason": "",
+    "created_at": "2026-12-01T12:52:53.526Z"
+  }
+},
+{
+  "model": "packages.packagedeparture",
+  "pk": 5,
+  "fields": {
+    "package": 5,
+    "start_date": "2027-02-14",
+    "end_date": "2027-02-19",
+    "price_per_person": "24500.00",
+    "group_size": 1,
+    "total_seats": 10,
+    "available_seats": 10,
+    "availability_status": "available",
+    "guide": null,
+    "pickup_time": null,
+    "icebreaker_venue": "",
+    "cancellation_reason": "",
+    "created_at": "2026-12-01T12:52:53.531Z"
+  }
+},
+{
+  "model": "packages.packagedeparture",
+  "pk": 6,
+  "fields": {
+    "package": 6,
+    "start_date": "2027-01-30",
+    "end_date": "2027-02-03",
+    "price_per_person": "19500.00",
+    "group_size": 1,
+    "total_seats": 10,
+    "available_seats": 10,
+    "availability_status": "available",
+    "guide": null,
+    "pickup_time": null,
+    "icebreaker_venue": "",
+    "cancellation_reason": "",
+    "created_at": "2026-12-01T12:52:53.568Z"
+  }
+},
+{
+  "model": "packages.packagedeparture",
+  "pk": 7,
+  "fields": {
+    "package": 7,
+    "start_date": "2027-02-09",
+    "end_date": "2027-02-13",
+    "price_per_person": "14500.00",
+    "group_size": 2,
+    "total_seats": 15,
+    "available_seats": 15,
+    "availability_status": "available",
+    "guide": null,
+    "pickup_time": null,
+    "icebreaker_venue": "",
+    "cancellation_reason": "",
+    "created_at": "2026-12-01T12:52:53.603Z"
+  }
+},
+{
+  "model": "packages.packagedeparture",
+  "pk": 8,
+  "fields": {
+    "package": 8,
+    "start_date": "2027-01-10",
+    "end_date": "2027-01-13",
+    "price_per_person": "18000.00",
+    "group_size": null,
+    "total_seats": null,
+    "available_seats": null,
+    "availability_status": "available",
+    "guide": null,
+    "pickup_time": null,
+    "icebreaker_venue": "",
+    "cancellation_reason": "",
+    "created_at": "2026-12-01T12:52:53.633Z"
+  }
+},
+{
+  "model": "packages.packagedeparture",
+  "pk": 9,
+  "fields": {
+    "package": 8,
+    "start_date": "2027-02-04",
+    "end_date": "2027-02-07",
+    "price_per_person": "18000.00",
+    "group_size": null,
+    "total_seats": null,
+    "available_seats": null,
+    "availability_status": "available",
+    "guide": null,
+    "pickup_time": null,
+    "icebreaker_venue": "",
+    "cancellation_reason": "",
+    "created_at": "2026-12-01T12:52:53.636Z"
+  }
+},
+{
+  "model": "packages.privateoption",
+  "pk": 1,
+  "fields": {
+    "departure": 8,
+    "traveller_type": "solo",
+    "vehicle": "two_wheeler",
+    "max_bookings": 5,
+    "price": "14000.00",
+    "price_basis": "per_booking",
+    "is_active": true,
+    "created_at": "2026-12-02T11:53:49.000Z"
+  }
+},
+{
+  "model": "packages.privateoption",
+  "pk": 2,
+  "fields": {
+    "departure": 8,
+    "traveller_type": "solo",
+    "vehicle": "auto",
+    "max_bookings": 3,
+    "price": "17000.00",
+    "price_basis": "per_booking",
+    "is_active": true,
+    "created_at": "2026-12-02T11:53:49.003Z"
+  }
+},
+{
+  "model": "packages.privateoption",
+  "pk": 3,
+  "fields": {
+    "departure": 8,
+    "traveller_type": "solo",
+    "vehicle": "car",
+    "max_bookings": 2,
+    "price": "21000.00",
+    "price_basis": "per_booking",
+    "is_active": true,
+    "created_at": "2026-12-02T11:53:49.006Z"
+  }
+},
+{
+  "model": "packages.privateoption",
+  "pk": 4,
+  "fields": {
+    "departure": 8,
+    "traveller_type": "couple",
+    "vehicle": "car",
+    "max_bookings": 4,
+    "price": "34000.00",
+    "price_basis": "per_booking",
+    "is_active": true,
+    "created_at": "2026-12-02T11:53:49.009Z"
+  }
+},
+{
+  "model": "packages.privateoption",
+  "pk": 5,
+  "fields": {
+    "departure": 8,
+    "traveller_type": "family",
+    "vehicle": "car",
+    "max_bookings": 3,
+    "price": "11500.00",
+    "price_basis": "per_person",
+    "is_active": true,
+    "created_at": "2026-12-02T11:53:49.012Z"
+  }
+},
+{
+  "model": "packages.privateoption",
+  "pk": 6,
+  "fields": {
+    "departure": 9,
+    "traveller_type": "solo",
+    "vehicle": "two_wheeler",
+    "max_bookings": 5,
+    "price": "14000.00",
+    "price_basis": "per_booking",
+    "is_active": true,
+    "created_at": "2026-12-02T11:53:49.016Z"
+  }
+},
+{
+  "model": "packages.privateoption",
+  "pk": 7,
+  "fields": {
+    "departure": 9,
+    "traveller_type": "solo",
+    "vehicle": "auto",
+    "max_bookings": 3,
+    "price": "17000.00",
+    "price_basis": "per_booking",
+    "is_active": true,
+    "created_at": "2026-12-02T11:53:49.019Z"
+  }
+},
+{
+  "model": "packages.privateoption",
+  "pk": 8,
+  "fields": {
+    "departure": 9,
+    "traveller_type": "solo",
+    "vehicle": "car",
+    "max_bookings": 2,
+    "price": "21000.00",
+    "price_basis": "per_booking",
+    "is_active": true,
+    "created_at": "2026-12-02T11:53:49.022Z"
+  }
+},
+{
+  "model": "packages.privateoption",
+  "pk": 9,
+  "fields": {
+    "departure": 9,
+    "traveller_type": "couple",
+    "vehicle": "car",
+    "max_bookings": 4,
+    "price": "34000.00",
+    "price_basis": "per_booking",
+    "is_active": true,
+    "created_at": "2026-12-02T11:53:49.024Z"
+  }
+},
+{
+  "model": "packages.privateoption",
+  "pk": 10,
+  "fields": {
+    "departure": 9,
+    "traveller_type": "family",
+    "vehicle": "car",
+    "max_bookings": 3,
+    "price": "11500.00",
+    "price_basis": "per_person",
+    "is_active": true,
+    "created_at": "2026-12-02T11:53:49.026Z"
+  }
+},
+{
+  "model": "packages.packageenquiry",
+  "pk": 1,
+  "fields": {
+    "package": 3,
+    "user": 2,
+    "subject": "Package information",
+    "message": "I would like to know more about the itinerary and accommodation.",
+    "status": "responded",
+    "admin_response": "Thank you for your enquiry. The package includes accommodation and a guided itinerary. Please let us know if you need further details.",
+    "created_at": "2026-11-06T06:09:43.438Z",
+    "updated_at": "2026-11-06T06:17:17.691Z"
+  }
+},
+{
+  "model": "packages.packagebooking",
+  "pk": 1,
+  "fields": {
+    "booking_reference": "1424cd36-e24c-4d36-a5ce-be158e67fbac",
+    "package": 3,
+    "departure": 1,
+    "user": 2,
+    "traveller_type": "solo",
+    "institution_name": "",
+    "institution_designation": "",
+    "terms_accepted_at": null,
+    "health_declared": false,
+    "private_option": null,
+    "vehicle": "",
+    "price_basis": "",
+    "number_of_travellers": 1,
+    "price_per_person": "8500.00",
+    "total_amount": "8500.00",
+    "booking_status": "confirmed",
+    "reservation_expires_at": null,
+    "booked_at": "2026-11-06T07:18:01.283Z",
+    "updated_at": "2026-11-06T13:40:13.733Z"
+  }
+},
+{
+  "model": "packages.packagebooking",
+  "pk": 2,
+  "fields": {
+    "booking_reference": "b82eef33-eaeb-435d-9581-b9d560269f66",
+    "package": 4,
+    "departure": 3,
+    "user": 2,
+    "traveller_type": "",
+    "institution_name": "",
+    "institution_designation": "",
+    "terms_accepted_at": null,
+    "health_declared": false,
+    "private_option": null,
+    "vehicle": "",
+    "price_basis": "",
+    "number_of_travellers": 3,
+    "price_per_person": "7500.00",
+    "total_amount": "22500.00",
+    "booking_status": "rejected",
+    "reservation_expires_at": "2026-11-07T14:56:46.368Z",
+    "booked_at": "2026-11-06T14:56:46.373Z",
+    "updated_at": "2026-11-06T14:59:08.375Z"
+  }
+},
+{
+  "model": "packages.packagebooking",
+  "pk": 3,
+  "fields": {
+    "booking_reference": "1d32262d-cca2-4774-873e-0034ffad1288",
+    "package": 4,
+    "departure": 3,
+    "user": 4,
+    "traveller_type": "",
+    "institution_name": "",
+    "institution_designation": "",
+    "terms_accepted_at": null,
+    "health_declared": false,
+    "private_option": null,
+    "vehicle": "",
+    "price_basis": "",
+    "number_of_travellers": 2,
+    "price_per_person": "7500.00",
+    "total_amount": "15000.00",
+    "booking_status": "cancelled",
+    "reservation_expires_at": "2026-11-07T15:24:16.606Z",
+    "booked_at": "2026-11-06T15:24:16.611Z",
+    "updated_at": "2026-11-06T15:26:32.315Z"
+  }
+},
+{
+  "model": "packages.packagebooking",
+  "pk": 4,
+  "fields": {
+    "booking_reference": "53fef633-1ef6-42a5-8e86-ba78d3f67415",
+    "package": 4,
+    "departure": 3,
+    "user": 2,
+    "traveller_type": "",
+    "institution_name": "",
+    "institution_designation": "",
+    "terms_accepted_at": null,
+    "health_declared": false,
+    "private_option": null,
+    "vehicle": "",
+    "price_basis": "",
+    "number_of_travellers": 2,
+    "price_per_person": "7500.00",
+    "total_amount": "15000.00",
+    "booking_status": "cancelled",
+    "reservation_expires_at": "2026-11-09T12:00:35.914Z",
+    "booked_at": "2026-11-08T12:00:35.920Z",
+    "updated_at": "2026-11-08T12:04:11.038Z"
+  }
+},
+{
+  "model": "packages.packagebooking",
+  "pk": 5,
+  "fields": {
+    "booking_reference": "a0cb7c14-4dd4-419d-9bd0-73f8ca0d1f67",
+    "package": 4,
+    "departure": 3,
+    "user": 2,
+    "traveller_type": "",
+    "institution_name": "",
+    "institution_designation": "",
+    "terms_accepted_at": null,
+    "health_declared": false,
+    "private_option": null,
+    "vehicle": "",
+    "price_basis": "",
+    "number_of_travellers": 2,
+    "price_per_person": "7500.00",
+    "total_amount": "15000.00",
+    "booking_status": "expired",
+    "reservation_expires_at": "2026-11-09T03:39:45.219Z",
+    "booked_at": "2026-11-09T03:40:30.558Z",
+    "updated_at": "2026-11-09T03:45:21.577Z"
+  }
+},
+{
+  "model": "packages.packagebooking",
+  "pk": 6,
+  "fields": {
+    "booking_reference": "d054ae92-4719-46f5-b9b5-d307a58f6b28",
+    "package": 4,
+    "departure": 3,
+    "user": 2,
+    "traveller_type": "",
+    "institution_name": "",
+    "institution_designation": "",
+    "terms_accepted_at": null,
+    "health_declared": false,
+    "private_option": null,
+    "vehicle": "",
+    "price_basis": "",
+    "number_of_travellers": 1,
+    "price_per_person": "7500.00",
+    "total_amount": "7500.00",
+    "booking_status": "cancelled",
+    "reservation_expires_at": "2026-11-10T07:25:58.513Z",
+    "booked_at": "2026-11-09T07:25:58.519Z",
+    "updated_at": "2026-11-09T07:29:49.103Z"
+  }
+},
+{
+  "model": "packages.packagebooking",
+  "pk": 7,
+  "fields": {
+    "booking_reference": "eb1e59c3-7352-43f3-a7d0-bde57ef5aa33",
+    "package": 4,
+    "departure": 3,
+    "user": 2,
+    "traveller_type": "",
+    "institution_name": "",
+    "institution_designation": "",
+    "terms_accepted_at": null,
+    "health_declared": false,
+    "private_option": null,
+    "vehicle": "",
+    "price_basis": "",
+    "number_of_travellers": 1,
+    "price_per_person": "7500.00",
+    "total_amount": "7500.00",
+    "booking_status": "cancelled",
+    "reservation_expires_at": "2026-11-10T07:30:43.349Z",
+    "booked_at": "2026-11-09T07:30:43.354Z",
+    "updated_at": "2026-11-09T07:31:19.580Z"
+  }
+},
+{
+  "model": "packages.packagebooking",
+  "pk": 8,
+  "fields": {
+    "booking_reference": "ffcd382f-d262-4fe0-bb85-bdffafbd279b",
+    "package": 4,
+    "departure": 3,
+    "user": 2,
+    "traveller_type": "",
+    "institution_name": "",
+    "institution_designation": "",
+    "terms_accepted_at": null,
+    "health_declared": false,
+    "private_option": null,
+    "vehicle": "",
+    "price_basis": "",
+    "number_of_travellers": 1,
+    "price_per_person": "7500.00",
+    "total_amount": "7500.00",
+    "booking_status": "expired",
+    "reservation_expires_at": "2026-11-09T07:33:40.080Z",
+    "booked_at": "2026-11-09T07:33:04.062Z",
+    "updated_at": "2026-11-09T07:35:16.154Z"
+  }
+},
+{
+  "model": "packages.packagebooking",
+  "pk": 9,
+  "fields": {
+    "booking_reference": "dd131f95-5351-4079-985a-a8b359a3bcd5",
+    "package": 3,
+    "departure": 1,
+    "user": 2,
+    "traveller_type": "solo",
+    "institution_name": "",
+    "institution_designation": "",
+    "terms_accepted_at": null,
+    "health_declared": false,
+    "private_option": null,
+    "vehicle": "",
+    "price_basis": "",
+    "number_of_travellers": 1,
+    "price_per_person": "8500.00",
+    "total_amount": "8500.00",
+    "booking_status": "cancelled",
+    "reservation_expires_at": null,
+    "booked_at": "2026-11-12T02:01:41.080Z",
+    "updated_at": "2026-11-12T02:03:52.344Z"
+  }
+},
+{
+  "model": "packages.packagebooking",
+  "pk": 10,
+  "fields": {
+    "booking_reference": "59370e5c-9c2e-4ed4-b077-3425fd0300ba",
+    "package": 4,
+    "departure": 3,
+    "user": 2,
+    "traveller_type": "",
+    "institution_name": "",
+    "institution_designation": "",
+    "terms_accepted_at": null,
+    "health_declared": false,
+    "private_option": null,
+    "vehicle": "",
+    "price_basis": "",
+    "number_of_travellers": 2,
+    "price_per_person": "7500.00",
+    "total_amount": "15000.00",
+    "booking_status": "cancelled",
+    "reservation_expires_at": "2026-11-13T02:10:38.960Z",
+    "booked_at": "2026-11-12T02:10:38.966Z",
+    "updated_at": "2026-11-12T02:11:46.883Z"
+  }
+},
+{
+  "model": "packages.bookingtraveller",
+  "pk": 1,
+  "fields": {
+    "booking": 1,
+    "full_name": "Test Customer",
+    "age": 25,
+    "role": "",
+    "guardian_name": "",
+    "guardian_phone": "",
+    "guardian_consent": false,
+    "created_at": "2026-11-06T07:18:01.294Z"
+  }
+},
+{
+  "model": "packages.bookingtraveller",
+  "pk": 2,
+  "fields": {
+    "booking": 2,
+    "full_name": "Test Traveller One",
+    "age": 25,
+    "role": "",
+    "guardian_name": "",
+    "guardian_phone": "",
+    "guardian_consent": false,
+    "created_at": "2026-11-06T14:56:46.375Z"
+  }
+},
+{
+  "model": "packages.bookingtraveller",
+  "pk": 3,
+  "fields": {
+    "booking": 2,
+    "full_name": "Test Traveller Two",
+    "age": 28,
+    "role": "",
+    "guardian_name": "",
+    "guardian_phone": "",
+    "guardian_consent": false,
+    "created_at": "2026-11-06T14:56:46.375Z"
+  }
+},
+{
+  "model": "packages.bookingtraveller",
+  "pk": 4,
+  "fields": {
+    "booking": 2,
+    "full_name": "Test Traveller Three",
+    "age": 30,
+    "role": "",
+    "guardian_name": "",
+    "guardian_phone": "",
+    "guardian_consent": false,
+    "created_at": "2026-11-06T14:56:46.375Z"
+  }
+},
+{
+  "model": "packages.bookingtraveller",
+  "pk": 5,
+  "fields": {
+    "booking": 3,
+    "full_name": "Cancellation Test One",
+    "age": 25,
+    "role": "",
+    "guardian_name": "",
+    "guardian_phone": "",
+    "guardian_consent": false,
+    "created_at": "2026-11-06T15:24:16.612Z"
+  }
+},
+{
+  "model": "packages.bookingtraveller",
+  "pk": 6,
+  "fields": {
+    "booking": 3,
+    "full_name": "Cancellation Test Two",
+    "age": 28,
+    "role": "",
+    "guardian_name": "",
+    "guardian_phone": "",
+    "guardian_consent": false,
+    "created_at": "2026-11-06T15:24:16.612Z"
+  }
+},
+{
+  "model": "packages.bookingtraveller",
+  "pk": 7,
+  "fields": {
+    "booking": 4,
+    "full_name": "Cancellation Test One",
+    "age": 25,
+    "role": "",
+    "guardian_name": "",
+    "guardian_phone": "",
+    "guardian_consent": false,
+    "created_at": "2026-11-08T12:00:35.921Z"
+  }
+},
+{
+  "model": "packages.bookingtraveller",
+  "pk": 8,
+  "fields": {
+    "booking": 4,
+    "full_name": "Cancellation Test Two",
+    "age": 28,
+    "role": "",
+    "guardian_name": "",
+    "guardian_phone": "",
+    "guardian_consent": false,
+    "created_at": "2026-11-08T12:00:35.921Z"
+  }
+},
+{
+  "model": "packages.bookingtraveller",
+  "pk": 9,
+  "fields": {
+    "booking": 5,
+    "full_name": "Expiry Test One",
+    "age": 25,
+    "role": "",
+    "guardian_name": "",
+    "guardian_phone": "",
+    "guardian_consent": false,
+    "created_at": "2026-11-09T03:40:30.559Z"
+  }
+},
+{
+  "model": "packages.bookingtraveller",
+  "pk": 10,
+  "fields": {
+    "booking": 5,
+    "full_name": "Expiry Test Two",
+    "age": 28,
+    "role": "",
+    "guardian_name": "",
+    "guardian_phone": "",
+    "guardian_consent": false,
+    "created_at": "2026-11-09T03:40:30.559Z"
+  }
+},
+{
+  "model": "packages.bookingtraveller",
+  "pk": 11,
+  "fields": {
+    "booking": 6,
+    "full_name": "Notification Test Customer",
+    "age": 25,
+    "role": "",
+    "guardian_name": "",
+    "guardian_phone": "",
+    "guardian_consent": false,
+    "created_at": "2026-11-09T07:25:58.522Z"
+  }
+},
+{
+  "model": "packages.bookingtraveller",
+  "pk": 12,
+  "fields": {
+    "booking": 7,
+    "full_name": "Notification Test Customer",
+    "age": 25,
+    "role": "",
+    "guardian_name": "",
+    "guardian_phone": "",
+    "guardian_consent": false,
+    "created_at": "2026-11-09T07:30:43.356Z"
+  }
+},
+{
+  "model": "packages.bookingtraveller",
+  "pk": 13,
+  "fields": {
+    "booking": 8,
+    "full_name": "Notification Test Customer",
+    "age": 25,
+    "role": "",
+    "guardian_name": "",
+    "guardian_phone": "",
+    "guardian_consent": false,
+    "created_at": "2026-11-09T07:33:04.063Z"
+  }
+},
+{
+  "model": "packages.bookingtraveller",
+  "pk": 14,
+  "fields": {
+    "booking": 9,
+    "full_name": "Sherin Test Customer",
+    "age": 25,
+    "role": "",
+    "guardian_name": "",
+    "guardian_phone": "",
+    "guardian_consent": false,
+    "created_at": "2026-11-12T02:01:41.083Z"
+  }
+},
+{
+  "model": "packages.bookingtraveller",
+  "pk": 15,
+  "fields": {
+    "booking": 10,
+    "full_name": "Group Test Customer One",
+    "age": 25,
+    "role": "",
+    "guardian_name": "",
+    "guardian_phone": "",
+    "guardian_consent": false,
+    "created_at": "2026-11-12T02:10:38.968Z"
+  }
+},
+{
+  "model": "packages.bookingtraveller",
+  "pk": 16,
+  "fields": {
+    "booking": 10,
+    "full_name": "Group Test Customer Two",
+    "age": 28,
+    "role": "",
+    "guardian_name": "",
+    "guardian_phone": "",
+    "guardian_consent": false,
+    "created_at": "2026-11-12T02:10:38.968Z"
+  }
+},
+{
+  "model": "packages.bookingstatushistory",
+  "pk": 1,
+  "fields": {
+    "booking": 1,
+    "old_status": "",
+    "new_status": "pending",
+    "changed_by": 2,
+    "note": "Booking submitted by customer.",
+    "changed_at": "2026-11-06T07:18:01.295Z"
+  }
+},
+{
+  "model": "packages.bookingstatushistory",
+  "pk": 2,
+  "fields": {
+    "booking": 1,
+    "old_status": "pending",
+    "new_status": "confirmed",
+    "changed_by": 4,
+    "note": "Booking status updated by manager.",
+    "changed_at": "2026-11-06T13:40:13.735Z"
+  }
+},
+{
+  "model": "packages.bookingstatushistory",
+  "pk": 3,
+  "fields": {
+    "booking": 2,
+    "old_status": "",
+    "new_status": "pending",
+    "changed_by": 2,
+    "note": "Booking submitted by customer.",
+    "changed_at": "2026-11-06T14:56:46.376Z"
+  }
+},
+{
+  "model": "packages.bookingstatushistory",
+  "pk": 4,
+  "fields": {
+    "booking": 2,
+    "old_status": "pending",
+    "new_status": "rejected",
+    "changed_by": 4,
+    "note": "Booking status updated by manager.",
+    "changed_at": "2026-11-06T14:59:08.384Z"
+  }
+},
+{
+  "model": "packages.bookingstatushistory",
+  "pk": 5,
+  "fields": {
+    "booking": 3,
+    "old_status": "",
+    "new_status": "pending",
+    "changed_by": 4,
+    "note": "Booking submitted by customer.",
+    "changed_at": "2026-11-06T15:24:16.613Z"
+  }
+},
+{
+  "model": "packages.bookingstatushistory",
+  "pk": 6,
+  "fields": {
+    "booking": 3,
+    "old_status": "pending",
+    "new_status": "cancelled",
+    "changed_by": 4,
+    "note": "Booking cancelled by customer.",
+    "changed_at": "2026-11-06T15:26:32.326Z"
+  }
+},
+{
+  "model": "packages.bookingstatushistory",
+  "pk": 7,
+  "fields": {
+    "booking": 4,
+    "old_status": "",
+    "new_status": "pending",
+    "changed_by": 2,
+    "note": "Booking submitted by customer.",
+    "changed_at": "2026-11-08T12:00:35.922Z"
+  }
+},
+{
+  "model": "packages.bookingstatushistory",
+  "pk": 8,
+  "fields": {
+    "booking": 4,
+    "old_status": "pending",
+    "new_status": "cancelled",
+    "changed_by": 2,
+    "note": "Booking cancelled by customer.",
+    "changed_at": "2026-11-08T12:04:11.047Z"
+  }
+},
+{
+  "model": "packages.bookingstatushistory",
+  "pk": 9,
+  "fields": {
+    "booking": 5,
+    "old_status": "",
+    "new_status": "pending",
+    "changed_by": 2,
+    "note": "Booking submitted by customer.",
+    "changed_at": "2026-11-09T03:40:30.561Z"
+  }
+},
+{
+  "model": "packages.bookingstatushistory",
+  "pk": 10,
+  "fields": {
+    "booking": 5,
+    "old_status": "pending",
+    "new_status": "expired",
+    "changed_by": null,
+    "note": "Booking automatically expired after the reservation period.",
+    "changed_at": "2026-11-09T03:45:21.585Z"
+  }
+},
+{
+  "model": "packages.bookingstatushistory",
+  "pk": 11,
+  "fields": {
+    "booking": 6,
+    "old_status": "",
+    "new_status": "pending",
+    "changed_by": 2,
+    "note": "Booking submitted by customer.",
+    "changed_at": "2026-11-09T07:25:58.524Z"
+  }
+},
+{
+  "model": "packages.bookingstatushistory",
+  "pk": 12,
+  "fields": {
+    "booking": 6,
+    "old_status": "pending",
+    "new_status": "confirmed",
+    "changed_by": 4,
+    "note": "Booking status updated by manager.",
+    "changed_at": "2026-11-09T07:28:48.656Z"
+  }
+},
+{
+  "model": "packages.bookingstatushistory",
+  "pk": 13,
+  "fields": {
+    "booking": 6,
+    "old_status": "confirmed",
+    "new_status": "cancelled",
+    "changed_by": 4,
+    "note": "Booking status updated by manager.",
+    "changed_at": "2026-11-09T07:29:49.112Z"
+  }
+},
+{
+  "model": "packages.bookingstatushistory",
+  "pk": 14,
+  "fields": {
+    "booking": 7,
+    "old_status": "",
+    "new_status": "pending",
+    "changed_by": 2,
+    "note": "Booking submitted by customer.",
+    "changed_at": "2026-11-09T07:30:43.357Z"
+  }
+},
+{
+  "model": "packages.bookingstatushistory",
+  "pk": 15,
+  "fields": {
+    "booking": 7,
+    "old_status": "pending",
+    "new_status": "cancelled",
+    "changed_by": 2,
+    "note": "Booking cancelled by customer.",
+    "changed_at": "2026-11-09T07:31:19.589Z"
+  }
+},
+{
+  "model": "packages.bookingstatushistory",
+  "pk": 16,
+  "fields": {
+    "booking": 8,
+    "old_status": "",
+    "new_status": "pending",
+    "changed_by": 2,
+    "note": "Booking submitted by customer.",
+    "changed_at": "2026-11-09T07:33:04.064Z"
+  }
+},
+{
+  "model": "packages.bookingstatushistory",
+  "pk": 17,
+  "fields": {
+    "booking": 8,
+    "old_status": "pending",
+    "new_status": "expired",
+    "changed_by": null,
+    "note": "Booking automatically expired after the reservation period.",
+    "changed_at": "2026-11-09T07:35:16.161Z"
+  }
+},
+{
+  "model": "packages.bookingstatushistory",
+  "pk": 18,
+  "fields": {
+    "booking": 9,
+    "old_status": "",
+    "new_status": "pending",
+    "changed_by": 2,
+    "note": "Booking submitted by customer.",
+    "changed_at": "2026-11-12T02:01:41.084Z"
+  }
+},
+{
+  "model": "packages.bookingstatushistory",
+  "pk": 19,
+  "fields": {
+    "booking": 9,
+    "old_status": "pending",
+    "new_status": "cancelled",
+    "changed_by": 2,
+    "note": "Booking cancelled by customer.",
+    "changed_at": "2026-11-12T02:03:52.345Z"
+  }
+},
+{
+  "model": "packages.bookingstatushistory",
+  "pk": 20,
+  "fields": {
+    "booking": 10,
+    "old_status": "",
+    "new_status": "pending",
+    "changed_by": 2,
+    "note": "Booking submitted by customer.",
+    "changed_at": "2026-11-12T02:10:38.969Z"
+  }
+},
+{
+  "model": "packages.bookingstatushistory",
+  "pk": 21,
+  "fields": {
+    "booking": 10,
+    "old_status": "pending",
+    "new_status": "cancelled",
+    "changed_by": 2,
+    "note": "Booking cancelled by customer.",
+    "changed_at": "2026-11-12T02:11:46.891Z"
+  }
+},
+{
+  "model": "accounts.userprofile",
+  "pk": 1,
+  "fields": {
+    "user": 1,
+    "role": "customer",
+    "phone_number": "",
+    "date_of_birth": null,
+    "place": "",
+    "created_at": "2026-10-26T04:51:45.647Z",
+    "updated_at": "2026-10-26T04:51:45.648Z",
+    "preferred_categories": []
+  }
+},
+{
+  "model": "accounts.userprofile",
+  "pk": 2,
+  "fields": {
+    "user": 2,
+    "role": "customer",
+    "phone_number": "+919876543211",
+    "date_of_birth": "2000-05-15",
+    "place": "Kerala",
+    "created_at": "2026-10-26T04:51:45.679Z",
+    "updated_at": "2026-10-30T14:23:00.422Z",
+    "preferred_categories": [
+      1,
+      2
+    ]
+  }
+},
+{
+  "model": "accounts.userprofile",
+  "pk": 3,
+  "fields": {
+    "user": 3,
+    "role": "customer",
+    "phone_number": "+910000000000",
+    "date_of_birth": "1997-02-13",
+    "place": "Kollam",
+    "created_at": "2026-10-28T14:57:55.614Z",
+    "updated_at": "2026-10-28T17:23:01.350Z",
+    "preferred_categories": [
+      1,
+      2,
+      3
+    ]
+  }
+},
+{
+  "model": "accounts.userprofile",
+  "pk": 4,
+  "fields": {
+    "user": 4,
+    "role": "manager",
+    "phone_number": "",
+    "date_of_birth": null,
+    "place": "",
+    "created_at": "2026-11-05T06:26:33.206Z",
+    "updated_at": "2026-11-05T06:28:25.179Z",
+    "preferred_categories": []
+  }
+},
+{
+  "model": "accounts.userprofile",
+  "pk": 5,
+  "fields": {
+    "user": 5,
+    "role": "manager",
+    "phone_number": "9000000001",
+    "date_of_birth": "1995-05-20",
+    "place": "Kochi, Kerala",
+    "created_at": "2026-12-01T12:52:53.699Z",
+    "updated_at": "2026-12-02T11:53:49.042Z",
+    "preferred_categories": []
+  }
+},
+{
+  "model": "accounts.userprofile",
+  "pk": 6,
+  "fields": {
+    "user": 6,
+    "role": "customer",
+    "phone_number": "9000000002",
+    "date_of_birth": "1995-05-20",
+    "place": "Kochi, Kerala",
+    "created_at": "2026-12-01T12:52:54.554Z",
+    "updated_at": "2026-12-02T11:53:49.046Z",
+    "preferred_categories": []
+  }
+},
+{
+  "model": "accounts.userprofile",
+  "pk": 7,
+  "fields": {
+    "user": 7,
+    "role": "customer",
+    "phone_number": "9000000003",
+    "date_of_birth": "1995-05-20",
+    "place": "Kochi, Kerala",
+    "created_at": "2026-12-01T12:52:55.230Z",
+    "updated_at": "2026-12-02T11:53:49.049Z",
+    "preferred_categories": []
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 1,
+  "fields": {
+    "user": 2,
+    "jti": "79f3d848937341fda420b1379dc7f5f3",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MzM4NDIwNiwiaWF0IjoxNzkyNzc5NDA2LCJqdGkiOiI3OWYzZDg0ODkzNzM0MWZkYTQyMGIxMzc5ZGM3ZjVmMyIsInVzZXJfaWQiOiIyIn0.Tet6zEDl3PpeOr2V_NJaaKSt0pnrAzdNevl7Eo1BjGc",
+    "created_at": "2026-10-23T18:16:46.203Z",
+    "expires_at": "2026-10-30T18:16:46Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 2,
+  "fields": {
+    "user": 2,
+    "jti": "f96f5e8e87b544ccbd1fa978ed115991",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MzQ2MjMzOSwiaWF0IjoxNzkyODU3NTM5LCJqdGkiOiJmOTZmNWU4ZTg3YjU0NGNjYmQxZmE5NzhlZDExNTk5MSIsInVzZXJfaWQiOiIyIn0.mgimESlk-PUsIf4TL19OkpFjO3PSZAnLqZet5KEzBXA",
+    "created_at": "2026-10-24T15:58:59.896Z",
+    "expires_at": "2026-10-31T15:58:59Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 3,
+  "fields": {
+    "user": 2,
+    "jti": "2e3fb6b35ddd4625bb1e1bdfd2f9dec9",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MzYwODUxNywiaWF0IjoxNzkzMDAzNzE3LCJqdGkiOiIyZTNmYjZiMzVkZGQ0NjI1YmIxZTFiZGZkMmY5ZGVjOSIsInVzZXJfaWQiOiIyIn0.QUQF83BUxQjp99YiCTDdUO5JpqR7l03TAFxPGLpd2ds",
+    "created_at": "2026-10-26T08:35:17.487Z",
+    "expires_at": "2026-11-02T08:35:17Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 4,
+  "fields": {
+    "user": 2,
+    "jti": "13597440a16444529cb6a3d150a5e266",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MzgwNDIwOSwiaWF0IjoxNzkzMTk5NDA5LCJqdGkiOiIxMzU5NzQ0MGExNjQ0NDUyOWNiNmEzZDE1MGE1ZTI2NiIsInVzZXJfaWQiOiIyIn0.NYol6O-pmY4sFyvfMBY-FFT7PCqRfi1NzysV7Tl5unc",
+    "created_at": "2026-10-28T14:56:49.431Z",
+    "expires_at": "2026-11-04T14:56:49Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 5,
+  "fields": {
+    "user": 2,
+    "jti": "53ba05ae6e17442b87b71446cfbfeb46",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MzgwODU2OCwiaWF0IjoxNzkzMjAzNzY4LCJqdGkiOiI1M2JhMDVhZTZlMTc0NDJiODdiNzE0NDZjZmJmZWI0NiIsInVzZXJfaWQiOiIyIn0.caYfQ-Lue_nMFyBpii5In2Sv8ySAaS0p0qwHxKuI5Mc",
+    "created_at": "2026-10-28T16:09:28.531Z",
+    "expires_at": "2026-11-04T16:09:28Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 6,
+  "fields": {
+    "user": 2,
+    "jti": "bb4a2a3204ca4e26844700808f3c00ff",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MzgxMTY4NiwiaWF0IjoxNzkzMjA2ODg2LCJqdGkiOiJiYjRhMmEzMjA0Y2E0ZTI2ODQ0NzAwODA4ZjNjMDBmZiIsInVzZXJfaWQiOiIyIn0.aoMCUT8w-jOAY-47BYDL3wogihXGhweaHc_7Y1C8EQs",
+    "created_at": "2026-10-28T17:01:26.470Z",
+    "expires_at": "2026-11-04T17:01:26Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 7,
+  "fields": {
+    "user": 2,
+    "jti": "f8997520125e444da3f1612f8126dc98",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MzgxMjI2NCwiaWF0IjoxNzkzMjA3NDY0LCJqdGkiOiJmODk5NzUyMDEyNWU0NDRkYTNmMTYxMmY4MTI2ZGM5OCIsInVzZXJfaWQiOiIyIn0.zyfqRNqTgh38FT-tIeCmtsCxa6Y7JRHhzoeEaV58ypg",
+    "created_at": "2026-10-28T17:11:04.045Z",
+    "expires_at": "2026-11-04T17:11:04Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 8,
+  "fields": {
+    "user": 3,
+    "jti": "c867ba4a8fa045b990d1ff3b35d90d95",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5MzgxMjQzOCwiaWF0IjoxNzkzMjA3NjM4LCJqdGkiOiJjODY3YmE0YThmYTA0NWI5OTBkMWZmM2IzNWQ5MGQ5NSIsInVzZXJfaWQiOiIzIn0.wX_p2NtjIOtmnSr2nVnnis_3RvAdzbN75iQfN9L3_aM",
+    "created_at": "2026-10-28T17:13:58.237Z",
+    "expires_at": "2026-11-04T17:13:58Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 9,
+  "fields": {
+    "user": 2,
+    "jti": "137ee790bb4e497b8b9d45750aebeaa4",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5Mzg1MTc4MSwiaWF0IjoxNzkzMjQ2OTgxLCJqdGkiOiIxMzdlZTc5MGJiNGU0OTdiOGI5ZDQ1NzUwYWViZWFhNCIsInVzZXJfaWQiOiIyIn0.ycbuDzYo2Ww1z154ica98Er1qi8iOywllcnjG80QVZc",
+    "created_at": "2026-10-29T04:09:41.304Z",
+    "expires_at": "2026-11-05T04:09:41Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 10,
+  "fields": {
+    "user": 2,
+    "jti": "8bc233611cd4404ca0c00c7113163ebf",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5Mzg5MTc4NCwiaWF0IjoxNzkzMjg2OTg0LCJqdGkiOiI4YmMyMzM2MTFjZDQ0MDRjYTBjMDBjNzExMzE2M2ViZiIsInVzZXJfaWQiOiIyIn0.7Zk0K2SyNiPcRxjdEW0rrPefhGh1L_NNQzGhjTmbYdk",
+    "created_at": "2026-10-29T15:16:24.440Z",
+    "expires_at": "2026-11-05T15:16:24Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 11,
+  "fields": {
+    "user": 2,
+    "jti": "a7235a58614d443ebef336fe5924a650",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5Mzg5MTg3OSwiaWF0IjoxNzkzMjg3MDc5LCJqdGkiOiJhNzIzNWE1ODYxNGQ0NDNlYmVmMzM2ZmU1OTI0YTY1MCIsInVzZXJfaWQiOiIyIn0.-sq1FVAtV-3F_sOQO6j2GaLSUKsETp2jKz0lW9Uhk1g",
+    "created_at": "2026-10-29T15:17:59.827Z",
+    "expires_at": "2026-11-05T15:17:59Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 12,
+  "fields": {
+    "user": 2,
+    "jti": "383f1ed82c584b44a43701c4ce57ea1e",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5Mzk3MDU4MiwiaWF0IjoxNzkzMzY1NzgyLCJqdGkiOiIzODNmMWVkODJjNTg0YjQ0YTQzNzAxYzRjZTU3ZWExZSIsInVzZXJfaWQiOiIyIn0.OJWu33JBVBa4zTMNJR-e8kl0pVSkdZuABFZoveP7f_k",
+    "created_at": "2026-10-30T13:09:42.877Z",
+    "expires_at": "2026-11-06T13:09:42Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 13,
+  "fields": {
+    "user": 2,
+    "jti": "765f4067296c460abcc8590289528ba0",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5Mzk3MDc1MywiaWF0IjoxNzkzMzY1OTUzLCJqdGkiOiI3NjVmNDA2NzI5NmM0NjBhYmNjODU5MDI4OTUyOGJhMCIsInVzZXJfaWQiOiIyIn0.E9oKWxETpMq1a6wbGDA8ZZ5cfU5-mipLldEB5xDwU6A",
+    "created_at": "2026-10-30T13:12:33.784Z",
+    "expires_at": "2026-11-06T13:12:33Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 14,
+  "fields": {
+    "user": 2,
+    "jti": "7ea875646d224f6dbbe5616cee4a9b8d",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5Mzk3MjkxNiwiaWF0IjoxNzkzMzY4MTE2LCJqdGkiOiI3ZWE4NzU2NDZkMjI0ZjZkYmJlNTYxNmNlZTRhOWI4ZCIsInVzZXJfaWQiOiIyIn0.EvDP7PB9gmDeya5QdiThWpFHYIRDUBKTRxDXrfFwyYw",
+    "created_at": "2026-10-30T13:48:36.174Z",
+    "expires_at": "2026-11-06T13:48:36Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 15,
+  "fields": {
+    "user": 2,
+    "jti": "480f009dc64d4891be1fbe0f195a53bc",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5Mzk3NDgwOSwiaWF0IjoxNzkzMzcwMDA5LCJqdGkiOiI0ODBmMDA5ZGM2NGQ0ODkxYmUxZmJlMGYxOTVhNTNiYyIsInVzZXJfaWQiOiIyIn0.p-7ylFbOn5saWwiJo_InaO7Lxu6aUr77591BUC-rb-k",
+    "created_at": "2026-10-30T14:20:09.377Z",
+    "expires_at": "2026-11-06T14:20:09Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 16,
+  "fields": {
+    "user": 2,
+    "jti": "432100461e544feaacd46363d166f06f",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5Mzk3NTcxMSwiaWF0IjoxNzkzMzcwOTExLCJqdGkiOiI0MzIxMDA0NjFlNTQ0ZmVhYWNkNDYzNjNkMTY2ZjA2ZiIsInVzZXJfaWQiOiIyIn0.RVRLbChvwLqsgK-HUHNI7_NkNoghWh3fTfRogyszO8M",
+    "created_at": "2026-10-30T14:35:11.206Z",
+    "expires_at": "2026-11-06T14:35:11Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 17,
+  "fields": {
+    "user": 2,
+    "jti": "4b600d1030654b39a68a9b4101795d0c",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5Mzk3NjYxNiwiaWF0IjoxNzkzMzcxODE2LCJqdGkiOiI0YjYwMGQxMDMwNjU0YjM5YTY4YTliNDEwMTc5NWQwYyIsInVzZXJfaWQiOiIyIn0.idc3bl5C_bL9WRSdY92K995e6Ai_CARrziJcCRr-nHk",
+    "created_at": "2026-10-30T14:50:16.930Z",
+    "expires_at": "2026-11-06T14:50:16Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 18,
+  "fields": {
+    "user": 2,
+    "jti": "0b02580ae03d4155bd96ebdac840e44c",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5Mzk3Nzc4MSwiaWF0IjoxNzkzMzcyOTgxLCJqdGkiOiIwYjAyNTgwYWUwM2Q0MTU1YmQ5NmViZGFjODQwZTQ0YyIsInVzZXJfaWQiOiIyIn0.GImSdJRdgXrF8d9SMljDxj9nX7p85Ad3RJS2o0leZZU",
+    "created_at": "2026-10-30T15:09:41.742Z",
+    "expires_at": "2026-11-06T15:09:41Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 19,
+  "fields": {
+    "user": 2,
+    "jti": "2fa30ca24b4c41f3b19db5035e392c02",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5Mzk3Nzc4NiwiaWF0IjoxNzkzMzcyOTg2LCJqdGkiOiIyZmEzMGNhMjRiNGM0MWYzYjE5ZGI1MDM1ZTM5MmMwMiIsInVzZXJfaWQiOiIyIn0.QVi0jEmMWSI9shMZwWe2cSXaEbvPWHLgTmVgB7bbb38",
+    "created_at": "2026-10-30T15:09:46.435Z",
+    "expires_at": "2026-11-06T15:09:46Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 20,
+  "fields": {
+    "user": 2,
+    "jti": "417116e28d054036b67bd2fa20867990",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5Mzk3OTUzNywiaWF0IjoxNzkzMzc0NzM3LCJqdGkiOiI0MTcxMTZlMjhkMDU0MDM2YjY3YmQyZmEyMDg2Nzk5MCIsInVzZXJfaWQiOiIyIn0.-hWYtSi9fy4l5iWel8YY1ONnm2pXCCSxLDix8co5cfs",
+    "created_at": "2026-10-30T15:38:57.657Z",
+    "expires_at": "2026-11-06T15:38:57Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 21,
+  "fields": {
+    "user": 2,
+    "jti": "5868013f59d34e0b9b080fefbea42309",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5Mzk3OTU3NiwiaWF0IjoxNzkzMzc0Nzc2LCJqdGkiOiI1ODY4MDEzZjU5ZDM0ZTBiOWIwODBmZWZiZWE0MjMwOSIsInVzZXJfaWQiOiIyIn0.7Sx5aNKXZdH4pKjSPtprcT7LzUP4LGBHb5Z4TWugL7I",
+    "created_at": "2026-10-30T15:39:36.398Z",
+    "expires_at": "2026-11-06T15:39:36Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 22,
+  "fields": {
+    "user": 2,
+    "jti": "bb363df2be1340ed99fc19c94bfd2a76",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5Mzk4MDgwNywiaWF0IjoxNzkzMzc2MDA3LCJqdGkiOiJiYjM2M2RmMmJlMTM0MGVkOTlmYzE5Yzk0YmZkMmE3NiIsInVzZXJfaWQiOiIyIn0.ojbOEdocib43ohWA2MpjXkwcdELI5OJeDj3OyL2fTpw",
+    "created_at": "2026-10-30T16:00:07.906Z",
+    "expires_at": "2026-11-06T16:00:07Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 23,
+  "fields": {
+    "user": 2,
+    "jti": "250f1d9829cf4d188e7ffa37c94aaebb",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5Mzk4MzMwNCwiaWF0IjoxNzkzMzc4NTA0LCJqdGkiOiIyNTBmMWQ5ODI5Y2Y0ZDE4OGU3ZmZhMzdjOTRhYWViYiIsInVzZXJfaWQiOiIyIn0.XQiAZE-AxGm0djEXKjC5pDm73MDI3wNqZYvHBKXYaHo",
+    "created_at": "2026-10-30T16:41:44.365Z",
+    "expires_at": "2026-11-06T16:41:44Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 24,
+  "fields": {
+    "user": 2,
+    "jti": "8764e48b8a5f4b81936dc17da929f09e",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDAzMzYxNiwiaWF0IjoxNzkzNDI4ODE2LCJqdGkiOiI4NzY0ZTQ4YjhhNWY0YjgxOTM2ZGMxN2RhOTI5ZjA5ZSIsInVzZXJfaWQiOiIyIn0.hut3cmH6fpUlcWwsIcl5Vu2kiBoet5GNV1tNa5vH5A8",
+    "created_at": "2026-10-31T06:40:16.920Z",
+    "expires_at": "2026-11-07T06:40:16Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 25,
+  "fields": {
+    "user": 2,
+    "jti": "568bcbc2242a4d488c8ffce77d672b2c",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDE1NDg2NiwiaWF0IjoxNzkzNTUwMDY2LCJqdGkiOiI1NjhiY2JjMjI0MmE0ZDQ4OGM4ZmZjZTc3ZDY3MmIyYyIsInVzZXJfaWQiOiIyIn0.JH9cuNiqGWKTs5tBZO3ltkeuKpmTGO2eoQ51ih1CN5s",
+    "created_at": "2026-11-01T16:21:06.478Z",
+    "expires_at": "2026-11-08T16:21:06Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 26,
+  "fields": {
+    "user": 2,
+    "jti": "96e12addfe8349dfb5b5fe6752551c5d",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDE1NTAyMSwiaWF0IjoxNzkzNTUwMjIxLCJqdGkiOiI5NmUxMmFkZGZlODM0OWRmYjViNWZlNjc1MjU1MWM1ZCIsInVzZXJfaWQiOiIyIn0.jDnLDF3aQTKKczdzHnjfRlQcLB7Lk5zySe6VPngbr-M",
+    "created_at": "2026-11-01T16:23:41.507Z",
+    "expires_at": "2026-11-08T16:23:41Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 27,
+  "fields": {
+    "user": 4,
+    "jti": "b04a2a8ced2c478b8e5aa20ff1a96c61",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDQ2NDgwOSwiaWF0IjoxNzkzODYwMDA5LCJqdGkiOiJiMDRhMmE4Y2VkMmM0NzhiOGU1YWEyMGZmMWE5NmM2MSIsInVzZXJfaWQiOiI0In0.zVVGvwYxPYjobRkph6zp0YmhIYYDJiAgRNg8ao2CxMQ",
+    "created_at": "2026-11-05T06:26:49.435Z",
+    "expires_at": "2026-11-12T06:26:49Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 28,
+  "fields": {
+    "user": 4,
+    "jti": "fb41b578dbb3463a9b7ac8a1508c6eeb",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDQ2NDk5MiwiaWF0IjoxNzkzODYwMTkyLCJqdGkiOiJmYjQxYjU3OGRiYjM0NjNhOWI3YWM4YTE1MDhjNmVlYiIsInVzZXJfaWQiOiI0In0.TPXBCEmjM3N7AqG-Mc61uXCS8SCxvSTBirSKfnSD1zg",
+    "created_at": "2026-11-05T06:29:52.446Z",
+    "expires_at": "2026-11-12T06:29:52Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 29,
+  "fields": {
+    "user": 4,
+    "jti": "8d1a3ae9daa544e1a1d3b029eb97602a",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDQ2NTk2OSwiaWF0IjoxNzkzODYxMTY5LCJqdGkiOiI4ZDFhM2FlOWRhYTU0NGUxYTFkM2IwMjllYjk3NjAyYSIsInVzZXJfaWQiOiI0In0.S4pXmD1fQ1_euCfNOUOXG2JNTAo8V6U0AaRnua_0GLM",
+    "created_at": "2026-11-05T06:46:09.623Z",
+    "expires_at": "2026-11-12T06:46:09Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 30,
+  "fields": {
+    "user": 4,
+    "jti": "64ec1fe7b9f34fb29b0f8b1a7884243a",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDQ2NzIzMCwiaWF0IjoxNzkzODYyNDMwLCJqdGkiOiI2NGVjMWZlN2I5ZjM0ZmIyOWIwZjhiMWE3ODg0MjQzYSIsInVzZXJfaWQiOiI0In0.Ms4XYmMh62AfBRSQ7a2ERxcoj0n0IjZ_hKmhnzq_sAQ",
+    "created_at": "2026-11-05T07:07:10.149Z",
+    "expires_at": "2026-11-12T07:07:10Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 31,
+  "fields": {
+    "user": 4,
+    "jti": "5ac6f27ba49e4e418f63537b7c42ce16",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDQ3MTczNiwiaWF0IjoxNzkzODY2OTM2LCJqdGkiOiI1YWM2ZjI3YmE0OWU0ZTQxOGY2MzUzN2I3YzQyY2UxNiIsInVzZXJfaWQiOiI0In0.5cfZX_1MsMD4LzcgW15ZOr5AK_6PkIKVj4JOjkwXORY",
+    "created_at": "2026-11-05T08:22:16.155Z",
+    "expires_at": "2026-11-12T08:22:16Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 32,
+  "fields": {
+    "user": 4,
+    "jti": "a45051fe7a6f4bf8a06ba2ec51a25157",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDQ4NzI5NCwiaWF0IjoxNzkzODgyNDk0LCJqdGkiOiJhNDUwNTFmZTdhNmY0YmY4YTA2YmEyZWM1MWEyNTE1NyIsInVzZXJfaWQiOiI0In0.Z-PGeji98rl4wnAeqAS7lzKKvvp94FbPw-ArNRobm-c",
+    "created_at": "2026-11-05T12:41:34.115Z",
+    "expires_at": "2026-11-12T12:41:34Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 33,
+  "fields": {
+    "user": 4,
+    "jti": "f5e16afc9ee249ae914b51aaf5641d20",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDQ4OTIxOCwiaWF0IjoxNzkzODg0NDE4LCJqdGkiOiJmNWUxNmFmYzllZTI0OWFlOTE0YjUxYWFmNTY0MWQyMCIsInVzZXJfaWQiOiI0In0.YTtZ2PXBuxh4rfpKmOKMS57PTb0Q_QSyOzBgd2OcuJQ",
+    "created_at": "2026-11-05T13:13:38.802Z",
+    "expires_at": "2026-11-12T13:13:38Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 34,
+  "fields": {
+    "user": 4,
+    "jti": "3bf2bf5d255c414aaba133f20f6daa14",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDQ5MDI0OCwiaWF0IjoxNzkzODg1NDQ4LCJqdGkiOiIzYmYyYmY1ZDI1NWM0MTRhYWJhMTMzZjIwZjZkYWExNCIsInVzZXJfaWQiOiI0In0.Vw7uERmOFSiY_BRziYJ-1zwvGJk7s793Eb3EGuV_Gas",
+    "created_at": "2026-11-05T13:30:48.541Z",
+    "expires_at": "2026-11-12T13:30:48Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 35,
+  "fields": {
+    "user": 4,
+    "jti": "14ae33648b4446f1814c8e037e98d994",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDUwMDQyMSwiaWF0IjoxNzkzODk1NjIxLCJqdGkiOiIxNGFlMzM2NDhiNDQ0NmYxODE0YzhlMDM3ZTk4ZDk5NCIsInVzZXJfaWQiOiI0In0.7FADbgyr7gLWG74C0ckdK07i2a8Qgr9fOkaM-BxNIs0",
+    "created_at": "2026-11-05T16:20:21.992Z",
+    "expires_at": "2026-11-12T16:20:21Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 36,
+  "fields": {
+    "user": 2,
+    "jti": "a3fbb4d04b954cc4b9caaa11f572f3dc",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDUwMDYzMywiaWF0IjoxNzkzODk1ODMzLCJqdGkiOiJhM2ZiYjRkMDRiOTU0Y2M0YjljYWFhMTFmNTcyZjNkYyIsInVzZXJfaWQiOiIyIn0.hYohCQ6-gK8TW16EQpMZaeHDOqWXphi3yQZDH0uBH5w",
+    "created_at": "2026-11-05T16:23:53.577Z",
+    "expires_at": "2026-11-12T16:23:53Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 37,
+  "fields": {
+    "user": 4,
+    "jti": "1a34171055fa4dd092fb88d6669030a0",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDUwMTAzOCwiaWF0IjoxNzkzODk2MjM4LCJqdGkiOiIxYTM0MTcxMDU1ZmE0ZGQwOTJmYjg4ZDY2NjkwMzBhMCIsInVzZXJfaWQiOiI0In0.-pOdlJqJpDCB4b4gLkqCgD1Iu3L8ts7HTy1b8rEEvjA",
+    "created_at": "2026-11-05T16:30:38.523Z",
+    "expires_at": "2026-11-12T16:30:38Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 38,
+  "fields": {
+    "user": 2,
+    "jti": "e8d2f36b137a4845a812919ed1cd5082",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDUwMTYzNywiaWF0IjoxNzkzODk2ODM3LCJqdGkiOiJlOGQyZjM2YjEzN2E0ODQ1YTgxMjkxOWVkMWNkNTA4MiIsInVzZXJfaWQiOiIyIn0.JLoDKBTKGiKryDvq9_g5AQBQ9GbOcWH5e0T2Z4MWH28",
+    "created_at": "2026-11-05T16:40:37.544Z",
+    "expires_at": "2026-11-12T16:40:37Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 39,
+  "fields": {
+    "user": 4,
+    "jti": "fb9bdcf46fac4ab7bd8515f3ca02ec8e",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDU0NTE1OSwiaWF0IjoxNzkzOTQwMzU5LCJqdGkiOiJmYjliZGNmNDZmYWM0YWI3YmQ4NTE1ZjNjYTAyZWM4ZSIsInVzZXJfaWQiOiI0In0.wdD_gp0Elv0CnVXEwcKxRuOsNla7a5UCIHgA33tS4vM",
+    "created_at": "2026-11-06T04:45:59.377Z",
+    "expires_at": "2026-11-13T04:45:59Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 40,
+  "fields": {
+    "user": 2,
+    "jti": "97033462d1544a93b5603f1dbd5737c6",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDU0NTMwNywiaWF0IjoxNzkzOTQwNTA3LCJqdGkiOiI5NzAzMzQ2MmQxNTQ0YTkzYjU2MDNmMWRiZDU3MzdjNiIsInVzZXJfaWQiOiIyIn0.OaVyjcpIF2L_lrkeKQxxVXKHgQiit3oBFpTUjzrvbM0",
+    "created_at": "2026-11-06T04:48:27.980Z",
+    "expires_at": "2026-11-13T04:48:27Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 41,
+  "fields": {
+    "user": 4,
+    "jti": "9073d5f18bda4205b400c621db857788",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDU0NTM1NywiaWF0IjoxNzkzOTQwNTU3LCJqdGkiOiI5MDczZDVmMThiZGE0MjA1YjQwMGM2MjFkYjg1Nzc4OCIsInVzZXJfaWQiOiI0In0.-W_Q7VRghtIWt0gy-HXsTj7Q4TQPC8ZI-NAWHheJ1Zk",
+    "created_at": "2026-11-06T04:49:17.350Z",
+    "expires_at": "2026-11-13T04:49:17Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 42,
+  "fields": {
+    "user": 4,
+    "jti": "8201a1f1c6bf406cacb0c57f40f22016",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDU0OTkyNywiaWF0IjoxNzkzOTQ1MTI3LCJqdGkiOiI4MjAxYTFmMWM2YmY0MDZjYWNiMGM1N2Y0MGYyMjAxNiIsInVzZXJfaWQiOiI0In0.I7BA6i35lzXf6i8n7Imk0R39UEA2haEkFMXJcBA4Tx8",
+    "created_at": "2026-11-06T06:05:27.286Z",
+    "expires_at": "2026-11-13T06:05:27Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 43,
+  "fields": {
+    "user": 2,
+    "jti": "355c92af078a479e8ef523e89f317f3c",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDU0OTk2NiwiaWF0IjoxNzkzOTQ1MTY2LCJqdGkiOiIzNTVjOTJhZjA3OGE0NzllOGVmNTIzZTg5ZjMxN2YzYyIsInVzZXJfaWQiOiIyIn0.FnDWNRBNFUPoC5w-iATcwtmULGhie3nDEYhpsYlmj_0",
+    "created_at": "2026-11-06T06:06:06.737Z",
+    "expires_at": "2026-11-13T06:06:06Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 44,
+  "fields": {
+    "user": 2,
+    "jti": "0fde229b4c07455693131f70ff6391e2",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDU1MTI0OSwiaWF0IjoxNzkzOTQ2NDQ5LCJqdGkiOiIwZmRlMjI5YjRjMDc0NTU2OTMxMzFmNzBmZjYzOTFlMiIsInVzZXJfaWQiOiIyIn0.XLlp1OmK91YM6JyIFxK_qPN92HCUEtygGnJ-i4TDO1A",
+    "created_at": "2026-11-06T06:27:29.432Z",
+    "expires_at": "2026-11-13T06:27:29Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 45,
+  "fields": {
+    "user": 4,
+    "jti": "07173da172d644ea831e9e30bb1e8ce5",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDU1MTMzMSwiaWF0IjoxNzkzOTQ2NTMxLCJqdGkiOiIwNzE3M2RhMTcyZDY0NGVhODMxZTllMzBiYjFlOGNlNSIsInVzZXJfaWQiOiI0In0.pxknkrgIJuckZ6hJGCdYSlCgl1LTAoc5eucM5nTZKB8",
+    "created_at": "2026-11-06T06:28:51.628Z",
+    "expires_at": "2026-11-13T06:28:51Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 46,
+  "fields": {
+    "user": 2,
+    "jti": "702d33d2b8b04ff59da969f834469f84",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDU1NDAzNCwiaWF0IjoxNzkzOTQ5MjM0LCJqdGkiOiI3MDJkMzNkMmI4YjA0ZmY1OWRhOTY5ZjgzNDQ2OWY4NCIsInVzZXJfaWQiOiIyIn0.enuuDNlIdPsHCltN1UT_917t0CcWJkilsuLBdV7fLjg",
+    "created_at": "2026-11-06T07:13:54.092Z",
+    "expires_at": "2026-11-13T07:13:54Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 47,
+  "fields": {
+    "user": 4,
+    "jti": "e49ede5f79cb428eb76e7000e81b83ec",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDU1NDE0NywiaWF0IjoxNzkzOTQ5MzQ3LCJqdGkiOiJlNDllZGU1Zjc5Y2I0MjhlYjc2ZTcwMDBlODFiODNlYyIsInVzZXJfaWQiOiI0In0.5t99reV1Nnzh83cvkwR4C6g19sCblwQi6uICb0_1zNw",
+    "created_at": "2026-11-06T07:15:47.387Z",
+    "expires_at": "2026-11-13T07:15:47Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 48,
+  "fields": {
+    "user": 4,
+    "jti": "ac1eb94f1b6a4d879fea96fa8d53202b",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDU3NDA1NCwiaWF0IjoxNzkzOTY5MjU0LCJqdGkiOiJhYzFlYjk0ZjFiNmE0ZDg3OWZlYTk2ZmE4ZDUzMjAyYiIsInVzZXJfaWQiOiI0In0.BDF2EDDsG5CUwFF53Yxrg_p2JBTYC9_LP-3jK0oRsOo",
+    "created_at": "2026-11-06T12:47:34.989Z",
+    "expires_at": "2026-11-13T12:47:34Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 49,
+  "fields": {
+    "user": 2,
+    "jti": "8824a6e2873345369e795a1546e13cab",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDU3NDE0MSwiaWF0IjoxNzkzOTY5MzQxLCJqdGkiOiI4ODI0YTZlMjg3MzM0NTM2OWU3OTVhMTU0NmUxM2NhYiIsInVzZXJfaWQiOiIyIn0.FG64PprAFeZJ0Yy7s5hhe-3HwQ1rYBm76_kvE_X7BAA",
+    "created_at": "2026-11-06T12:49:01.251Z",
+    "expires_at": "2026-11-13T12:49:01Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 50,
+  "fields": {
+    "user": 4,
+    "jti": "cf69f3d525714affb2bf2971b2c3d778",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDU3NjQyNSwiaWF0IjoxNzkzOTcxNjI1LCJqdGkiOiJjZjY5ZjNkNTI1NzE0YWZmYjJiZjI5NzFiMmMzZDc3OCIsInVzZXJfaWQiOiI0In0.xJ-qEf9GuPB8wVFdq0Lzdg6k2rqI5JUpc9pHcEyOfXE",
+    "created_at": "2026-11-06T13:27:05.426Z",
+    "expires_at": "2026-11-13T13:27:05Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 51,
+  "fields": {
+    "user": 2,
+    "jti": "c0e4fb27fe2d413ca914b2c0591d9b20",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDU3NjQ2NiwiaWF0IjoxNzkzOTcxNjY2LCJqdGkiOiJjMGU0ZmIyN2ZlMmQ0MTNjYTkxNGIyYzA1OTFkOWIyMCIsInVzZXJfaWQiOiIyIn0.jSEi7hd8_pazGSWQG5w5aN8nhOJukEzxlRlpgdWx5Jk",
+    "created_at": "2026-11-06T13:27:46.576Z",
+    "expires_at": "2026-11-13T13:27:46Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 52,
+  "fields": {
+    "user": 4,
+    "jti": "b5866e3157994199b69300f64d5b9dc5",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDU4MTQ0MiwiaWF0IjoxNzkzOTc2NjQyLCJqdGkiOiJiNTg2NmUzMTU3OTk0MTk5YjY5MzAwZjY0ZDViOWRjNSIsInVzZXJfaWQiOiI0In0.aZ7f6zih1pEudgzDAC3T2Oe1vPaRSbdyedLWmHCBy-Y",
+    "created_at": "2026-11-06T14:50:42.873Z",
+    "expires_at": "2026-11-13T14:50:42Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 53,
+  "fields": {
+    "user": 2,
+    "jti": "f2030d412ff446fb8712fb5313226d23",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDU4MTQ4MSwiaWF0IjoxNzkzOTc2NjgxLCJqdGkiOiJmMjAzMGQ0MTJmZjQ0NmZiODcxMmZiNTMxMzIyNmQyMyIsInVzZXJfaWQiOiIyIn0.gpx5U-JKp6C7kvt_GI13FDDW2UzVrWOxbvS3fylbXw0",
+    "created_at": "2026-11-06T14:51:21.180Z",
+    "expires_at": "2026-11-13T14:51:21Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 54,
+  "fields": {
+    "user": 4,
+    "jti": "2b160c29441d465c898b8f0989765c30",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDU4MzIzMywiaWF0IjoxNzkzOTc4NDMzLCJqdGkiOiIyYjE2MGMyOTQ0MWQ0NjVjODk4YjhmMDk4OTc2NWMzMCIsInVzZXJfaWQiOiI0In0.iLZ9GEZLBbTWpCIXRRe79JYIhCLblykixhB9P34W66A",
+    "created_at": "2026-11-06T15:20:33.117Z",
+    "expires_at": "2026-11-13T15:20:33Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 55,
+  "fields": {
+    "user": 2,
+    "jti": "006a16f504a047609981ce0118ce08ac",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDU4MzMxMCwiaWF0IjoxNzkzOTc4NTEwLCJqdGkiOiIwMDZhMTZmNTA0YTA0NzYwOTk4MWNlMDExOGNlMDhhYyIsInVzZXJfaWQiOiIyIn0.p_uYkzLRGTr1kKD1DyvrksPnTnMpHRhayQRMb5R8cMA",
+    "created_at": "2026-11-06T15:21:50.720Z",
+    "expires_at": "2026-11-13T15:21:50Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 56,
+  "fields": {
+    "user": 4,
+    "jti": "c0360a66c27a4235aaa6ce9aa78a1dca",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDc0Mzc4MCwiaWF0IjoxNzk0MTM4OTgwLCJqdGkiOiJjMDM2MGE2NmMyN2E0MjM1YWFhNmNlOWFhNzhhMWRjYSIsInVzZXJfaWQiOiI0In0.c1PgpxHP6lrFsfly89wqL6t7d3wiiqMTwt--m7P5Cfk",
+    "created_at": "2026-11-08T11:56:20.135Z",
+    "expires_at": "2026-11-15T11:56:20Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 57,
+  "fields": {
+    "user": 2,
+    "jti": "dc3b3ba6fb89486fb7cde759597ebd4d",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDc0MzgyOSwiaWF0IjoxNzk0MTM5MDI5LCJqdGkiOiJkYzNiM2JhNmZiODk0ODZmYjdjZGU3NTk1OTdlYmQ0ZCIsInVzZXJfaWQiOiIyIn0.uzCdHIO5UWIOvtv6c_8W3Uw5hARsZ0qUBDJzVfxD_18",
+    "created_at": "2026-11-08T11:57:09.904Z",
+    "expires_at": "2026-11-15T11:57:09Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 58,
+  "fields": {
+    "user": 4,
+    "jti": "906cffdb01594b128b72a5dbce55e713",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDgwMDI3OSwiaWF0IjoxNzk0MTk1NDc5LCJqdGkiOiI5MDZjZmZkYjAxNTk0YjEyOGI3MmE1ZGJjZTU1ZTcxMyIsInVzZXJfaWQiOiI0In0.wDwxtuEcAsEzWuEP_al2Zy97Y3LLq0wQ781Jj6tGlDs",
+    "created_at": "2026-11-09T03:37:59.512Z",
+    "expires_at": "2026-11-16T03:37:59Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 59,
+  "fields": {
+    "user": 2,
+    "jti": "23e0384415e449a9b6f86651615d09ef",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDgwMDMxMywiaWF0IjoxNzk0MTk1NTEzLCJqdGkiOiIyM2UwMzg0NDE1ZTQ0OWE5YjZmODY2NTE2MTVkMDllZiIsInVzZXJfaWQiOiIyIn0.GAcbRTocPP6IIzH5xEzX752lJuu33OkzYAOpeUHZjwA",
+    "created_at": "2026-11-09T03:38:33.794Z",
+    "expires_at": "2026-11-16T03:38:33Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 60,
+  "fields": {
+    "user": 4,
+    "jti": "1c57ff3f37814072b506e2928368cf91",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDgxMzc1MCwiaWF0IjoxNzk0MjA4OTUwLCJqdGkiOiIxYzU3ZmYzZjM3ODE0MDcyYjUwNmUyOTI4MzY4Y2Y5MSIsInVzZXJfaWQiOiI0In0.7izp88Mo_u14BIPvDFQR660oRQVGgz3mKEFrLa8WVXk",
+    "created_at": "2026-11-09T07:22:30.007Z",
+    "expires_at": "2026-11-16T07:22:30Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 61,
+  "fields": {
+    "user": 2,
+    "jti": "8dd39740e0d142728263d246c3956984",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NDgxMzc5NSwiaWF0IjoxNzk0MjA4OTk1LCJqdGkiOiI4ZGQzOTc0MGUwZDE0MjcyODI2M2QyNDZjMzk1Njk4NCIsInVzZXJfaWQiOiIyIn0.s1OQOul0CIcVirFxq07sgJ19iQJKsQlCjepVw9TsZ2w",
+    "created_at": "2026-11-09T07:23:15.120Z",
+    "expires_at": "2026-11-16T07:23:15Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 62,
+  "fields": {
+    "user": 4,
+    "jti": "ddfbd508b2bf4c2cb6c1f1055d305e23",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTAxMTc3OCwiaWF0IjoxNzk0NDA2OTc4LCJqdGkiOiJkZGZiZDUwOGIyYmY0YzJjYjZjMWYxMDU1ZDMwNWUyMyIsInVzZXJfaWQiOiI0In0.Bv1AdBf78ljRbhknWqQqwm64MSnsRyCO44OqDI14l0g",
+    "created_at": "2026-11-11T14:22:58.516Z",
+    "expires_at": "2026-11-18T14:22:58Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 63,
+  "fields": {
+    "user": 2,
+    "jti": "db4ed0ccd1a243fea35ff9cf872bdcb5",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTAxMTgyMSwiaWF0IjoxNzk0NDA3MDIxLCJqdGkiOiJkYjRlZDBjY2QxYTI0M2ZlYTM1ZmY5Y2Y4NzJiZGNiNSIsInVzZXJfaWQiOiIyIn0.XHmyY_FufLHjblYodwuUDdatYfw1q0QnJFixfBk1lMg",
+    "created_at": "2026-11-11T14:23:41.240Z",
+    "expires_at": "2026-11-18T14:23:41Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 64,
+  "fields": {
+    "user": 4,
+    "jti": "6dab68a5e82f442899eed01050ffb7d5",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTAxNjc0MSwiaWF0IjoxNzk0NDExOTQxLCJqdGkiOiI2ZGFiNjhhNWU4MmY0NDI4OTllZWQwMTA1MGZmYjdkNSIsInVzZXJfaWQiOiI0In0.e_Mq_ZyGZ5NvfY3TNFG7K1WQbMZVvfIUfPNU73pcRdc",
+    "created_at": "2026-11-11T15:45:41.088Z",
+    "expires_at": "2026-11-18T15:45:41Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 65,
+  "fields": {
+    "user": 2,
+    "jti": "17e521c77c2f4363b1f127a885020e8c",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTAxNjc4MSwiaWF0IjoxNzk0NDExOTgxLCJqdGkiOiIxN2U1MjFjNzdjMmY0MzYzYjFmMTI3YTg4NTAyMGU4YyIsInVzZXJfaWQiOiIyIn0.6XKwg95VjZtO7--3mIeRWqKtg8_qO-z1MQ_0_BCp3yI",
+    "created_at": "2026-11-11T15:46:21.892Z",
+    "expires_at": "2026-11-18T15:46:21Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 66,
+  "fields": {
+    "user": 4,
+    "jti": "76ad7c7976c249deb862f64a7d9c4ea2",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTA1MjU4OSwiaWF0IjoxNzk0NDQ3Nzg5LCJqdGkiOiI3NmFkN2M3OTc2YzI0OWRlYjg2MmY2NGE3ZDljNGVhMiIsInVzZXJfaWQiOiI0In0.eCiNZbZWTbPPvmcR5omp0RtVnA1XNb_LAqhFfVSaG8A",
+    "created_at": "2026-11-12T01:43:09.842Z",
+    "expires_at": "2026-11-19T01:43:09Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 67,
+  "fields": {
+    "user": 2,
+    "jti": "21d6787311344902b5cc94737b047782",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTA1MjYyNywiaWF0IjoxNzk0NDQ3ODI3LCJqdGkiOiIyMWQ2Nzg3MzExMzQ0OTAyYjVjYzk0NzM3YjA0Nzc4MiIsInVzZXJfaWQiOiIyIn0.4DOOct3bmnXsUCfot-lLUQdbuF4BrR__IePgo-EPtIo",
+    "created_at": "2026-11-12T01:43:47.822Z",
+    "expires_at": "2026-11-19T01:43:47Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 68,
+  "fields": {
+    "user": 2,
+    "jti": "214ab2b102b94d50835a7756468da2f2",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTA1MzU2NiwiaWF0IjoxNzk0NDQ4NzY2LCJqdGkiOiIyMTRhYjJiMTAyYjk0ZDUwODM1YTc3NTY0NjhkYTJmMiIsInVzZXJfaWQiOiIyIn0.9ITxgWlIPXPx38XWm4AONKgr5TmoYozhnWHKiHihU50",
+    "created_at": "2026-11-12T01:59:26.313Z",
+    "expires_at": "2026-11-19T01:59:26Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 69,
+  "fields": {
+    "user": 4,
+    "jti": "afa0a82e5ec943ba9a0a4294c9ea5daf",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTA1MzYwOCwiaWF0IjoxNzk0NDQ4ODA4LCJqdGkiOiJhZmEwYTgyZTVlYzk0M2JhOWEwYTQyOTRjOWVhNWRhZiIsInVzZXJfaWQiOiI0In0.g6p0gIs06wfGyFKaiCaup5eniJiJFkWhMUKkb0xjj5c",
+    "created_at": "2026-11-12T02:00:08.524Z",
+    "expires_at": "2026-11-19T02:00:08Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 70,
+  "fields": {
+    "user": 2,
+    "jti": "6aa85a5a9d5f45efb4ec138177fa72f4",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTA4NTk4MywiaWF0IjoxNzk0NDgxMTgzLCJqdGkiOiI2YWE4NWE1YTlkNWY0NWVmYjRlYzEzODE3N2ZhNzJmNCIsInVzZXJfaWQiOiIyIn0.UoK4Z0uMoAdxLi_x3kaCH2-exfu5nXTeQ1PHxdIgwZQ",
+    "created_at": "2026-11-12T10:59:43.741Z",
+    "expires_at": "2026-11-19T10:59:43Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 71,
+  "fields": {
+    "user": 4,
+    "jti": "1b122661ab81479e92882fdd1a604068",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTA4NzU0NSwiaWF0IjoxNzk0NDgyNzQ1LCJqdGkiOiIxYjEyMjY2MWFiODE0NzllOTI4ODJmZGQxYTYwNDA2OCIsInVzZXJfaWQiOiI0In0.u9FB694owvUZd4UZ-RdoxiLCm3eznJ0p05yEhed1NuI",
+    "created_at": "2026-11-12T11:25:45.514Z",
+    "expires_at": "2026-11-19T11:25:45Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 72,
+  "fields": {
+    "user": 2,
+    "jti": "92c824a422834650a76f1716c77bee53",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTA4NzYwOCwiaWF0IjoxNzk0NDgyODA4LCJqdGkiOiI5MmM4MjRhNDIyODM0NjUwYTc2ZjE3MTZjNzdiZWU1MyIsInVzZXJfaWQiOiIyIn0.tXfCnFq4IykzD0iwwzUwmkgXaP5MDxE0HQQEVAZDErg",
+    "created_at": "2026-11-12T11:26:48.099Z",
+    "expires_at": "2026-11-19T11:26:48Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 73,
+  "fields": {
+    "user": 2,
+    "jti": "fba35c2b0d4641a7bb76a22b3bd863fb",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTA4OTI0MSwiaWF0IjoxNzk0NDg0NDQxLCJqdGkiOiJmYmEzNWMyYjBkNDY0MWE3YmI3NmEyMmIzYmQ4NjNmYiIsInVzZXJfaWQiOiIyIn0.Ao2aXzfNso4BYIYCSqAmXz_WtlU7Z1Z6qVLcXRg9Kso",
+    "created_at": "2026-11-12T11:54:01.316Z",
+    "expires_at": "2026-11-19T11:54:01Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 74,
+  "fields": {
+    "user": 4,
+    "jti": "5f4db0bea7ef4807a8348d2b74a7cc81",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTA4OTMwNywiaWF0IjoxNzk0NDg0NTA3LCJqdGkiOiI1ZjRkYjBiZWE3ZWY0ODA3YTgzNDhkMmI3NGE3Y2M4MSIsInVzZXJfaWQiOiI0In0.rQySxCrcqFUU-s5bo3z19u9qbad0AsKXlFwW8u3ilvY",
+    "created_at": "2026-11-12T11:55:07.895Z",
+    "expires_at": "2026-11-19T11:55:07Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 75,
+  "fields": {
+    "user": 4,
+    "jti": "6c270707993b4fed9e1d791c9ea3a27a",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTA5MjY4MywiaWF0IjoxNzk0NDg3ODgzLCJqdGkiOiI2YzI3MDcwNzk5M2I0ZmVkOWUxZDc5MWM5ZWEzYTI3YSIsInVzZXJfaWQiOiI0In0.7e_OIlZ5QaHd9seblcpOYvWbgd5izcXNLlWhLfwuYfk",
+    "created_at": "2026-11-12T12:51:23.050Z",
+    "expires_at": "2026-11-19T12:51:23Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 76,
+  "fields": {
+    "user": 2,
+    "jti": "d73f022762814b87809f4e74b30db395",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTA5MjcwNCwiaWF0IjoxNzk0NDg3OTA0LCJqdGkiOiJkNzNmMDIyNzYyODE0Yjg3ODA5ZjRlNzRiMzBkYjM5NSIsInVzZXJfaWQiOiIyIn0.HXwqti4OXWzRzr1wqgxXnJDrw7_Jlz22gGGtiA5Qtgo",
+    "created_at": "2026-11-12T12:51:44.854Z",
+    "expires_at": "2026-11-19T12:51:44Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 77,
+  "fields": {
+    "user": 2,
+    "jti": "5e300ca689514fcc833eaf031770189a",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTA5MzYxOCwiaWF0IjoxNzk0NDg4ODE4LCJqdGkiOiI1ZTMwMGNhNjg5NTE0ZmNjODMzZWFmMDMxNzcwMTg5YSIsInVzZXJfaWQiOiIyIn0.DKIvP2D6CItFWk2ZBoldHPlW41TJDyUTblmyCQkrUfQ",
+    "created_at": "2026-11-12T13:06:58.259Z",
+    "expires_at": "2026-11-19T13:06:58Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 78,
+  "fields": {
+    "user": 4,
+    "jti": "8487b54d86444c7481648312d47b525e",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTA5MzYyMywiaWF0IjoxNzk0NDg4ODIzLCJqdGkiOiI4NDg3YjU0ZDg2NDQ0Yzc0ODE2NDgzMTJkNDdiNTI1ZSIsInVzZXJfaWQiOiI0In0.Jvyy5UKpuwqY2HA2ImDge2bpqBkW0Ncl6-bTTLHoKyE",
+    "created_at": "2026-11-12T13:07:03.507Z",
+    "expires_at": "2026-11-19T13:07:03Z"
+  }
+},
+{
+  "model": "token_blacklist.outstandingtoken",
+  "pk": 79,
+  "fields": {
+    "user": 4,
+    "jti": "ec61d3dacaac4570a6503f7c8b6a1d99",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NTEwMzc5MSwiaWF0IjoxNzk0NDk4OTkxLCJqdGkiOiJlYzYxZDNkYWNhYWM0NTcwYTY1MDNmN2M4YjZhMWQ5OSIsInVzZXJfaWQiOiI0In0.BV9Cv17D_riQbglzcu51Uq_s3zorxmJAx8Yw74hW-1Q",
+    "created_at": "2026-11-12T15:56:31.276Z",
+    "expires_at": "2026-11-19T15:56:31Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 1,
+  "fields": {
+    "token": 1,
+    "blacklisted_at": "2026-10-24T15:59:00.023Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 2,
+  "fields": {
+    "token": 2,
+    "blacklisted_at": "2026-10-24T16:08:20.985Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 3,
+  "fields": {
+    "token": 3,
+    "blacklisted_at": "2026-10-28T14:56:49.499Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 4,
+  "fields": {
+    "token": 4,
+    "blacklisted_at": "2026-10-28T16:09:28.576Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 5,
+  "fields": {
+    "token": 5,
+    "blacklisted_at": "2026-10-29T15:16:24.581Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 6,
+  "fields": {
+    "token": 10,
+    "blacklisted_at": "2026-10-29T15:17:59.879Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 7,
+  "fields": {
+    "token": 11,
+    "blacklisted_at": "2026-10-29T15:19:11.712Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 8,
+  "fields": {
+    "token": 13,
+    "blacklisted_at": "2026-10-30T13:16:53.311Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 9,
+  "fields": {
+    "token": 14,
+    "blacklisted_at": "2026-10-30T13:49:10.271Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 10,
+  "fields": {
+    "token": 15,
+    "blacklisted_at": "2026-10-30T14:35:11.265Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 11,
+  "fields": {
+    "token": 16,
+    "blacklisted_at": "2026-10-30T14:50:16.987Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 12,
+  "fields": {
+    "token": 17,
+    "blacklisted_at": "2026-10-30T15:09:41.783Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 14,
+  "fields": {
+    "token": 19,
+    "blacklisted_at": "2026-10-30T15:38:57.703Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 15,
+  "fields": {
+    "token": 20,
+    "blacklisted_at": "2026-10-30T15:39:31.629Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 16,
+  "fields": {
+    "token": 21,
+    "blacklisted_at": "2026-10-30T16:00:07.964Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 17,
+  "fields": {
+    "token": 22,
+    "blacklisted_at": "2026-10-30T16:41:44.421Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 18,
+  "fields": {
+    "token": 24,
+    "blacklisted_at": "2026-10-31T06:42:44.730Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 19,
+  "fields": {
+    "token": 27,
+    "blacklisted_at": "2026-11-05T06:26:55.253Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 20,
+  "fields": {
+    "token": 28,
+    "blacklisted_at": "2026-11-05T06:46:09.676Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 21,
+  "fields": {
+    "token": 29,
+    "blacklisted_at": "2026-11-05T07:07:10.192Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 22,
+  "fields": {
+    "token": 30,
+    "blacklisted_at": "2026-11-05T08:22:16.205Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 23,
+  "fields": {
+    "token": 32,
+    "blacklisted_at": "2026-11-05T13:13:38.845Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 24,
+  "fields": {
+    "token": 33,
+    "blacklisted_at": "2026-11-05T13:30:48.593Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 25,
+  "fields": {
+    "token": 35,
+    "blacklisted_at": "2026-11-05T16:22:45.253Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 26,
+  "fields": {
+    "token": 37,
+    "blacklisted_at": "2026-11-05T16:39:56.077Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 27,
+  "fields": {
+    "token": 44,
+    "blacklisted_at": "2026-11-06T07:13:54.184Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 28,
+  "fields": {
+    "token": 45,
+    "blacklisted_at": "2026-11-06T07:15:47.430Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 29,
+  "fields": {
+    "token": 47,
+    "blacklisted_at": "2026-11-06T12:47:35.073Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 30,
+  "fields": {
+    "token": 46,
+    "blacklisted_at": "2026-11-06T12:49:01.305Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 31,
+  "fields": {
+    "token": 48,
+    "blacklisted_at": "2026-11-06T13:27:05.493Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 32,
+  "fields": {
+    "token": 49,
+    "blacklisted_at": "2026-11-06T13:27:46.630Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 33,
+  "fields": {
+    "token": 50,
+    "blacklisted_at": "2026-11-06T14:50:42.987Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 34,
+  "fields": {
+    "token": 51,
+    "blacklisted_at": "2026-11-06T14:51:21.222Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 35,
+  "fields": {
+    "token": 52,
+    "blacklisted_at": "2026-11-06T15:20:33.185Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 36,
+  "fields": {
+    "token": 53,
+    "blacklisted_at": "2026-11-06T15:21:50.772Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 37,
+  "fields": {
+    "token": 54,
+    "blacklisted_at": "2026-11-08T11:56:20.239Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 38,
+  "fields": {
+    "token": 55,
+    "blacklisted_at": "2026-11-08T11:57:09.971Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 39,
+  "fields": {
+    "token": 56,
+    "blacklisted_at": "2026-11-09T03:37:59.633Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 40,
+  "fields": {
+    "token": 57,
+    "blacklisted_at": "2026-11-09T03:38:33.852Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 41,
+  "fields": {
+    "token": 58,
+    "blacklisted_at": "2026-11-09T07:22:30.044Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 42,
+  "fields": {
+    "token": 59,
+    "blacklisted_at": "2026-11-09T07:23:15.173Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 43,
+  "fields": {
+    "token": 60,
+    "blacklisted_at": "2026-11-11T14:22:58.624Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 44,
+  "fields": {
+    "token": 61,
+    "blacklisted_at": "2026-11-11T14:23:41.292Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 45,
+  "fields": {
+    "token": 62,
+    "blacklisted_at": "2026-11-11T15:45:41.161Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 46,
+  "fields": {
+    "token": 63,
+    "blacklisted_at": "2026-11-11T15:46:21.952Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 47,
+  "fields": {
+    "token": 64,
+    "blacklisted_at": "2026-11-12T01:43:09.954Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 48,
+  "fields": {
+    "token": 65,
+    "blacklisted_at": "2026-11-12T01:43:47.915Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 49,
+  "fields": {
+    "token": 67,
+    "blacklisted_at": "2026-11-12T01:59:26.365Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 50,
+  "fields": {
+    "token": 66,
+    "blacklisted_at": "2026-11-12T02:00:08.591Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 51,
+  "fields": {
+    "token": 68,
+    "blacklisted_at": "2026-11-12T10:59:43.815Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 52,
+  "fields": {
+    "token": 69,
+    "blacklisted_at": "2026-11-12T11:25:45.559Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 53,
+  "fields": {
+    "token": 70,
+    "blacklisted_at": "2026-11-12T11:26:48.151Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 54,
+  "fields": {
+    "token": 72,
+    "blacklisted_at": "2026-11-12T11:54:01.389Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 55,
+  "fields": {
+    "token": 71,
+    "blacklisted_at": "2026-11-12T11:55:07.946Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 56,
+  "fields": {
+    "token": 75,
+    "blacklisted_at": "2026-11-12T12:51:39.538Z"
+  }
+},
+{
+  "model": "token_blacklist.blacklistedtoken",
+  "pk": 57,
+  "fields": {
+    "token": 76,
+    "blacklisted_at": "2026-11-12T13:06:58.305Z"
+  }
+}
+]

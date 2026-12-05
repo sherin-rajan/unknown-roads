@@ -253,6 +253,7 @@ class TravelPackageDetailSerializer(TravelPackageListSerializer):
 
 class ManagerTravelPackageSerializer(serializers.ModelSerializer):
     categories = PackageCategorySerializer(many=True, read_only=True)
+    main_destination_name = serializers.CharField(source="main_destination.name", read_only=True)
 
     category_ids = serializers.PrimaryKeyRelatedField(
         queryset=PackageCategory.objects.all(),
@@ -270,6 +271,7 @@ class ManagerTravelPackageSerializer(serializers.ModelSerializer):
             "description",
             "cancellation_days_before",
             "main_destination",
+            "main_destination_name",
             "categories",
             "category_ids",
             "trip_mode",

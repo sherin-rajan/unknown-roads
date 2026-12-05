@@ -6,9 +6,11 @@ import {
   markNotificationRead,
 } from '../services/notificationService'
 import { formatDateTime } from '../utils/format'
+import { useAuth } from '../context/AuthContext'
 
 function NotificationBell() {
   const navigate = useNavigate()
+  const { user } = useAuth()
   const wrapperRef = useRef(null)
 
   const [open, setOpen] = useState(false)
@@ -80,9 +82,9 @@ function NotificationBell() {
     }
 
     if (notification.booking) {
-      navigate(`/my-bookings/${notification.booking}`)
+      navigate(user?.role === 'manager' ? `/manager/bookings/${notification.booking}` : `/my-bookings/${notification.booking}`)
     } else if (notification.guide_booking) {
-      navigate('/my-guide-bookings')
+      navigate(user?.role === 'manager' ? '/manager/guides?tab=bookings' : '/my-guide-bookings')
     }
   }
 

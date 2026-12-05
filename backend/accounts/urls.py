@@ -43,4 +43,5 @@ urlpatterns = [
         views.manager_dashboard,
         name="manager-dashboard",
     ),
+    path("teacher-dashboard/", views.teacher_dashboard, name="teacher-dashboard"),
 ]

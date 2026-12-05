@@ -4,8 +4,11 @@ import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import { getProfile, updateProfile } from '../services/profileService'
 import { getCategories } from '../services/categoryService'
+import { useAuth } from '../context/AuthContext'
 
 function Profile() {
+  const { user } = useAuth()
+  const dashboardPath = user?.role === 'manager' ? '/manager-dashboard' : user?.role === 'teacher' ? '/teacher-dashboard' : '/dashboard'
   const [profile, setProfile] = useState(null)
   const [formData, setFormData] = useState({})
   const [username, setUsername] = useState('')
@@ -246,7 +249,7 @@ function Profile() {
               )}
             </div>
 
-            <Link to="/dashboard" className="profile-back-link">
+            <Link to={dashboardPath} className="profile-back-link">
               Back to Dashboard
             </Link>
           </section>

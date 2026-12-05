@@ -124,6 +124,7 @@ class PublishedPackageDetailView(generics.RetrieveAPIView):
 
 class ManagerPackageListCreateView(generics.ListCreateAPIView):
     permission_classes = [IsManager]
+    pagination_class = None
     serializer_class = ManagerTravelPackageSerializer
 
     def get_queryset(self):
@@ -138,8 +139,16 @@ class ManagerPackageListCreateView(generics.ListCreateAPIView):
 class ManagerPackageDetailView(generics.RetrieveUpdateDestroyAPIView):
     permission_classes = [IsManager]
     serializer_class = ManagerTravelPackageSerializer
-
     queryset = TravelPackage.objects.all()
+
+    def destroy(self, request, *args, **kwargs):
+        try:
+            return super().destroy(request, *args, **kwargs)
+        except ProtectedError:
+            return Response(
+                {"detail": "This package has related bookings or enquiries and cannot be deleted. Unpublish it instead."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
 
 class ManagerPackageItineraryListCreateView(generics.ListCreateAPIView):
     permission_classes = [IsManager]
@@ -474,6 +483,7 @@ class CustomerPackageEnquiryCreateView(generics.CreateAPIView):
 class ManagerPackageEnquiryListView(generics.ListAPIView):
     serializer_class = ManagerPackageEnquirySerializer
     permission_classes = [IsManager]
+    pagination_class = None
 
     def get_queryset(self):
         return PackageEnquiry.objects.select_related(
@@ -533,6 +543,7 @@ class CustomerPackageBookingDetailView(generics.RetrieveAPIView):
 class ManagerPackageBookingListView(generics.ListAPIView):
     serializer_class = ManagerPackageBookingSerializer
     permission_classes = [IsManager]
+    pagination_class = None
 
     def get_queryset(self):
         return (

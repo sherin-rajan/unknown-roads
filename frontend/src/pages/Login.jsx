@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { getDashboardPath } from '../utils/roleRoutes'
 
 function Login() {
   const navigate = useNavigate()
@@ -31,20 +32,13 @@ function Login() {
     try {
       const currentUser = await login(credentials)
 
-      // Redirect users according to their role
-      let dashboardPath = '/dashboard'
+      const dashboardPath = getDashboardPath(currentUser.role)
 
-      if (currentUser.role === 'admin') {
-        dashboardPath = '/admin-dashboard'
-      } else if (currentUser.role === 'manager') {
-        dashboardPath = '/manager-dashboard'
-      }
-
-      // Respect the originally requested page for customers
-      const destination =
-        currentUser.role === 'customer'
-          ? (location.state?.from || dashboardPath)
-          : dashboardPath
+      // Admins land on the public site; other roles can return to the
+      // protected page they originally requested.
+      const destination = currentUser.role === 'admin'
+        ? '/'
+        : (location.state?.from || dashboardPath)
 
       navigate(destination, { replace: true })
 

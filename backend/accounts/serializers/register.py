@@ -85,10 +85,15 @@ class RegisterSerializer(serializers.ModelSerializer):
 
 
 class CurrentUserSerializer(serializers.ModelSerializer):
-    role = serializers.CharField(
-        source="profile.role",
-        read_only=True
-    )
+    role = serializers.SerializerMethodField()
+
+    def get_role(self, obj):
+        # Django superusers remain the supreme administrators. Their stored
+        # UserProfile role is not changed.
+        if obj.is_superuser:
+            return "admin"
+
+        return obj.profile.role
 
     class Meta:
         model = User

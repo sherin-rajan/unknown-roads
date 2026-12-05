@@ -2,9 +2,12 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import { changePassword } from '../services/passwordService'
+import { useAuth } from '../context/AuthContext'
+import { getDashboardPath } from '../utils/roleRoutes'
 
 function ChangePassword() {
     const navigate = useNavigate()
+    const { user } = useAuth()
 
     const [formData, setFormData] = useState({
         current_password: '',
@@ -79,7 +82,7 @@ function ChangePassword() {
             })
 
             // Navigate only after a successful password update
-            navigate('/dashboard')
+            navigate(getDashboardPath(user?.role))
 
         } catch (err) {
             console.error('Password change failed:', err)
