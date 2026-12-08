@@ -839,6 +839,11 @@ class PackageBooking(models.Model):
         null=True
     )
 
+    # Demo payment fields used only for the student-trip presentation workflow.
+    demo_payment_completed = models.BooleanField(default=False)
+    demo_payment_reference = models.CharField(max_length=40, blank=True)
+    demo_paid_at = models.DateTimeField(blank=True, null=True)
+
     booked_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -955,6 +960,25 @@ class BookingTraveller(models.Model):
     guardian_name = models.CharField(max_length=200, blank=True)
     guardian_phone = models.CharField(max_length=20, blank=True)
     guardian_consent = models.BooleanField(default=False)
+
+    ATTENDANCE_CHOICES = [
+        ("not_marked", "Not marked"),
+        ("arrived", "Arrived"),
+        ("no_show", "No-show"),
+    ]
+    attendance_status = models.CharField(
+        max_length=20,
+        choices=ATTENDANCE_CHOICES,
+        default="not_marked",
+    )
+    attendance_marked_at = models.DateTimeField(blank=True, null=True)
+    attendance_marked_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True,
+        related_name="traveller_attendance_updates",
+    )
 
     created_at = models.DateTimeField(auto_now_add=True)
 

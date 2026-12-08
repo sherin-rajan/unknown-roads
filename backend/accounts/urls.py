@@ -44,4 +44,19 @@ urlpatterns = [
         name="manager-dashboard",
     ),
     path("teacher-dashboard/", views.teacher_dashboard, name="teacher-dashboard"),
+    path(
+          "manager/teacher-applications/",
+          views.manager_teacher_applications,
+          name="manager-teacher-applications",
+     ),
+     path(
+          "manager/teacher-applications/<int:application_id>/document/",
+          views.manager_teacher_application_document,
+          name="manager-teacher-application-document",
+     ),
+     path(
+          "manager/teacher-applications/<int:application_id>/review/",
+          views.review_teacher_application,
+          name="review-teacher-application",
+     ),
 ]

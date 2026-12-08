@@ -226,6 +226,7 @@ function PackageDetails() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [retryCount, setRetryCount] = useState(0)
+  const [reviews, setReviews] = useState([])
 
   const [promptOpen, setPromptOpen] = useState(false)
   const [promptTarget, setPromptTarget] = useState('')
@@ -264,6 +265,14 @@ function PackageDetails() {
     }
   }, [id, retryCount])
 
+  useEffect(() => {
+    let active = true
+    getPackageReviews(id)
+      .then((items) => { if (active) setReviews(items) })
+      .catch((err) => console.error('Unable to load package reviews:', err))
+    return () => { active = false }
+  }, [id])
+
   const askToRegister = (target) => {
     setPromptTarget(target)
     setPromptOpen(true)
@@ -277,8 +286,26 @@ function PackageDetails() {
       return
     }
 
+    if (user.role === 'teacher') {
+      if (user.teacher_application_status !== 'approved') {
+        setNotice('Your teacher account must be approved before booking student trips.')
+        return
+      }
+      if (pkg?.group_type !== 'student_group') {
+        setNotice('Teacher accounts can book student trips only.')
+        return
+      }
+      navigate(target)
+      return
+    }
+
     if (user.role !== 'customer') {
-      setNotice('Only customer accounts can make bookings.')
+      setNotice('This account cannot make customer bookings.')
+      return
+    }
+
+    if (pkg?.group_type === 'student_group') {
+      setNotice('Student trips can only be booked by approved teacher accounts.')
       return
     }
 
@@ -689,6 +716,31 @@ function PackageDetails() {
                   </li>
                 )}
               </ul>
+            </section>
+
+            <section className="pk-block" id="reviews">
+              <h2>Traveller reviews</h2>
+              {reviews.length === 0 ? (
+                <p>No reviews have been shared for this package yet.</p>
+              ) : (
+                <div className="pk-review-list">
+                  {reviews.map((review) => (
+                    <article key={review.id} className="pk-review-card">
+                      <div style={{display:'flex',justifyContent:'space-between',gap:10,flexWrap:'wrap'}}>
+                        <strong>{review.customer_name}</strong>
+                        <span aria-label={`${review.rating} out of 5 stars`}>{'★'.repeat(review.rating)}{'☆'.repeat(5-review.rating)}</span>
+                      </div>
+                      <p>{review.feedback}</p>
+                      {review.photos?.length > 0 && (
+                        <div style={{display:'flex',gap:8,flexWrap:'wrap'}}>
+                          {review.photos.map((photo) => <img key={photo.id} src={photo.image} alt="Traveller uploaded" style={{width:88,height:88,objectFit:'cover',borderRadius:8}} />)}
+                        </div>
+                      )}
+                      <small>{new Date(review.created_at).toLocaleDateString()}</small>
+                    </article>
+                  ))}
+                </div>
+              )}
             </section>
 
             <EnquiryForm

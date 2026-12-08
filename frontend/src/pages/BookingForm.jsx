@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { createBooking } from '../services/bookingService'
+import { useAuth } from '../context/AuthContext'
 import { getPackageById } from '../services/packageService'
 import {
   TRAVELLER_TYPE_LABELS,
@@ -27,6 +28,7 @@ function newTraveller(role) {
 }
 
 function BookingForm() {
+  const { user } = useAuth()
   const { id } = useParams()
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
@@ -80,6 +82,10 @@ function BookingForm() {
 
         const data = response.data
         setPkg(data)
+        if (user?.role === 'teacher' && data.group_type === 'student_group') {
+          setInstitutionName(user.teacher_institution_name || '')
+          setDesignation(user.teacher_designation || '')
+        }
 
         // Group trips start with one traveller. Private trips wait for a type.
         if (data.trip_mode === 'group') {
@@ -110,7 +116,7 @@ function BookingForm() {
     return () => {
       active = false
     }
-  }, [id])
+  }, [id, user?.role, user?.teacher_institution_name, user?.teacher_designation])
 
   if (loading) {
     return (
@@ -611,6 +617,7 @@ function BookingForm() {
                     <input
                       value={institutionName}
                       onChange={(event) => setInstitutionName(event.target.value)}
+                      readOnly={user?.role === 'teacher'}
                       required
                     />
                   </label>
@@ -621,15 +628,14 @@ function BookingForm() {
                       value={designation}
                       onChange={(event) => setDesignation(event.target.value)}
                       placeholder="For example: Teacher"
+                      readOnly={user?.role === 'teacher'}
                       required
                     />
                   </label>
                 </div>
 
                 <p className="pk-note">
-                  After you send this booking, you will upload an authorisation
-                  letter from the school or college. We check it before
-                  approving the trip.
+                  Your verified institution details are used for this booking. After submitting, upload the school or college authorisation letter. We check it before approving the trip.
                 </p>
               </fieldset>
             )}

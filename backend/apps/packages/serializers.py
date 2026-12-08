@@ -627,13 +627,17 @@ class BookingTravellerSerializer(serializers.ModelSerializer):
     class Meta:
         model = BookingTraveller
         fields = [
+            "id",
             "full_name",
             "age",
             "role",
             "guardian_name",
             "guardian_phone",
             "guardian_consent",
+            "attendance_status",
+            "attendance_marked_at",
         ]
+        read_only_fields = ["id", "attendance_status", "attendance_marked_at"]
         extra_kwargs = {
             "age": {"required": False, "allow_null": True}
         }
@@ -679,6 +683,9 @@ class CustomerPackageBookingSerializer(serializers.ModelSerializer):
             "total_amount",
             "booking_status",
             "reservation_expires_at",
+            "demo_payment_completed",
+            "demo_payment_reference",
+            "demo_paid_at",
             "booked_at",
         ]
 
@@ -701,6 +708,22 @@ class CustomerPackageBookingSerializer(serializers.ModelSerializer):
         package = departure.package
 
         number = attrs["number_of_travellers"]
+        user = self.context["request"].user
+        role = getattr(getattr(user, "profile", None), "role", "")
+
+        # Teachers are verified institutional accounts: they can book only
+        # student-group packages. Ordinary customers cannot book those trips.
+        if role == "teacher":
+            application = getattr(user, "teacher_application", None)
+            if application is None or application.status != "approved":
+                raise serializers.ValidationError("Your teacher account is not approved yet.")
+            if package.group_type != "student_group":
+                raise serializers.ValidationError("Teacher accounts can book student trips only.")
+            attrs["institution_name"] = application.institution_name
+            attrs["institution_designation"] = application.designation
+        elif role == "customer" and package.group_type == "student_group":
+            raise serializers.ValidationError("Student trips can only be booked by approved teacher accounts.")
+
         traveller_type = attrs.get("traveller_type", "")
         vehicle = attrs.get("vehicle", "")
         travellers = attrs["travellers"]
@@ -995,10 +1018,15 @@ class CustomerPackageBookingSerializer(serializers.ModelSerializer):
                 price = departure.price_per_person
                 total = price * number
 
-            expires_at = None
+            is_student_trip = package.group_type == "student_group"
+            initial_status = "pending" if is_student_trip else "awaiting_payment"
 
-            if package.trip_mode == "group" or private_option is not None:
-                expires_at = timezone.now() + timedelta(hours=24)
+            # Normal bookings can pay immediately. Student-trip bookings wait
+            # for the institution authorisation letter to be reviewed first.
+            expires_at = (
+                None if is_student_trip
+                else timezone.now() + timedelta(hours=24)
+            )
 
             booking = PackageBooking.objects.create(
                 package=package,
@@ -1017,6 +1045,7 @@ class CustomerPackageBookingSerializer(serializers.ModelSerializer):
                 number_of_travellers=number,
                 price_per_person=price,
                 total_amount=total,
+                booking_status=initial_status,
                 reservation_expires_at=expires_at,
             )
 
@@ -1031,9 +1060,14 @@ class CustomerPackageBookingSerializer(serializers.ModelSerializer):
             BookingStatusHistory.objects.create(
                 booking=booking,
                 old_status="",
-                new_status="pending",
+                new_status=initial_status,
                 changed_by=self.context["request"].user,
-                note="Booking submitted by customer.",
+                note=(
+                    "Student-trip booking submitted; institution authorisation "
+                    "letter review is required."
+                    if is_student_trip
+                    else "Normal booking submitted; payment is required."
+                ),
             )
 
             if package.trip_mode == "group":
@@ -1070,6 +1104,7 @@ class CustomerPackageBookingListSerializer(serializers.ModelSerializer):
         source="package.name",
         read_only=True
     )
+    group_type = serializers.CharField(source="package.group_type", read_only=True)
 
     departure_start_date = serializers.DateField(
         source="departure.start_date",
@@ -1105,6 +1140,7 @@ class CustomerPackageBookingListSerializer(serializers.ModelSerializer):
             "booking_reference",
             "package",
             "package_name",
+            "group_type",
             "departure",
             "departure_start_date",
             "departure_end_date",
@@ -1125,6 +1161,9 @@ class CustomerPackageBookingListSerializer(serializers.ModelSerializer):
             "cancellation_deadline",
             "can_cancel",
             "reservation_expires_at",
+            "demo_payment_completed",
+            "demo_payment_reference",
+            "demo_paid_at",
             "status_history",
             "booked_at",
             "updated_at",
@@ -1176,6 +1215,7 @@ class ManagerPackageBookingSerializer(serializers.ModelSerializer):
         source="package.name",
         read_only=True
     )
+    group_type = serializers.CharField(source="package.group_type", read_only=True)
 
     customer_username = serializers.CharField(
         source="user.username",
@@ -1218,6 +1258,7 @@ class ManagerPackageBookingSerializer(serializers.ModelSerializer):
             "booking_reference",
             "package",
             "package_name",
+            "group_type",
             "departure",
             "departure_start_date",
             "departure_end_date",
@@ -1239,6 +1280,9 @@ class ManagerPackageBookingSerializer(serializers.ModelSerializer):
             "total_amount",
             "booking_status",
             "reservation_expires_at",
+            "demo_payment_completed",
+            "demo_payment_reference",
+            "demo_paid_at",
             "booked_at",
             "updated_at",
             "status_history",
@@ -1251,39 +1295,57 @@ class ManagerPackageBookingStatusSerializer(serializers.ModelSerializer):
         fields = ["booking_status"]
 
     def validate_booking_status(self, value):
-        current_status = self.instance.booking_status
+        booking = self.instance
+        current_status = booking.booking_status
+        is_student_trip = booking.package.group_type == "student_group"
 
+        # Managers review student-trip documents, but never confirm payment.
+        # Normal bookings go directly to awaiting_payment at submission, so
+        # managers do not approve them either.
         allowed_transitions = {
-            "pending": [
-                "awaiting_payment",
-                "confirmed",
-                "rejected",
-                "cancelled",
-            ],
-            "awaiting_payment": ["confirmed", "cancelled"],
+            "pending": ["awaiting_payment", "rejected", "cancelled"],
+            "awaiting_payment": ["cancelled"],
             "confirmed": ["cancelled", "completed"],
+            "rejected": [],
+            "cancelled": [],
+            "completed": [],
+            "expired": [],
         }
 
-        if value not in allowed_transitions.get(current_status, []):
-            raise serializers.ValidationError(
-                f"Cannot change booking status from "
-                f"{current_status} to {value}."
-            )
+        if value == "completed":
+            if booking.departure.end_date > timezone.localdate():
+                raise serializers.ValidationError(
+                    "A booking can be completed only after the departure end date."
+                )
+            if not booking.travellers.filter(attendance_status="arrived").exists():
+                raise serializers.ValidationError(
+                    "At least one traveller must be marked as arrived before completing this booking."
+                )
 
-        booking = self.instance
+        if value not in allowed_transitions.get(current_status, []):
+            if value == "confirmed":
+                raise serializers.ValidationError(
+                    "Managers cannot confirm bookings manually. A booking is "
+                    "confirmed automatically after successful demo payment."
+                )
+            if not is_student_trip and current_status == "pending" and value == "awaiting_payment":
+                return value  # Allows older pending normal bookings to enter payment.
+            raise serializers.ValidationError(
+                f"Cannot change booking status from {current_status} to {value}."
+            )
 
         if (
             current_status == "pending"
-            and value in ("awaiting_payment", "confirmed")
-            and booking.package.group_type == "student_group"
+            and value == "awaiting_payment"
+            and is_student_trip
             and not hasattr(booking, "proof")
         ):
             raise serializers.ValidationError(
-                "Student trip bookings need an uploaded authorisation "
-                "letter before they can be approved."
+                "Upload and check the institution authorisation letter before approving this booking."
             )
 
         return value
+
 
 class CustomerPackageBookingCancelSerializer(serializers.Serializer):
 

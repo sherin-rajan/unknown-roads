@@ -27,3 +27,7 @@ export const viewProof = async (id) => {
   const url = URL.createObjectURL(response.data)
   window.open(url, '_blank', 'noopener')
 }
+
+// Demo payment for approved student-trip bookings.
+export const completeDemoPayment = (id) =>
+  api.post(`packages/my-bookings/${id}/demo-payment/`, {})

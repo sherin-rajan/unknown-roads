@@ -24,9 +24,10 @@ function Navbar() {
 
   const dashboardPath = { customer: '/dashboard', manager: '/manager-dashboard', teacher: '/teacher-dashboard' }[user?.role]
   const isManager = user?.role === 'manager'
+  const isTeacher = user?.role === 'teacher'
   const initials = `${user?.first_name?.[0] || user?.username?.[0] || 'U'}${user?.last_name?.[0] || ''}`.toUpperCase()
 
-  return <nav className={`navbar ${isManager ? 'manager-navbar' : ''}`}>
+  return <nav className={`navbar ${isManager ? 'manager-navbar' : ''} ${isTeacher ? 'teacher-navbar' : ''}`}>
     <Link to={dashboardPath || '/'} className="logo">Unknown Roads<span>.</span></Link>
     <div className="nav-links">
       {!loading && (user ? <>
@@ -34,14 +35,22 @@ function Navbar() {
           <Link to="/manager-dashboard">Dashboard</Link>
           <Link to="/manager/packages">Packages</Link>
           <Link to="/manager/bookings">Bookings</Link>
+          <Link to="/manager/reviews">Reviews</Link>
           <Link to="/manager/enquiries">Enquiries</Link>
           <Link to="/manager/guides">Guides</Link>
+          <Link to="/manager/teacher-verifications">Teacher Verification</Link>
+        </> : isTeacher ? <>
+          <Link to="/teacher-dashboard">Institute Dashboard</Link>
+          {user.teacher_application_status === 'approved' && <>
+            <Link to="/teacher/student-trips">Student Trips</Link>
+            <Link to="/my-bookings">My Bookings</Link>
+          </>}
         </> : <>
           <Link to="/">Home</Link>
           <Link to="/packages">Packages</Link>
           <Link to="/guides">Guides</Link>
           {dashboardPath && <Link to={dashboardPath}>Dashboard</Link>}
-          {user.role === 'customer' && <><Link to="/my-bookings">My Bookings</Link><Link to="/favorites">Saved</Link></>}
+          {user.role === 'customer' && <><Link to="/my-bookings">My Bookings</Link><Link to="/my-reviews">My Reviews</Link><Link to="/favorites">Saved</Link></>}
         </>}
         <NotificationBell />
         <div className="profile-menu" ref={profileRef}>

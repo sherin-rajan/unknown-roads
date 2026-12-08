@@ -11,6 +11,7 @@ export const deleteManagerPackage = async (id) => api.delete(`packages/manager/$
 export const getManagerBookings = async (params = {}) => listData((await api.get('packages/manager/bookings/', { params })).data)
 export const getManagerBooking = async (id) => (await api.get(`packages/manager/bookings/${id}/`)).data
 export const updateManagerBookingStatus = async (id, booking_status) => (await api.patch(`packages/manager/bookings/${id}/status/`, { booking_status })).data
+export const updateTravellerAttendance = async (bookingId, travellerId, attendance_status) => (await api.patch(`packages/manager/bookings/${bookingId}/travellers/${travellerId}/attendance/`, { attendance_status })).data
 export const getManagerBookingProof = async (id) => {
   const tab = window.open('about:blank', '_blank')
   try {
@@ -54,3 +55,22 @@ export const getDestinationsForManager = async () => {
   return all
 }
 export const getPackageCategoriesForManager = async () => listData((await api.get('packages/categories/')).data)
+
+
+export const getTeacherApplications = async (status = 'pending') =>
+  listData((await api.get('accounts/manager/teacher-applications/', { params: { status } })).data)
+
+export const reviewTeacherApplication = async (id, data) =>
+  (await api.patch(`accounts/manager/teacher-applications/${id}/review/`, data)).data
+
+export const downloadTeacherProof = async (id) => {
+  const response = await api.get(`accounts/manager/teacher-applications/${id}/document/`, { responseType: 'blob' })
+  const blobUrl = URL.createObjectURL(response.data)
+  const link = document.createElement('a')
+  link.href = blobUrl
+  link.download = `teacher-proof-${id}`
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+  URL.revokeObjectURL(blobUrl)
+}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import Navbar from '../components/Navbar'
+import { useAuth } from '../context/AuthContext'
 import BookingTabs from '../components/BookingTabs'
 import Footer from '../components/Footer'
 import Pagination from '../components/Pagination'
@@ -16,7 +17,12 @@ import {
 const PAGE_SIZE = 5
 
 function MyBookings() {
+  const { user } = useAuth()
+  const isTeacher = user?.role === 'teacher'
   const location = useLocation()
+  const [searchParams] = useSearchParams()
+  const statusFilter = searchParams.get('status') || ''
+  const upcomingFilter = searchParams.get('upcoming') === 'true'
 
   const [bookings, setBookings] = useState([])
   const [totalCount, setTotalCount] = useState(0)
@@ -32,7 +38,7 @@ function MyBookings() {
       setError('')
 
       try {
-        const response = await getMyBookings({ page })
+        const response = await getMyBookings({ page, ...(statusFilter ? { status: statusFilter } : {}), ...(upcomingFilter ? { upcoming: 'true' } : {}) })
 
         if (active) {
           setBookings(response.data.results ?? [])
@@ -52,16 +58,16 @@ function MyBookings() {
     return () => {
       active = false
     }
-  }, [page])
+  }, [page, statusFilter, upcomingFilter])
 
   return (
     <div className="app">
       <Navbar />
 
       <main className="pk-page pk-narrow">
-        <h1>My bookings</h1>
+        <div className="pk-title-row"><div><h1>{isTeacher ? 'My Student Trip Bookings' : 'My bookings'}</h1>{(statusFilter || upcomingFilter) && <p className="pk-muted">Showing {upcomingFilter ? 'upcoming confirmed trips' : `${statusFilter.replace('_', ' ')} bookings`}</p>}</div>{(statusFilter || upcomingFilter) && <Link to="/my-bookings" className="pk-link">Clear filter</Link>}</div>
 
-        <BookingTabs active="trips" />
+        <BookingTabs active="trips" showGuides={!isTeacher} />
 
         {location.state?.message && (
           <div className="form-success" role="status">
@@ -78,8 +84,8 @@ function MyBookings() {
             <h3>No bookings yet</h3>
             <p>When you book a trip, it will appear here.</p>
 
-            <Link to="/packages" className="pk-button">
-              Browse packages
+            <Link to={isTeacher ? '/teacher/student-trips' : '/packages'} className="pk-button">
+              {isTeacher ? 'Explore student trips' : 'Browse packages'}
             </Link>
           </div>
         ) : (

@@ -13,15 +13,21 @@ function Register() {
     email: '',
     password: '',
     password2: '',
+    account_type: 'customer',
+    institution_name: '',
+    designation: '',
+    institution_location: '',
+    proof_document: null,
   })
 
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
   const handleChange = (event) => {
+    const { name, value, files } = event.target
     setFormData({
       ...formData,
-      [event.target.name]: event.target.value,
+      [name]: name === 'proof_document' ? files[0] : value,
     })
   }
 
@@ -31,10 +37,14 @@ function Register() {
     setLoading(true)
 
     try {
-      await registerUser(formData)
+      const submission = new FormData()
+      Object.entries(formData).forEach(([key, value]) => {
+        if (value !== null && value !== '') submission.append(key, value)
+      })
+      const result = await registerUser(submission)
       navigate('/login', {
         state: {
-          message: 'Account created successfully. Please log in.',
+          message: result.message + ' Please log in.',
           from: location.state?.from,
         },
       })
@@ -64,7 +74,31 @@ function Register() {
 
         {error && <div className="auth-error" role="alert">{error}</div>}
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} encType="multipart/form-data">
+          <label htmlFor="account_type">Account type *</label>
+          <select id="account_type" name="account_type" value={formData.account_type} onChange={handleChange}>
+            <option value="customer">Customer</option>
+            <option value="teacher">Teacher</option>
+          </select>
+
+          {formData.account_type === 'teacher' && (
+            <div className="teacher-registration-fields">
+              <h2>Institution details</h2>
+              <p>Submit your institution information and proof. Your teacher account will remain pending until a manager verifies it.</p>
+              <label htmlFor="institution_name">School / College name *</label>
+              <input id="institution_name" name="institution_name" value={formData.institution_name} onChange={handleChange} required />
+
+              <label htmlFor="designation">Designation *</label>
+              <input id="designation" name="designation" value={formData.designation} onChange={handleChange} required />
+
+              <label htmlFor="institution_location">Institution location *</label>
+              <input id="institution_location" name="institution_location" value={formData.institution_location} onChange={handleChange} required />
+
+              <label htmlFor="proof_document">Teacher ID / Employment proof (PDF, JPG or PNG, max 5 MB) *</label>
+              <input id="proof_document" name="proof_document" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" onChange={handleChange} required />
+            </div>
+          )}
+
           <label htmlFor="first_name">First name</label>
           <input
             id="first_name"

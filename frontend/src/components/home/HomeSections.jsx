@@ -9,6 +9,7 @@ import { formatDate, formatPrice, toList } from '../../utils/format'
 import { getGuides } from '../../services/guideService'
 import GuideCard from '../GuideCard'
 import PackageCard from '../PackageCard'
+import { getFeaturedReviews } from '../../services/reviewService'
 
 // Short promises under the hero image.
 export function TrustStrip() {
@@ -308,4 +309,12 @@ export function GuidesTeaser() {
       </div>
     </section>
   )
+}
+
+
+export function FeaturedReviews() {
+  const [reviews, setReviews] = useState([])
+  useEffect(() => { getFeaturedReviews().then(setReviews).catch(error => console.error('Unable to load featured reviews:', error)) }, [])
+  if (!reviews.length) return null
+  return <section className="pk-section pk-section-tint"><div className="pk-section-heading"><div><p className="section-label">TRAVELLER EXPERIENCES</p><h2>What our travellers say</h2></div></div><div className="pk-grid">{reviews.map(review => <article key={review.id} className="pk-card" style={{padding:18}}><p className="section-label">{review.package_name}</p><h3>{'★'.repeat(review.rating)}{'☆'.repeat(5-review.rating)}</h3><p>{review.feedback}</p>{review.photos?.[0]&&<img src={review.photos[0].image} alt="Traveller review" style={{width:'100%',height:180,objectFit:'cover',borderRadius:10}}/>}<small>— {review.customer_name}</small></article>)}</div></section>
 }

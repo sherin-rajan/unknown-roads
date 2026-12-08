@@ -33,7 +33,9 @@ from .views import (
     ManagerPackageBookingListView,
     ManagerPackageBookingDetailView,
     ManagerPackageBookingStatusUpdateView,
+    ManagerTravellerAttendanceView,
     CustomerPackageBookingCancelView,
+    StudentTripDemoPaymentView,
     ManagerStartPointListCreateView,
     ManagerStartPointDetailView,
     ManagerPrivateOptionListCreateView,
@@ -227,6 +229,16 @@ urlpatterns = [
     "manager/bookings/<int:pk>/status/",
     ManagerPackageBookingStatusUpdateView.as_view(),
     name="manager-package-booking-status-update",
+    ),
+    path(
+        "manager/bookings/<int:booking_id>/travellers/<int:traveller_id>/attendance/",
+        ManagerTravellerAttendanceView.as_view(),
+        name="manager-traveller-attendance",
+    ),
+    path(
+    "my-bookings/<int:pk>/demo-payment/",
+    StudentTripDemoPaymentView.as_view(),
+    name="student-trip-demo-payment",
     ),
     path(
     "my-bookings/<int:pk>/cancel/",

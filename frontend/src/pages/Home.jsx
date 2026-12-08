@@ -9,6 +9,7 @@ import DestinationFilters from '../components/DestinationFilters'
 import Footer from '../components/Footer'
 import {
   FinalCta,
+  FeaturedReviews,
   GuidesTeaser,
   HomePackages,
   HowItWorks,
@@ -127,6 +128,8 @@ function Home() {
         </section>
 
         <HomePackages />
+
+        <FeaturedReviews />
 
         <TripTypes />
 

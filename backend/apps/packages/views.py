@@ -1,4 +1,5 @@
 import os
+import uuid
 from datetime import timedelta
 
 from django.http import FileResponse
@@ -7,8 +8,9 @@ from rest_framework.parsers import FormParser, MultiPartParser
 from django.db.models import ProtectedError, Q
 from django.utils import timezone
 from rest_framework import generics
+from rest_framework.views import APIView
 from rest_framework.permissions import AllowAny
-from accounts.permissions import IsManager, IsCustomer
+from accounts.permissions import IsManager, IsCustomer, IsCustomerOrApprovedTeacher
 from django.db import transaction
 from rest_framework.response import Response
 from rest_framework import status
@@ -20,6 +22,7 @@ from .models import (TravelPackage,
                      GroupSize, 
                      PackageEnquiry, 
                      PackageBooking,
+                     BookingTraveller,
                      BookingStatusHistory,
                      PrivateOption,
                      StartPoint,
@@ -77,6 +80,16 @@ class PublishedPackageListView(generics.ListAPIView):
             .order_by("-created_at")
         )
 
+        user = self.request.user
+        if user.is_authenticated and hasattr(user, "profile"):
+            if user.profile.role == "teacher":
+                application = getattr(user, "teacher_application", None)
+                if application is None or application.status != "approved":
+                    return queryset.none()
+                queryset = queryset.filter(group_type="student_group")
+            elif user.profile.role == "customer":
+                queryset = queryset.exclude(group_type="student_group")
+
         params = self.request.query_params
 
         destination = params.get("destination", "")
@@ -111,7 +124,7 @@ class PublishedPackageDetailView(generics.RetrieveAPIView):
     serializer_class = TravelPackageDetailSerializer
 
     def get_queryset(self):
-        return (
+        queryset = (
             TravelPackage.objects
             .filter(publication_status="published")
             .select_related("main_destination")
@@ -121,6 +134,16 @@ class PublishedPackageDetailView(generics.RetrieveAPIView):
                 "departures",
             )
         )
+        user = self.request.user
+        if user.is_authenticated and hasattr(user, "profile"):
+            if user.profile.role == "teacher":
+                application = getattr(user, "teacher_application", None)
+                if application is None or application.status != "approved":
+                    return queryset.none()
+                queryset = queryset.filter(group_type="student_group")
+            elif user.profile.role == "customer":
+                queryset = queryset.exclude(group_type="student_group")
+        return queryset
 
 class ManagerPackageListCreateView(generics.ListCreateAPIView):
     permission_classes = [IsManager]
@@ -381,16 +404,18 @@ def proof_response(booking):
 class CustomerStudentProofView(generics.GenericAPIView):
     """Upload (POST) or view (GET) the authorisation letter of own booking."""
 
-    permission_classes = [IsCustomer]
+    permission_classes = [IsCustomerOrApprovedTeacher]
     parser_classes = [MultiPartParser, FormParser]
     serializer_class = DepartureCancelSerializer  # unused, file upload only
 
     def get_booking(self):
-        return generics.get_object_or_404(
-            PackageBooking.objects.select_related("package"),
+        queryset = PackageBooking.objects.select_related("package").filter(
             pk=self.kwargs["pk"],
             user=self.request.user,
         )
+        if getattr(self.request.user.profile, "role", "") == "teacher":
+            queryset = queryset.filter(package__group_type="student_group")
+        return generics.get_object_or_404(queryset)
 
     def get(self, request, pk):
         return proof_response(self.get_booking())
@@ -405,9 +430,9 @@ class CustomerStudentProofView(generics.GenericAPIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        if booking.booking_status not in ("pending", "awaiting_payment"):
+        if booking.booking_status != "pending":
             return Response(
-                {"detail": "The letter can no longer be changed for this booking."},
+                {"detail": "The letter can only be uploaded or replaced while the booking is awaiting document verification."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
@@ -513,32 +538,54 @@ class CustomerPackageEnquiryListView(generics.ListAPIView):
 
 class CustomerPackageBookingCreateView(generics.CreateAPIView):
     serializer_class = CustomerPackageBookingSerializer
-    permission_classes = [IsCustomer]
+    permission_classes = [IsCustomerOrApprovedTeacher]
 
 class CustomerPackageBookingListView(generics.ListAPIView):
     serializer_class = CustomerPackageBookingListSerializer
-    permission_classes = [IsCustomer]
+    permission_classes = [IsCustomerOrApprovedTeacher]
 
     def get_queryset(self):
-        return (
+        queryset = (
             PackageBooking.objects
             .filter(user=self.request.user)
             .select_related("package", "departure")
             .prefetch_related("travellers")
-            .order_by("-booked_at")
         )
+        if getattr(self.request.user.profile, "role", "") == "teacher":
+            queryset = queryset.filter(package__group_type="student_group")
+        else:
+            queryset = queryset.exclude(package__group_type="student_group")
+
+        booking_status = self.request.query_params.get("status")
+        allowed_statuses = {
+            "pending", "awaiting_payment", "confirmed",
+            "rejected", "cancelled", "completed", "expired",
+        }
+        if booking_status in allowed_statuses:
+            queryset = queryset.filter(booking_status=booking_status)
+
+        if self.request.query_params.get("upcoming") == "true":
+            queryset = queryset.filter(
+                booking_status="confirmed",
+                departure__start_date__gte=timezone.localdate(),
+            )
+
+        return queryset.order_by("-booked_at")
 
 class CustomerPackageBookingDetailView(generics.RetrieveAPIView):
     serializer_class = CustomerPackageBookingListSerializer
-    permission_classes = [IsCustomer]
+    permission_classes = [IsCustomerOrApprovedTeacher]
 
     def get_queryset(self):
-        return (
+        queryset = (
             PackageBooking.objects
             .filter(user=self.request.user)
             .select_related("package", "departure")
             .prefetch_related("travellers", "status_history")
         )
+        if getattr(self.request.user.profile, "role", "") == "teacher":
+            return queryset.filter(package__group_type="student_group")
+        return queryset.exclude(package__group_type="student_group")
 
 class ManagerPackageBookingListView(generics.ListAPIView):
     serializer_class = ManagerPackageBookingSerializer
@@ -563,6 +610,59 @@ class ManagerPackageBookingDetailView(generics.RetrieveAPIView):
             .select_related("package", "departure", "user")
             .prefetch_related("travellers", "status_history")
         ) 
+
+class ManagerTravellerAttendanceView(APIView):
+    """Manager records arrival or no-show for one traveller."""
+    permission_classes = [IsManager]
+
+    def patch(self, request, booking_id, traveller_id):
+        booking = generics.get_object_or_404(
+            PackageBooking.objects.select_related("departure"),
+            pk=booking_id,
+        )
+        traveller = generics.get_object_or_404(
+            BookingTraveller,
+            pk=traveller_id,
+            booking=booking,
+        )
+
+        attendance_status = request.data.get("attendance_status")
+        allowed = {"not_marked", "arrived", "no_show"}
+        if attendance_status not in allowed:
+            return Response(
+                {"attendance_status": "Choose not_marked, arrived or no_show."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        if booking.booking_status != "confirmed":
+            return Response(
+                {"detail": "Attendance can be recorded only for confirmed bookings."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        if booking.departure.start_date > timezone.localdate():
+            return Response(
+                {"detail": "Attendance can be recorded on or after the departure start date."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        traveller.attendance_status = attendance_status
+        if attendance_status == "not_marked":
+            traveller.attendance_marked_at = None
+            traveller.attendance_marked_by = None
+        else:
+            traveller.attendance_marked_at = timezone.now()
+            traveller.attendance_marked_by = request.user
+        traveller.save(update_fields=[
+            "attendance_status", "attendance_marked_at", "attendance_marked_by"
+        ])
+
+        return Response({
+            "id": traveller.id,
+            "attendance_status": traveller.attendance_status,
+            "attendance_marked_at": traveller.attendance_marked_at,
+        })
+
 
 class ManagerPackageBookingStatusUpdateView(generics.UpdateAPIView):
     serializer_class = ManagerPackageBookingStatusSerializer
@@ -655,14 +755,119 @@ class ManagerPackageBookingStatusUpdateView(generics.UpdateAPIView):
                 notification_type=f"booking_{new_status}",
             )
 
+class StudentTripDemoPaymentView(generics.GenericAPIView):
+    """Demo payment for normal customer bookings and approved teacher student trips."""
+
+    permission_classes = [IsCustomerOrApprovedTeacher]
+
+    @transaction.atomic
+    def post(self, request, pk):
+        role = getattr(getattr(request.user, "profile", None), "role", "")
+        if role not in {"customer", "teacher"}:
+            return Response(
+                {"detail": "Only customer and approved teacher accounts can pay for bookings."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        booking = (
+            PackageBooking.objects
+            .select_for_update()
+            .select_related("package", "user")
+            .filter(pk=pk, user=request.user)
+            .first()
+        )
+
+        if booking is None:
+            return Response(
+                {"detail": "Booking not found."},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        is_student_trip = booking.package.group_type == "student_group"
+        if role == "teacher" and not is_student_trip:
+            return Response(
+                {"detail": "Teacher accounts can pay only for student-trip bookings."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+        if role == "customer" and is_student_trip:
+            return Response(
+                {"detail": "Student trips can only be paid for by approved teacher accounts."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        if booking.booking_status != "awaiting_payment":
+            return Response(
+                {"detail": "This booking is not waiting for payment."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        if is_student_trip and not hasattr(booking, "proof"):
+            return Response(
+                {"detail": "The institution authorisation letter is missing."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        if booking.demo_payment_completed:
+            return Response(
+                {"detail": "Payment has already been completed."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        old_status = booking.booking_status
+        booking.demo_payment_completed = True
+        booking.demo_payment_reference = f"DEMO-{uuid.uuid4().hex[:12].upper()}"
+        booking.demo_paid_at = timezone.now()
+        booking.booking_status = "confirmed"
+        booking.reservation_expires_at = None
+        booking.save()
+
+        BookingStatusHistory.objects.create(
+            booking=booking,
+            old_status=old_status,
+            new_status="confirmed",
+            changed_by=request.user,
+            note=(
+                f"Demo payment completed by {role}. "
+                f"Reference: {booking.demo_payment_reference}"
+            ),
+        )
+
+        booking_kind = "student trip" if is_student_trip else "booking"
+        create_notification(
+            recipient=booking.user,
+            booking=booking,
+            title=f"{booking_kind.title()} confirmed",
+            message=(
+                f"Demo payment for {booking.package.name} was successful. "
+                f"Your {booking_kind} is confirmed."
+            ),
+            notification_type="booking_confirmed",
+        )
+
+        return Response(
+            {
+                "message": "Demo payment successful. Your booking is confirmed.",
+                "booking_status": booking.booking_status,
+                "demo_payment_completed": booking.demo_payment_completed,
+                "demo_payment_reference": booking.demo_payment_reference,
+                "demo_paid_at": booking.demo_paid_at,
+            },
+            status=status.HTTP_200_OK,
+        )
+
+
+
 class CustomerPackageBookingCancelView(generics.GenericAPIView):
     serializer_class = CustomerPackageBookingCancelSerializer
-    permission_classes = [IsCustomer]
+    permission_classes = [IsCustomerOrApprovedTeacher]
 
     def get_queryset(self):
-        return PackageBooking.objects.filter(
+        queryset = PackageBooking.objects.filter(
             user=self.request.user
         ).select_related("package", "departure")
+        if getattr(self.request.user.profile, "role", "") == "teacher":
+            return queryset.filter(package__group_type="student_group")
+        return queryset.exclude(package__group_type="student_group")
 
     @transaction.atomic
     def post(self, request, *args, **kwargs):

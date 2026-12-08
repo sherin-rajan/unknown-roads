@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import Navbar from '../components/Navbar'
+import { useAuth } from '../context/AuthContext'
 import Footer from '../components/Footer'
 import PackageCard from '../components/PackageCard'
 import Pagination from '../components/Pagination'
@@ -20,6 +21,8 @@ const TYPE_OPTIONS = [
 ]
 
 function Packages() {
+  const { user } = useAuth()
+  const isTeacher = user?.role === 'teacher'
   const [searchParams, setSearchParams] = useSearchParams()
 
   const tripMode = searchParams.get('trip_mode') || ''
@@ -148,11 +151,12 @@ function Packages() {
 
       <main className="pk-page">
         <header className="pk-page-header">
-          <p className="section-label">OUR TRIPS</p>
-          <h1>Find your next journey</h1>
+          <p className="section-label">{isTeacher ? 'INSTITUTE PORTAL' : 'OUR TRIPS'}</p>
+          <h1>{isTeacher ? 'Student Trips for Your Institution' : 'Find your next journey'}</h1>
           <p>
-            Private trips, group trips and student trips across the hidden
-            corners of North East India.
+            {isTeacher
+              ? 'Explore educational trips designed for schools and colleges.'
+              : 'Private trips and group trips across the hidden corners of North East India.'}
           </p>
         </header>
 
@@ -168,19 +172,21 @@ function Packages() {
             <button type="submit">Search</button>
           </form>
 
-          <label className="pk-select">
-            <span>Trip type</span>
-            <select
-              value={typeValue}
-              onChange={(event) => changeType(event.target.value)}
-            >
-              {TYPE_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </label>
+          {!isTeacher && (
+            <label className="pk-select">
+              <span>Trip type</span>
+              <select
+                value={typeValue}
+                onChange={(event) => changeType(event.target.value)}
+              >
+                {TYPE_OPTIONS.filter((option) => option.value !== 'student_group').map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
         </section>
 
         <div className="pk-style-filter" role="group" aria-label="Trip style">
@@ -264,12 +270,14 @@ function Packages() {
           </>
         )}
 
-        <p className="pk-note pk-center">
-          Looking for a place first?{' '}
-          <Link to="/#destinations" className="pk-link">
-            Browse destinations
-          </Link>
-        </p>
+        {!isTeacher && (
+          <p className="pk-note pk-center">
+            Looking for a place first?{' '}
+            <Link to="/#destinations" className="pk-link">
+              Browse destinations
+            </Link>
+          </p>
+        )}
       </main>
 
       <Footer />

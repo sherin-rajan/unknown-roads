@@ -5,6 +5,7 @@ import Footer from '../components/Footer'
 import StatusBadge from '../components/StatusBadge'
 import {
   cancelBooking,
+  completeDemoPayment,
   getBooking,
   uploadProof,
   viewProof,
@@ -22,12 +23,13 @@ import {
   timeLeftText,
 } from '../utils/format'
 import useNow from '../utils/useNow'
+import { createReview, getMyReviews } from '../services/reviewService'
 
 const STATUS_HELP = {
   pending:
     'Your booking is waiting for approval. We usually reply within a day.',
   awaiting_payment:
-    'Your booking is approved. Online payment is being set up, and we will tell you here when you can pay. Your place is held until the time shown below.',
+    'Your booking is waiting for payment. Complete the demo payment to confirm your place. Your place is held until the time shown below.',
   confirmed: 'You are all set. We look forward to travelling with you.',
   rejected: 'Sorry, we could not accept this booking.',
   cancelled: 'This booking has been cancelled.',
@@ -48,13 +50,24 @@ function BookingDetails() {
   const [message, setMessage] = useState(location.state?.message || '')
   const [actionError, setActionError] = useState('')
   const [busy, setBusy] = useState(false)
-  const [file, setFile] = useState(null)
+  const [paymentBusy, setPaymentBusy] = useState(false)
+  const [file, setFile] = useState([])
+  const [myReview, setMyReview] = useState(null)
+  const [reviewRating, setReviewRating] = useState('5')
+  const [reviewFeedback, setReviewFeedback] = useState('')
+  const [reviewBusy, setReviewBusy] = useState(false)
 
   const loadBooking = useCallback(async () => {
     try {
       const response = await getBooking(id)
       setBooking(response.data)
       setError('')
+      try {
+        const reviews = await getMyReviews()
+        setMyReview(reviews.find((item) => item.booking === response.data.id) || null)
+      } catch (reviewError) {
+        console.error('Unable to load your review:', reviewError)
+      }
 
       // Meeting details come from the package. They are nice to have.
       try {
@@ -120,6 +133,45 @@ function BookingDetails() {
     }
   }
 
+  const handleDemoPayment = async () => {
+    if (!window.confirm('Complete this demo payment? No real money will be charged.')) return
+
+    setPaymentBusy(true)
+    setActionError('')
+
+    try {
+      await completeDemoPayment(id)
+      setMessage('Demo payment successful. Your booking is confirmed.')
+      await loadBooking()
+    } catch (err) {
+      setActionError(extractError(err, 'Demo payment could not be completed.'))
+    } finally {
+      setPaymentBusy(false)
+    }
+  }
+
+  const handleReviewSubmit = async (event) => {
+    event.preventDefault()
+    setReviewBusy(true)
+    setActionError('')
+    try {
+      const formData = new FormData()
+      formData.append('booking', booking.id)
+      formData.append('rating', reviewRating)
+      formData.append('feedback', reviewFeedback)
+      file.forEach((photo) => formData.append('images', photo))
+      const created = await createReview(formData)
+      setMyReview(created)
+      setMessage('Your review has been submitted successfully.')
+      setReviewFeedback('')
+      setFile([])
+    } catch (err) {
+      setActionError(extractError(err, 'Unable to submit your review.'))
+    } finally {
+      setReviewBusy(false)
+    }
+  }
+
   const handleViewProof = async () => {
     setActionError('')
 
@@ -157,7 +209,8 @@ function BookingDetails() {
   }
 
   const status = booking.booking_status
-  const isStudentBooking = Boolean(booking.institution_name)
+  const isStudentBooking =
+    booking.group_type === 'student_group' || Boolean(booking.institution_name)
   const holdText =
     booking.reservation_expires_at &&
     ['pending', 'awaiting_payment'].includes(status)
@@ -169,7 +222,7 @@ function BookingDetails() {
   )
 
   const history = [...(booking.status_history || [])].reverse()
-  const canChangeLetter = ['pending', 'awaiting_payment'].includes(status)
+  const canChangeLetter = status === 'pending' 
   const stillActive = ['pending', 'awaiting_payment', 'confirmed'].includes(status)
 
   return (
@@ -187,7 +240,10 @@ function BookingDetails() {
             <p className="pk-muted">Reference: {booking.booking_reference}</p>
           </div>
 
-          <StatusBadge status={status} />
+          <StatusBadge
+            status={status}
+            label={isStudentBooking && status === 'pending' ? 'Checking letter' : undefined}
+          />
         </header>
 
         {message && (
@@ -203,7 +259,33 @@ function BookingDetails() {
         )}
 
         <section className="pk-block">
-          <p>{STATUS_HELP[status] || STATUS_LABELS[status]}</p>
+          <p>
+            {isStudentBooking && status === 'pending'
+              ? 'Your institution authorisation letter is being checked for authenticity by the Unknown Roads team.'
+              : isStudentBooking && status === 'awaiting_payment'
+                ? 'Your institution authorisation letter has been approved. Complete the demo payment to confirm your student trip booking.'
+                : STATUS_HELP[status] || STATUS_LABELS[status]}
+          </p>
+
+          {status === 'awaiting_payment' && !booking.demo_payment_completed && (
+            <div className="pk-payment-action">
+              <p><strong>Payment is ready.</strong> This is a demo payment for your project presentation; no real money will be charged.</p>
+              <button
+                type="button"
+                className="pk-button"
+                onClick={handleDemoPayment}
+                disabled={paymentBusy || busy}
+              >
+                {paymentBusy ? 'Processing demo payment...' : 'Pay Now'}
+              </button>
+            </div>
+          )}
+
+          {booking.demo_payment_completed && (
+            <div className="form-success">
+              Demo payment completed. Reference: {booking.demo_payment_reference}
+            </div>
+          )}
 
           {holdText && (
             <p className="pk-hold">
@@ -244,6 +326,15 @@ function BookingDetails() {
             <dd>
               <strong>{formatPrice(booking.total_amount)}</strong>
             </dd>
+
+            {booking.demo_payment_completed && (
+              <>
+                <dt>Payment</dt>
+                <dd>Demo payment completed</dd>
+                <dt>Payment reference</dt>
+                <dd>{booking.demo_payment_reference}</dd>
+              </>
+            )}
 
             {isStudentBooking && (
               <>
@@ -302,8 +393,7 @@ function BookingDetails() {
             <h2>Authorisation letter</h2>
 
             <p>
-              A letter from the school or college is needed before we can
-              approve a student trip. Upload a PDF, JPG or PNG (5 MB at most).
+              Your school or college authorisation letter is checked by the Unknown Roads team before the booking can move to payment. Upload a PDF, JPG or PNG (5 MB at most).
             </p>
 
             {booking.has_proof && (
@@ -366,6 +456,40 @@ function BookingDetails() {
                 </Link>
                 .
               </p>
+            )}
+          </section>
+        )}
+
+        {(booking.can_review || myReview || booking.has_review) && (
+          <section className="pk-block">
+            <h2>Your package review</h2>
+            {myReview ? (
+              <div className="form-success">
+                <strong>Your review has been submitted.</strong>
+                <p>{'★'.repeat(myReview.rating)}{'☆'.repeat(5 - myReview.rating)} · {myReview.feedback}</p>
+                <p>Your review is visible on the package page. The manager may select it for the homepage or hide it if it violates the review guidelines.</p>
+                {myReview.photos?.length > 0 && <div style={{display:'flex',gap:10,flexWrap:'wrap'}}>{myReview.photos.map(photo => <img key={photo.id} src={photo.image} alt="Review" style={{width:88,height:88,objectFit:'cover',borderRadius:8}} />)}</div>}
+                <Link className="pk-link" to="/my-reviews">View all my reviews</Link>
+              </div>
+            ) : booking.can_review ? (
+              <form className="pk-form" onSubmit={handleReviewSubmit}>
+                <p>Your arrival has been recorded. Share your experience with other travellers.</p>
+                <label>Rating
+                  <select value={reviewRating} onChange={(event) => setReviewRating(event.target.value)}>
+                    {[5,4,3,2,1].map(value => <option key={value} value={value}>{value} star{value > 1 ? 's' : ''}</option>)}
+                  </select>
+                </label>
+                <label>Your experience
+                  <textarea required minLength={5} rows={4} value={reviewFeedback} onChange={(event) => setReviewFeedback(event.target.value)} placeholder="Tell us about your trip..." />
+                </label>
+                <label>Photos (maximum 5, 5 MB each)
+                  <input type="file" accept="image/*" multiple onChange={(event) => setFile(Array.from(event.target.files || []).slice(0,5))} />
+                </label>
+                {file.length > 0 && <p>{file.length} photo(s) selected.</p>}
+                <button type="submit" className="pk-button" disabled={reviewBusy}>{reviewBusy ? 'Submitting...' : 'Submit review'}</button>
+              </form>
+            ) : (
+              <p>Your review will be available after the manager confirms a traveller's arrival.</p>
             )}
           </section>
         )}

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 
 // Switch between trip bookings and guide bookings.
-function BookingTabs({ active }) {
+function BookingTabs({ active, showGuides = true }) {
   return (
     <nav className="pk-tabs" aria-label="Booking types">
       <Link
@@ -11,12 +11,14 @@ function BookingTabs({ active }) {
         Trips
       </Link>
 
-      <Link
-        to="/my-guide-bookings"
-        className={active === 'guides' ? 'pk-tab pk-tab-active' : 'pk-tab'}
-      >
-        Guides
-      </Link>
+      {showGuides && (
+        <Link
+          to="/my-guide-bookings"
+          className={active === 'guides' ? 'pk-tab pk-tab-active' : 'pk-tab'}
+        >
+          Guides
+        </Link>
+      )}
     </nav>
   )
 }

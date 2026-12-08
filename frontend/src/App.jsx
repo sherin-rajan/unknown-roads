@@ -15,6 +15,7 @@ import PackageDetails from './pages/PackageDetails'
 import BookingForm from './pages/BookingForm'
 import MyBookings from './pages/MyBookings'
 import BookingDetails from './pages/BookingDetails'
+import MyReviews from './pages/MyReviews'
 import Notifications from './pages/Notifications'
 import MyEnquiries from './pages/MyEnquiries'
 import Guides from './pages/Guides'
@@ -29,6 +30,8 @@ import ManagerEnquiries from './pages/manager/ManagerEnquiries'
 import ManagerEnquiryDetails from './pages/manager/ManagerEnquiryDetails'
 import ManagerGuides from './pages/manager/ManagerGuides'
 import ManagerGuideDetails from './pages/manager/ManagerGuideDetails'
+import ManagerTeacherVerifications from './pages/manager/ManagerTeacherVerifications'
+import ManagerReviews from './pages/manager/ManagerReviews'
 import './App.css'
 import './styles/packages.css'
 
@@ -45,12 +48,16 @@ function App() {
 
     <Route element={<ProtectedRoute allowedRoles={['customer']} />}>
       <Route path="/dashboard" element={<Dashboard />} />
-      <Route path="/packages/:id/book" element={<BookingForm />} />
-      <Route path="/my-bookings" element={<MyBookings />} />
-      <Route path="/my-bookings/:id" element={<BookingDetails />} />
       <Route path="/my-enquiries" element={<MyEnquiries />} />
       <Route path="/my-guide-bookings" element={<MyGuideBookings />} />
       <Route path="/favorites" element={<Favorites />} />
+      <Route path="/my-reviews" element={<MyReviews />} />
+    </Route>
+
+    <Route element={<ProtectedRoute allowedRoles={['customer', 'teacher']} />}>
+      <Route path="/packages/:id/book" element={<BookingForm />} />
+      <Route path="/my-bookings" element={<MyBookings />} />
+      <Route path="/my-bookings/:id" element={<BookingDetails />} />
     </Route>
 
     <Route element={<ProtectedRoute allowedRoles={['manager']} />}>
@@ -65,10 +72,13 @@ function App() {
       <Route path="/manager/enquiries/:id" element={<ManagerEnquiryDetails />} />
       <Route path="/manager/guides" element={<ManagerGuides />} />
       <Route path="/manager/guides/:id" element={<ManagerGuideDetails />} />
+      <Route path="/manager/teacher-verifications" element={<ManagerTeacherVerifications />} />
+      <Route path="/manager/reviews" element={<ManagerReviews />} />
     </Route>
 
     <Route element={<ProtectedRoute allowedRoles={['teacher']} />}>
       <Route path="/teacher-dashboard" element={<TeacherDashboard />} />
+      <Route path="/teacher/student-trips" element={<Packages />} />
     </Route>
 
     <Route element={<ProtectedRoute allowedRoles={['customer', 'manager', 'teacher']} />}>
