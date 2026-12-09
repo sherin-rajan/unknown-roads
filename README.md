@@ -1,10 +1,10 @@
-#**Unknown Roads**
+#Unknown Roads
 
-##**Explore the places beyond the map.**
+**Explore the places beyond the map.**
 
 Unknown Roads is a full-stack travel assistance web application focused on discovering hidden destinations, exploring travel packages, and managing travel bookings, with a special focus on North East India.
 
-##**Features**
+##Features
 
 Destination browsing and exploration.
 
@@ -22,7 +22,7 @@ Customer reviews and ratings.
 
 Manager dashboard for managing packages, bookings, guides, and users.
 
-##**Tech Stack**
+##Tech Stack
 
 Frontend: React.js, Vite, CSS
 
@@ -32,9 +32,9 @@ Authentication: JWT
 
 Database: SQLite
 
-#**Installation and Setup**
+#Installation and Setup
 
-##**Prerequisites**
+##Prerequisites
 
 Install the following before running the project:
 
@@ -44,12 +44,12 @@ Node.js and npm
 
 Git
 
-**1. Clone the Repository**
+###1. Clone the Repository
 
 git clone <your-repository-url>
 cd "Unknown Roads"
 
-**2. Backend Setup**
+###2. Backend Setup
 
 Navigate to the backend directory:
 
@@ -85,7 +85,7 @@ Backend server:
 
 http://127.0.0.1:8000/
 
-**3. Frontend Setup**
+##3. Frontend Setup
 
 Open another terminal and navigate to the frontend directory:
 
