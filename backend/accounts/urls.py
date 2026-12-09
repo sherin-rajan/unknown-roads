@@ -27,12 +27,6 @@ urlpatterns = [
     path("change-password/", 
          views.change_password, 
          name="change-password"),
-    path("favorites/", 
-         views.customer_favorites, 
-         name="customer-favorites"),
-    path("favorites/<int:favorite_id>/", 
-         views.remove_favorite, 
-         name="remove-favorite",),
     path(
         "customer-dashboard/",
         views.customer_dashboard,

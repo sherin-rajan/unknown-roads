@@ -5,6 +5,7 @@ import { getDestinationById } from '../services/destinationService'
 import DestinationPackages from '../components/DestinationPackages'
 import DestinationGuides from '../components/DestinationGuides'
 import './DestinationDetails.css'
+import { API_ORIGIN } from '../api/axios'
 
 function DestinationDetails() {
   const { id } = useParams()
@@ -90,8 +91,8 @@ function DestinationDetails() {
   }
 
   const imageUrl = destination.image
-    ? `http://127.0.0.1:8000${destination.image}`
-    : 'https://placehold.co/1200x700?text=Destination'
+  ? `${API_ORIGIN}${destination.image}`
+  : 'https://placehold.co/1200x700?text=Destination'
 
   return (
     <main className="destination-details">

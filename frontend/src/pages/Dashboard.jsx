@@ -7,8 +7,7 @@ import { useAuth } from '../context/AuthContext'
 import { getCustomerDashboard } from '../services/dashboardService'
 import { getMyBookings } from '../services/bookingService'
 import { getMyEnquiries } from '../services/packageService'
-import { getFavorites } from '../services/favoriteService'
-import { formatDate, formatDateTime, formatPrice, humanise, imageUrl } from '../utils/format'
+import { formatDate, formatDateTime, formatPrice, humanise } from '../utils/format'
 
 const listFrom = (response) => {
   const data = response?.data
@@ -21,7 +20,6 @@ function Dashboard() {
   const [stats, setStats] = useState(null)
   const [bookings, setBookings] = useState([])
   const [enquiries, setEnquiries] = useState([])
-  const [favorites, setFavorites] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [sectionErrors, setSectionErrors] = useState([])
@@ -35,7 +33,6 @@ function Dashboard() {
       getCustomerDashboard(),
       getMyBookings({ page: 1 }),
       getMyEnquiries({ page: 1 }),
-      getFavorites(),
     ])
 
     if (results[0].status === 'fulfilled') {
@@ -50,11 +47,6 @@ function Dashboard() {
     else { setBookings([]); errors.push('bookings') }
     if (results[2].status === 'fulfilled') setEnquiries(listFrom(results[2].value))
     else { setEnquiries([]); errors.push('enquiries') }
-    if (results[3].status === 'fulfilled') {
-      const data = results[3].value
-      setFavorites(Array.isArray(data) ? data : data?.results ?? [])
-    } else { setFavorites([]); errors.push('saved destinations') }
-
     setSectionErrors(errors)
     setLoading(false)
   }
@@ -76,7 +68,6 @@ function Dashboard() {
     { icon: '🗺️', label: 'Upcoming Trips', value: stats?.upcoming_trips ?? 0, note: 'Confirmed journeys ahead', to: '/my-bookings?upcoming=true', tone: 'gold' },
     { icon: '⏳', label: 'Pending Bookings', value: stats?.pending_bookings ?? 0, note: 'Waiting for confirmation', to: '/my-bookings?status=pending', tone: 'blue' },
     { icon: '🧭', label: 'Guide Bookings', value: stats?.total_guide_bookings ?? 0, note: 'Your local guide reservations', to: '/my-guide-bookings', tone: 'green' },
-    { icon: '❤️', label: 'Saved Destinations', value: stats?.saved_destinations ?? 0, note: 'Places in your collection', to: '/favorites', tone: 'rose' },
     { icon: '✉️', label: 'My Enquiries', value: stats?.total_enquiries ?? 0, note: 'Questions about your trips', to: '/my-enquiries', tone: 'blue' },
   ]
 
@@ -156,20 +147,6 @@ function Dashboard() {
             ) : <div className="customer-empty-inline">No bookings yet. <Link to="/packages">Browse packages</Link>.</div>}
           </div>
 
-          <div className="customer-dashboard-panel">
-            <div className="customer-panel-heading"><div><p className="section-label">YOUR COLLECTION</p><h2>Saved Destinations</h2></div><Link to="/favorites">View all</Link></div>
-            {loading ? <p className="empty-message">Loading saved places...</p> : favorites.length ? (
-              <div className="customer-saved-grid">
-                {favorites.slice(0, 3).map((favorite) => (
-                  <Link to={`/destinations/${favorite.destination}`} className="customer-saved-card" key={favorite.id}>
-                    {favorite.destination_image ? <img src={imageUrl(favorite.destination_image)} alt={favorite.destination_name} /> : <div className="customer-saved-placeholder">🌿</div>}
-                    <strong>{favorite.destination_name}</strong>
-                    <small>{favorite.destination_location || favorite.destination_state || 'North East India'}</small>
-                  </Link>
-                ))}
-              </div>
-            ) : <div className="customer-empty-inline">You haven't saved any destinations yet. <Link to="/#destinations">Explore places</Link>.</div>}
-          </div>
 
           <div className="customer-dashboard-panel">
             <div className="customer-panel-heading"><div><p className="section-label">STAY CONNECTED</p><h2>Recent Enquiries</h2></div><Link to="/my-enquiries">View all</Link></div>

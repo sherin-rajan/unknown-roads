@@ -26,7 +26,8 @@ from .models import (TravelPackage,
                      BookingStatusHistory,
                      PrivateOption,
                      StartPoint,
-                     StudentProof)
+                     StudentProof,
+                     PackageFavorite)
 from apps.notifications.services import (
     create_notification,
     notify_managers,
@@ -50,6 +51,7 @@ from .serializers import (
     ManagerPrivateOptionSerializer,
     StartPointSerializer,
     DepartureCancelSerializer,
+    PackageFavoriteSerializer,
 )
 from .services import DepartureAlreadyCancelled, cancel_departure
 
@@ -144,6 +146,51 @@ class PublishedPackageDetailView(generics.RetrieveAPIView):
             elif user.profile.role == "customer":
                 queryset = queryset.exclude(group_type="student_group")
         return queryset
+
+class CustomerSavedPackageListView(generics.ListAPIView):
+    permission_classes = [IsCustomer]
+    serializer_class = PackageFavoriteSerializer
+    pagination_class = None
+
+    def get_queryset(self):
+        return (
+            PackageFavorite.objects
+            .filter(user=self.request.user)
+            .select_related("package", "package__main_destination")
+            .prefetch_related("package__categories", "package__departures")
+        )
+
+
+class CustomerPackageSaveView(APIView):
+    permission_classes = [IsCustomer]
+
+    def post(self, request, package_id):
+        package = generics.get_object_or_404(
+            TravelPackage.objects.exclude(group_type="student_group"),
+            pk=package_id,
+            publication_status="published",
+        )
+        favorite, created = PackageFavorite.objects.get_or_create(
+            user=request.user,
+            package=package,
+        )
+        return Response(
+            {"is_saved": True, "favorite_id": favorite.id, "created": created},
+            status=status.HTTP_201_CREATED if created else status.HTTP_200_OK,
+        )
+
+    def delete(self, request, package_id):
+        deleted, _ = PackageFavorite.objects.filter(
+            user=request.user,
+            package_id=package_id,
+        ).delete()
+        if not deleted:
+            return Response(
+                {"detail": "This package was not in your saved list."},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+        return Response({"is_saved": False}, status=status.HTTP_200_OK)
+
 
 class ManagerPackageListCreateView(generics.ListCreateAPIView):
     permission_classes = [IsManager]

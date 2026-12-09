@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import Home from './pages/Home'
 import DestinationDetails from './pages/DestinationDetails'
 import Register from './pages/Register'
@@ -8,7 +8,7 @@ import ManagerDashboard from './pages/ManagerDashboard'
 import TeacherDashboard from './pages/TeacherDashboard'
 import ProtectedRoute from './components/ProtectedRoute'
 import Profile from './pages/Profile'
-import Favorites from './pages/Favorites'
+import SavedPackages from './pages/SavedPackages'
 import ChangePassword from './pages/ChangePassword'
 import Packages from './pages/Packages'
 import PackageDetails from './pages/PackageDetails'
@@ -50,7 +50,8 @@ function App() {
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/my-enquiries" element={<MyEnquiries />} />
       <Route path="/my-guide-bookings" element={<MyGuideBookings />} />
-      <Route path="/favorites" element={<Favorites />} />
+      <Route path="/saved-packages" element={<SavedPackages />} />
+      <Route path="/favorites" element={<Navigate to="/saved-packages" replace />} />
       <Route path="/my-reviews" element={<MyReviews />} />
     </Route>
 

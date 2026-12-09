@@ -13,3 +13,12 @@ export const createEnquiry = (packageId, data) =>
 
 export const getMyEnquiries = (params = {}) =>
   api.get('packages/my-enquiries/', { params })
+
+
+export const getSavedPackages = () => api.get('packages/saved/')
+
+export const savePackage = (packageId) =>
+  api.post(`packages/${packageId}/save/`)
+
+export const unsavePackage = (packageId) =>
+  api.delete(`packages/${packageId}/save/`)

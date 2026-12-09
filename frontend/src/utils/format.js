@@ -1,7 +1,8 @@
 // Small helpers shared by the package and booking pages.
 
-const BACKEND_ORIGIN =
-  import.meta.env.VITE_BACKEND_ORIGIN || 'http://127.0.0.1:8000'
+const BACKEND_ORIGIN = (
+  import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api'
+).replace(/\/api\/?$/, '')
 
 // Turn an image path from the API into a full address.
 export function imageUrl(path, fallback = '') {

@@ -13,6 +13,7 @@ from .models import (
     PrivateOption,
     StartPoint,
     StudentProof,
+    PackageFavorite,
     Guide,
     GuideBooking,
     GuideUnavailable,
@@ -79,6 +80,7 @@ class PackageDepartureAdmin(admin.ModelAdmin):
         "package",
         "start_date",
         "end_date",
+        "booking_deadline",
         "price_per_person",
         "group_size",
         "total_seats",
@@ -214,3 +216,9 @@ class GuideBookingAdmin(admin.ModelAdmin):
     )
     list_filter = ("booking_status", "destination")
     search_fields = ("guide__name", "user__username")
+
+
+@admin.register(PackageFavorite)
+class PackageFavoriteAdmin(admin.ModelAdmin):
+    list_display = ("id", "user", "package", "created_at")
+    search_fields = ("user__username", "package__name")

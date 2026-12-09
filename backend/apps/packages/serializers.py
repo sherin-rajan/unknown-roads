@@ -20,6 +20,7 @@ from .models import (
     BookingStatusHistory,
     PrivateOption,
     StartPoint,
+    PackageFavorite,
 )
 
 
@@ -92,6 +93,7 @@ class PackageDepartureSerializer(serializers.ModelSerializer):
             "pickup_time",
             "icebreaker_venue",
             "private_options",
+            "booking_deadline",
             "booking_closes_on",
             "is_booking_open",
             "guide",
@@ -141,6 +143,7 @@ class TravelPackageListSerializer(serializers.ModelSerializer):
     categories = PackageCategorySerializer(many=True, read_only=True)
     starting_price = serializers.SerializerMethodField()
     next_departure_date = serializers.SerializerMethodField()
+    is_saved = serializers.SerializerMethodField()
 
     def _open_departures(self, obj):
         today = timezone.localdate()
@@ -156,6 +159,13 @@ class TravelPackageListSerializer(serializers.ModelSerializer):
     def get_next_departure_date(self, obj):
         dates = [d.start_date for d in self._open_departures(obj)]
         return min(dates) if dates else None
+
+    def get_is_saved(self, obj):
+        request = self.context.get("request")
+        user = getattr(request, "user", None)
+        if not user or not user.is_authenticated:
+            return False
+        return obj.saved_by.filter(user=user).exists()
 
     def get_starting_price(self, obj):
         prices = []
@@ -193,6 +203,7 @@ class TravelPackageListSerializer(serializers.ModelSerializer):
             "icebreaker_enabled",
             "starting_price",
             "next_departure_date",
+            "is_saved",
         ]
 
 
@@ -359,6 +370,7 @@ class ManagerPackageDepartureSerializer(serializers.ModelSerializer):
             "id",
             "start_date",
             "end_date",
+            "booking_deadline",
             "price_per_person",
             "group_size",
             "group_size_name",
@@ -392,6 +404,15 @@ class ManagerPackageDepartureSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 "End date cannot be earlier than start date."
             )
+
+        booking_deadline = attrs.get(
+            "booking_deadline",
+            self.instance.booking_deadline if self.instance else None,
+        )
+        if booking_deadline and start_date and booking_deadline > start_date:
+            raise serializers.ValidationError({
+                "booking_deadline": "Booking deadline cannot be later than the departure start date."
+            })
 
         group_size = attrs.get(
             "group_size",
@@ -1378,3 +1399,29 @@ class CustomerPackageBookingCancelSerializer(serializers.Serializer):
 
 class DepartureCancelSerializer(serializers.Serializer):
     reason = serializers.CharField(max_length=500)
+
+
+class PackageFavoriteSerializer(serializers.ModelSerializer):
+    package_details = TravelPackageListSerializer(source="package", read_only=True)
+    departures = serializers.SerializerMethodField()
+    package_id = serializers.PrimaryKeyRelatedField(
+        source="package",
+        queryset=TravelPackage.objects.filter(
+            publication_status="published"
+        ).exclude(group_type="student_group"),
+        write_only=True,
+    )
+
+    def get_departures(self, obj):
+        departures = (
+            obj.package.departures
+            .filter(start_date__gt=timezone.localdate())
+            .exclude(availability_status="cancelled")
+            .order_by("start_date")
+        )
+        return PackageDepartureSerializer(departures, many=True).data
+
+    class Meta:
+        model = PackageFavorite
+        fields = ["id", "package_id", "package_details", "departures", "created_at"]
+        read_only_fields = ["id", "created_at"]

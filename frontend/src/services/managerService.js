@@ -74,3 +74,16 @@ export const downloadTeacherProof = async (id) => {
   link.remove()
   URL.revokeObjectURL(blobUrl)
 }
+
+
+export const getManagerPackageDepartures = async (packageId) =>
+  listData((await api.get(`packages/manager/${packageId}/departures/`)).data)
+
+export const saveManagerPackageDeparture = async (packageId, departureId, data) => {
+  const url = `packages/manager/${packageId}/departures/${departureId ? `${departureId}/` : ''}`
+  const response = departureId ? await api.patch(url, data) : await api.post(url, data)
+  return response.data
+}
+
+export const getGroupSizes = async () =>
+  listData((await api.get('packages/group-sizes/')).data)

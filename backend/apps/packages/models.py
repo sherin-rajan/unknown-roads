@@ -322,6 +322,34 @@ class GroupSize(models.Model):
         return f"{self.get_name_display()} - {self.capacity} seats"
 
 
+class PackageFavorite(models.Model):
+    """A customer's saved travel package."""
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="saved_packages",
+    )
+    package = models.ForeignKey(
+        TravelPackage,
+        on_delete=models.CASCADE,
+        related_name="saved_by",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "package"],
+                name="unique_user_saved_package",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.user.username} - {self.package.name}"
+
+
 class PackageDay(models.Model):
 
     STAY_TYPE_CHOICES = [
@@ -433,6 +461,11 @@ class PackageDeparture(models.Model):
 
     start_date = models.DateField()
     end_date = models.DateField()
+    booking_deadline = models.DateField(
+        blank=True,
+        null=True,
+        help_text="Last date customers can book this departure. Leave blank to use the package cutoff days.",
+    )
 
     price_per_person = models.DecimalField(
         max_digits=10,
@@ -505,7 +538,9 @@ class PackageDeparture(models.Model):
 
     @property
     def booking_closes_on(self):
-        """Last day bookings are accepted for this departure."""
+        """Explicit departure deadline, or the existing package cutoff fallback."""
+        if self.booking_deadline:
+            return self.booking_deadline
         return self.start_date - timedelta(days=self.package.booking_cutoff_days)
 
     @property
@@ -518,6 +553,11 @@ class PackageDeparture(models.Model):
         if self.end_date and self.start_date and self.end_date < self.start_date:
             raise ValidationError({
                 "end_date": "End date cannot be earlier than start date."
+            })
+
+        if self.booking_deadline and self.start_date and self.booking_deadline > self.start_date:
+            raise ValidationError({
+                "booking_deadline": "Booking deadline cannot be later than the departure start date."
             })
 
         if self.guide_id and self.start_date and self.end_date:

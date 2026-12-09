@@ -43,9 +43,15 @@ from .views import (
     ManagerPackageDepartureCancelView,
     CustomerStudentProofView,
     ManagerStudentProofView,
+    CustomerSavedPackageListView,
+    CustomerPackageSaveView,
 )
 
 urlpatterns = [
+    # Customer saved packages
+    path("saved/", CustomerSavedPackageListView.as_view(), name="saved-package-list"),
+    path("<int:package_id>/save/", CustomerPackageSaveView.as_view(), name="customer-package-save"),
+
     # Public APIs
     path(
         "categories/",

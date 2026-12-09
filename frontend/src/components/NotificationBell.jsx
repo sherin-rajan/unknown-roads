@@ -85,6 +85,8 @@ function NotificationBell() {
       navigate(user?.role === 'manager' ? `/manager/bookings/${notification.booking}` : `/my-bookings/${notification.booking}`)
     } else if (notification.guide_booking) {
       navigate(user?.role === 'manager' ? '/manager/guides?tab=bookings' : '/my-guide-bookings')
+    } else if (notification.package) {
+      navigate(`/packages/${notification.package}`)
     }
   }
 

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import SavePackageButton from './SavePackageButton'
 import {
   DIFFICULTY_LABELS,
   formatDate,
@@ -12,8 +13,10 @@ function PackageCard({ pkg }) {
   const nextDate = formatDate(pkg.next_departure_date)
 
   return (
-    <Link to={`/packages/${pkg.id}`} className="pk-card">
+    <article className="pk-card">
       <div className="pk-card-image-wrap">
+        <SavePackageButton pkg={pkg} />
+        <Link to={`/packages/${pkg.id}`} className="pk-card-image-link">
         <img
           src={imageUrl(
             pkg.cover_image,
@@ -28,9 +31,10 @@ function PackageCard({ pkg }) {
         {pkg.status === 'upcoming' && (
           <span className="pk-card-soon">Opening soon</span>
         )}
+        </Link>
       </div>
 
-      <div className="pk-card-body">
+      <Link to={`/packages/${pkg.id}`} className="pk-card-body">
         <p className="pk-card-place">{pkg.main_destination_name}</p>
 
         <h3>{pkg.name}</h3>
@@ -65,8 +69,8 @@ function PackageCard({ pkg }) {
 
           {nextDate && <p className="pk-card-date">Next trip: {nextDate}</p>}
         </div>
-      </div>
-    </Link>
+      </Link>
+    </article>
   )
 }
 

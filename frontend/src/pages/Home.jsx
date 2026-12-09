@@ -7,6 +7,7 @@ import Navbar from '../components/Navbar'
 import Hero from '../components/Hero'
 import DestinationFilters from '../components/DestinationFilters'
 import Footer from '../components/Footer'
+import { API_ORIGIN } from '../api/axios'
 import {
   FinalCta,
   FeaturedReviews,
@@ -194,7 +195,7 @@ function Home() {
                   <img
                     src={
                       destination.image
-                        ? `http://127.0.0.1:8000${destination.image}`
+                        ? `${API_ORIGIN}${destination.image}`
                         : 'https://placehold.co/600x400?text=Destination'
                     }
                     alt={destination.name}

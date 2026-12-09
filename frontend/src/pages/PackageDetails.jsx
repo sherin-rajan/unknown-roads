@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import AuthPrompt from '../components/AuthPrompt'
+import SavePackageButton from '../components/SavePackageButton'
 import GuideAvatar from '../components/GuideAvatar'
 import { createEnquiry, getPackageById } from '../services/packageService'
 import {
@@ -66,8 +67,11 @@ function DepartureCard({ departure, pkg, onBook }) {
             <li>Icebreaker meetup at {departure.icebreaker_venue}</li>
           )}
 
-          {departure.is_booking_open && departure.booking_closes_on && (
-            <li>Bookings close {formatDate(departure.booking_closes_on)}</li>
+          {departure.booking_closes_on && (
+            <li>
+              {departure.is_booking_open ? 'Bookings close' : 'Booking closed on'}{' '}
+              {formatDate(departure.booking_closes_on)}
+            </li>
           )}
 
           {isGroup && (
@@ -390,7 +394,10 @@ function PackageDetails() {
             </Link>
 
             <p className="pk-hero-tag">{tripLabel(pkg)}</p>
-            <h1>{pkg.name}</h1>
+            <div className="pk-hero-title-row">
+              <h1>{pkg.name}</h1>
+              <SavePackageButton pkg={pkg} className="pk-save-detail" />
+            </div>
             <p>
               {pkg.main_destination_name} · {pkg.duration_days} days /{' '}
               {pkg.duration_nights} nights

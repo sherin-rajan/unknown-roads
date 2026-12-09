@@ -10,10 +10,14 @@ class NotificationSerializer(serializers.ModelSerializer):
         read_only=True
     )
 
-    package_name = serializers.CharField(
-        source="booking.package.name",
-        read_only=True
-    )
+    package_name = serializers.SerializerMethodField()
+
+    def get_package_name(self, obj):
+        if obj.package_id:
+            return obj.package.name
+        if obj.booking_id:
+            return obj.booking.package.name
+        return None
 
     guide_booking = serializers.IntegerField(
         source="guide_booking_id",
@@ -29,6 +33,8 @@ class NotificationSerializer(serializers.ModelSerializer):
             "notification_type",
             "booking",
             "guide_booking",
+            "package",
+            "departure",
             "booking_reference",
             "package_name",
             "is_read",

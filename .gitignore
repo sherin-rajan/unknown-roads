@@ -1,4 +1,3 @@
-
 # Python virtual environment
 backend/venv/
 
@@ -24,3 +23,9 @@ frontend/dist/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Private uploaded documents
+backend/private_media/
+private_media/
+
+backend/.venv/

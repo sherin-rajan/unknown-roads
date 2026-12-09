@@ -50,7 +50,7 @@ function Navbar() {
           <Link to="/packages">Packages</Link>
           <Link to="/guides">Guides</Link>
           {dashboardPath && <Link to={dashboardPath}>Dashboard</Link>}
-          {user.role === 'customer' && <><Link to="/my-bookings">My Bookings</Link><Link to="/my-reviews">My Reviews</Link><Link to="/favorites">Saved</Link></>}
+          {user.role === 'customer' && <><Link to="/my-bookings">My Bookings</Link><Link to="/my-reviews">My Reviews</Link><Link to="/saved-packages">Saved Packages</Link></>}
         </>}
         <NotificationBell />
         <div className="profile-menu" ref={profileRef}>
