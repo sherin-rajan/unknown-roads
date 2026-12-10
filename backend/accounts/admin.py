@@ -20,4 +20,4 @@ class UserProfileAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         # Keep profiles protected from accidental deletion.
-        return False
+        return request.user.is_superuser

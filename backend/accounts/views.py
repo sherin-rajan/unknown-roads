@@ -1,9 +1,9 @@
-
 from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404
 from django.utils.text import get_valid_filename
 from django.db import transaction
 from django.utils import timezone
+from django.db.models import Count
 
 import mimetypes
 import os
@@ -25,6 +25,7 @@ from .serializers.password import ChangePasswordSerializer
 from apps.packages.models import (
     TravelPackage,
     PackageBooking,
+    PackageDeparture,
     PackageEnquiry,
     Guide,
     GuideBooking,
@@ -182,6 +183,77 @@ def customer_dashboard(request):
 @api_view(["GET"])
 @permission_classes([IsAuthenticated, IsManager])
 def manager_dashboard(request):
+    today = timezone.localdate()
+
+    bookings = PackageBooking.objects.select_related(
+        "package", "user", "departure"
+    )
+
+    # Last six months of booking activity
+    monthly_bookings = []
+
+    for offset in range(5, -1, -1):
+        month = today.month - offset
+        year = today.year
+
+        while month <= 0:
+            month += 12
+            year -= 1
+
+        total = PackageBooking.objects.filter(
+            booked_at__year=year,
+            booked_at__month=month
+        ).count()
+
+        monthly_bookings.append({
+            "month": f"{year}-{month:02d}",
+            "total": total,
+        })
+
+    # Booking status breakdown
+    booking_status_breakdown = list(
+        PackageBooking.objects.values("booking_status")
+        .annotate(total=Count("id"))
+        .order_by("booking_status")
+    )
+
+    # Upcoming departures
+    departures = PackageDeparture.objects.filter(
+        start_date__gte=today
+    ).select_related("package").order_by("start_date")[:5]
+
+    upcoming_departures = []
+
+    for departure in departures:
+        image = ""
+
+        if departure.package.cover_image:
+            image = request.build_absolute_uri(
+                departure.package.cover_image.url
+            )
+
+        upcoming_departures.append({
+            "id": departure.id,
+            "package_id": departure.package_id,
+            "package_name": departure.package.name,
+            "cover_image": image,
+            "start_date": departure.start_date,
+            "end_date": departure.end_date,
+        })
+
+    # Recent bookings
+    recent_bookings = []
+
+    for booking in bookings.order_by("-booked_at")[:5]:
+        recent_bookings.append({
+            "id": booking.id,
+            "package_name": booking.package.name,
+            "customer": booking.user.username,
+            "booking_status": booking.booking_status,
+            "departure_start_date": booking.departure.start_date,
+            "booked_at": booking.booked_at,
+        })
+
     return Response({
         "total_packages": TravelPackage.objects.count(),
 
@@ -200,6 +272,15 @@ def manager_dashboard(request):
         ).count(),
 
         "total_guides": Guide.objects.count(),
+
+        "pending_teacher_applications": TeacherApplication.objects.filter(
+            status="pending"
+        ).count(),
+
+        "monthly_bookings": monthly_bookings,
+        "booking_status_breakdown": booking_status_breakdown,
+        "upcoming_departures": upcoming_departures,
+        "recent_bookings": recent_bookings,
     })
 
 

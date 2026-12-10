@@ -124,7 +124,8 @@ class TravelPackage(models.Model):
     group_type = models.CharField(
         max_length=20,
         choices=GROUP_TYPE_CHOICES,
-        blank=True
+        blank=True,
+        default=""
     )
 
     # Kept temporarily to preserve existing package records.

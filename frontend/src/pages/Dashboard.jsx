@@ -8,6 +8,8 @@ import { getCustomerDashboard } from '../services/dashboardService'
 import { getMyBookings } from '../services/bookingService'
 import { getMyEnquiries } from '../services/packageService'
 import { formatDate, formatDateTime, formatPrice, humanise } from '../utils/format'
+import { getPackages } from '../services/packageService'
+import PackageCard from '../components/PackageCard'
 
 const listFrom = (response) => {
   const data = response?.data
@@ -23,6 +25,8 @@ function Dashboard() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [sectionErrors, setSectionErrors] = useState([])
+  const [recommendedPackages, setRecommendedPackages] = useState([])
+  const [packagesLoading, setPackagesLoading] = useState(true)
 
   const loadDashboard = async () => {
     setLoading(true)
@@ -53,6 +57,40 @@ function Dashboard() {
 
   useEffect(() => {
     loadDashboard()
+  }, [])
+
+  useEffect(() => {
+    let active = true
+
+    const loadRecommendedPackages = async () => {
+      try {
+        const response = await getPackages({ page: 1 })
+        const data = response.data
+
+        const items = Array.isArray(data)
+          ? data
+          : data?.results ?? []
+
+        const availablePackages = items.filter(
+          (pkg) => pkg.publication_status === 'published'
+            && pkg.group_type !== 'student_group'
+        )
+
+        if (active) {
+          setRecommendedPackages(availablePackages.slice(0, 3))
+        }
+      } catch (err) {
+        console.error('Unable to load recommended packages:', err)
+      } finally {
+        if (active) setPackagesLoading(false)
+      }
+    }
+
+    loadRecommendedPackages()
+
+    return () => {
+      active = false
+    }
   }, [])
 
   const upcomingBooking = useMemo(() => {
@@ -163,6 +201,30 @@ function Dashboard() {
           </div>
         </section>
 
+      <section className="customer-recommended-packages">
+        <div className="customer-panel-heading">
+          <div>
+            <p className="section-label">FIND YOUR NEXT ADVENTURE</p>
+            <h2>Recommended Packages</h2>
+          </div>
+
+          <Link to="/packages">View all →</Link>
+        </div>
+
+        {packagesLoading ? (
+          <p className="empty-message">Loading packages...</p>
+        ) : recommendedPackages.length ? (
+          <div className="customer-recommended-grid">
+            {recommendedPackages.map((pkg) => (
+              <PackageCard key={pkg.id} pkg={pkg} />
+            ))}
+          </div>
+        ) : (
+          <p className="empty-message">
+            No packages available at the moment.
+          </p>
+        )}
+      </section>
         {sectionErrors.length > 0 && <p className="customer-section-warning">Some dashboard activity could not be loaded ({sectionErrors.join(', ')}). You can still open the corresponding pages from the links above.</p>}
 
         <section className="customer-dashboard-footer-cta">

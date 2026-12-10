@@ -14,9 +14,51 @@ function ManagerPackageForm() {
   return <div className="app"><Navbar/><main className="manager-page manager-form-page"><Link className="manager-back-link" to="/manager/packages">← Back to Packages</Link><h1>{edit?'Edit Package':'Add New Package'}</h1>{loading?<p>Loading...</p>:<form className="manager-form" onSubmit={submit}>
     <label>Package Name<input name="name" value={form.name} onChange={change} required maxLength="200"/></label>
     <label>Description<textarea name="description" value={form.description} onChange={change} rows="5" required/></label>
-    <div className="manager-form-grid"><label>Main Destination<select name="main_destination" value={form.main_destination} onChange={change} required><option value="">Select destination</option>{destinations.map(d=><option key={d.id} value={d.id}>{d.name}</option>)}</select></label><label>Trip Mode<select name="trip_mode" value={form.trip_mode} onChange={change}><option value="private">Private</option><option value="group">Group</option></select></label>
-    {form.trip_mode==='group'&&<label>Group Type<select name="group_type" value={form.group_type} onChange={change}><option value="">Select group type</option><option value="open_group">Open Group</option><option value="student_group">Student Group</option></select></label>}
-    <label>Duration (days)<input type="number" min="1" name="duration_days" value={form.duration_days} onChange={change} required/></label><label>Duration (nights)<input type="number" min="0" name="duration_nights" value={form.duration_nights} onChange={change} required/></label><label>Package Status<select name="status" value={form.status} onChange={change}><option value="upcoming">Upcoming</option><option value="scheduled">Scheduled</option><option value="closed">Closed</option></select></label><label>Publication<select name="publication_status" value={form.publication_status} onChange={change}><option value="draft">Draft</option><option value="published">Published</option></select></label><label>Cancellation days before<input type="number" min="1" name="cancellation_days_before" value={form.cancellation_days_before} onChange={change}/></label><label>Default booking cutoff days (when no departure date is set)<input type="number" min="0" name="booking_cutoff_days" value={form.booking_cutoff_days} onChange={change}/></label><label>Minimum travellers<input type="number" min="1" name="min_travellers" value={form.min_travellers} onChange={change}/></label><label>Cover Image<input type="file" name="cover_image" accept="image/*" onChange={e=>setForm(v=>({...v,cover_image:e.target.files[0]||null}))}/></label><label>Difficulty<select name="difficulty" value={form.difficulty} onChange={change}><option value="">Not specified</option><option value="easy">Easy</option><option value="moderate">Moderate</option><option value="challenging">Challenging</option></select></label></div>
+    <div className="manager-form-grid"><label>Main Destination<select name="main_destination" value={form.main_destination} onChange={change} required><option value="">Select destination</option>{destinations.map(d=><option key={d.id} value={d.id}>{d.name}</option>)}</select></label>
+      <label>
+        Trip Mode
+        <select
+          name="trip_mode"
+          value={form.trip_mode}
+          onChange={(e) => {
+            const tripMode = e.target.value
+
+            setForm(v => ({
+              ...v,
+              trip_mode: tripMode,
+              group_type: tripMode === 'group' ? v.group_type : ''
+            }))
+          }}
+        >
+          <option value="private">Private</option>
+          <option value="group">Group</option>
+        </select>
+      </label>
+      {form.trip_mode === 'group' && (
+        <label>
+          Group Type
+          <select
+            name="group_type"
+            value={form.group_type}
+            onChange={change}
+            required
+          >
+            <option value="">Select group type</option>
+            <option value="open_group">Open Group</option>
+            <option value="student_group">Student Group</option>
+          </select>
+        </label>
+      )}
+      <label>Duration (days)<input type="number" min="1" name="duration_days" value={form.duration_days} onChange={change} required/></label>
+      <label>Duration (nights)<input type="number" min="0" name="duration_nights" value={form.duration_nights} onChange={change} required/></label>
+      <label>Package Status<select name="status" value={form.status} onChange={change}><option value="upcoming">Upcoming</option><option value="scheduled">Scheduled</option><option value="closed">Closed</option></select></label>
+      <label>Publication<select name="publication_status" value={form.publication_status} onChange={change}><option value="draft">Draft</option><option value="published">Published</option></select></label>
+      <label>Cancellation days before<input type="number" min="1" name="cancellation_days_before" value={form.cancellation_days_before} onChange={change}/></label>
+      <label>Booking Cutoff (days before departure)<input type="number" min="0" name="booking_cutoff_days" value={form.booking_cutoff_days} onChange={change}/></label>
+      <label>Minimum travellers<input type="number" min="1" name="min_travellers" value={form.min_travellers} onChange={change}/></label>
+      <label>Cover Image<input type="file" name="cover_image" accept="image/*" onChange={e=>setForm(v=>({...v,cover_image:e.target.files[0]||null}))}/></label>
+      <label>Difficulty<select name="difficulty" value={form.difficulty} onChange={change}><option value="">Not specified</option><option value="easy">Easy</option><option value="moderate">Moderate</option><option value="challenging">Challenging</option></select></label>
+    </div>
     <fieldset><legend>Package Categories</legend><div className="manager-checkboxes">{categories.map(c=><label key={c.id}><input type="checkbox" checked={form.category_ids.includes(c.id)} onChange={()=>toggleCategory(c.id)}/>{c.name}</label>)}</div></fieldset>
     <label>Highlights (one per line)<textarea name="highlights" value={form.highlights} onChange={change}/></label><label>Inclusions (one per line)<textarea name="inclusions" value={form.inclusions} onChange={change}/></label><label>Exclusions (one per line)<textarea name="exclusions" value={form.exclusions} onChange={change}/></label>
     {error&&<p className="manager-error">{error}</p>}<div className="manager-form-actions"><button className="manager-primary-button" disabled={saving}>{saving?'Saving...':'Save Package'}</button><Link className="manager-secondary-button" to="/manager/packages">Cancel</Link></div>

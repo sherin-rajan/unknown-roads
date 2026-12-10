@@ -7,6 +7,7 @@ import AuthPrompt from '../components/AuthPrompt'
 import SavePackageButton from '../components/SavePackageButton'
 import GuideAvatar from '../components/GuideAvatar'
 import { createEnquiry, getPackageById } from '../services/packageService'
+import { getPackageReviews } from '../services/reviewService'
 import {
   DIFFICULTY_LABELS,
   STAY_TYPE_LABELS,
