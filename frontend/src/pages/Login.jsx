@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
@@ -34,11 +33,7 @@ function Login() {
 
       const dashboardPath = getDashboardPath(currentUser.role)
 
-      // Admins land on the public site; other roles can return to the
-      // protected page they originally requested.
-      const destination = currentUser.role === 'admin'
-        ? '/'
-        : (location.state?.from || dashboardPath)
+      const destination = getDashboardPath(currentUser.role)
 
       navigate(destination, { replace: true })
 

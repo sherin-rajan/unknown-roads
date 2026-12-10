@@ -1,4 +1,3 @@
-
 /* ========================================
    GLOBAL APP LAYOUT
 ======================================== */
@@ -69,6 +68,29 @@
 .nav-links .nav-button:hover {
   background-color: #153e37;
   color: #ffffff;
+}
+
+
+.nav-links a {
+  position: relative;
+  text-decoration: none;
+}
+
+/* Active page underline */
+.nav-links a.active {
+  color: #527b5b;
+  font-weight: 600;
+}
+
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 100%;
+  height: 2px;
+  background: #527b5b;
+  border-radius: 2px;
 }
 
 /* ========================================
@@ -791,349 +813,6 @@
   .dashboard-welcome h1 {
     font-size: 1.7rem;
   }
-}
-
-
-/* =====================================
-   UNKNOWN ROADS - NATURE PROFILE DESIGN
-===================================== */
-
-.profile-page {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 55px 5% 80px;
-  min-height: 80vh;
-  color: #263b30;
-}
-
-/* Profile heading */
-
-.profile-heading {
-  margin-bottom: 30px;
-}
-
-.profile-heading .section-label {
-  color: #718b70;
-  letter-spacing: 2px;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.profile-heading h1 {
-  font-family: Georgia, serif;
-  font-size: 2.6rem;
-  color: #294b36;
-  margin: 10px 0;
-}
-
-.profile-heading > p:last-child {
-  color: #788278;
-  font-size: 0.95rem;
-}
-
-/* Main profile card */
-
-.profile-view,
-.profile-form {
-  background: #fffefa;
-  border: 1px solid #e6e9df;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 12px 35px rgba(43, 68, 48, 0.07);
-}
-
-/* Profile top section */
-
-.profile-view-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 35px;
-  background: linear-gradient(120deg, #e8efe5, #f5f4e9);
-  border-bottom: 1px solid #e0e7dc;
-}
-
-.profile-view-header > div {
-  position: relative;
-  padding-left: 85px;
-}
-
-.profile-view-header > div::before {
-  content: "🌿";
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 65px;
-  height: 65px;
-  border-radius: 50%;
-  background: #d3e2d0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.8rem;
-}
-
-.profile-view-header h2 {
-  color: #294b36;
-  font-family: Georgia, serif;
-  font-size: 1.65rem;
-  margin: 5px 0 8px;
-}
-
-.profile-view-header p {
-  color: #758475;
-  font-size: 0.9rem;
-  margin: 0;
-}
-
-.profile-view-header button {
-  padding: 12px 23px;
-  background: #355d42;
-  color: #fff;
-  border: none;
-  border-radius: 30px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.25s ease;
-}
-
-.profile-view-header button:hover {
-  background: #24452f;
-  transform: translateY(-2px);
-}
-
-/* Information sections */
-
-.profile-information {
-  padding: 30px 35px;
-  border-bottom: 1px solid #edf0e9;
-}
-
-.profile-information h3 {
-  color: #355d42;
-  font-family: Georgia, serif;
-  font-size: 1.25rem;
-  margin: 0 0 25px;
-}
-
-.profile-info-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 25px 35px;
-}
-
-.profile-info-grid > div {
-  padding: 15px 18px;
-  background: #f7f8f2;
-  border-radius: 10px;
-  border-left: 3px solid #a5bb9c;
-}
-
-.profile-info-grid span {
-  color: #829080;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.7px;
-}
-
-.profile-info-grid p {
-  color: #344a38;
-  font-size: 0.98rem;
-  font-weight: 600;
-  margin: 8px 0 0;
-  overflow-wrap: anywhere;
-}
-
-/* Preferred categories */
-
-.profile-category-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 15px;
-}
-
-.profile-category-display {
-  display: inline-block;
-  padding: 10px 18px;
-  background: #eaf1e6;
-  color: #426348;
-  border: 1px solid #dbe7d5;
-  border-radius: 25px;
-  font-size: 0.88rem;
-  font-weight: 600;
-}
-
-.profile-no-preferences {
-  color: #899187;
-  font-size: 0.92rem;
-}
-
-/* Back link */
-
-.profile-back-link {
-  display: inline-block;
-  margin: 25px 35px 30px;
-  color: #426348;
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.profile-back-link:hover {
-  color: #24452f;
-  text-decoration: underline;
-}
-
-/* Edit form */
-
-.profile-form {
-  padding: 35px;
-}
-
-.profile-form-header {
-  padding-bottom: 22px;
-  margin-bottom: 28px;
-  border-bottom: 1px solid #e8ece3;
-}
-
-.profile-form-header h2 {
-  color: #294b36;
-  font-family: Georgia, serif;
-  font-size: 1.5rem;
-  margin: 0 0 8px;
-}
-
-.profile-form-header p {
-  color: #829080;
-  margin: 0;
-  font-size: 0.92rem;
-}
-
-.profile-form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px 25px;
-}
-
-.profile-field {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  margin-bottom: 22px;
-}
-
-.profile-field label {
-  color: #405a45;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.profile-field input:not([type="checkbox"]) {
-  width: 100%;
-  padding: 13px 15px;
-  border: 1px solid #dce3d8;
-  border-radius: 9px;
-  background: #fafbf7;
-  color: #344a38;
-  font-size: 0.94rem;
-  outline: none;
-  transition: 0.2s ease;
-}
-
-.profile-field input:focus {
-  border-color: #739575;
-  box-shadow: 0 0 0 3px rgba(115, 149, 117, 0.12);
-}
-
-.profile-field input:disabled {
-  background: #edf0e9;
-  color: #899187;
-}
-
-.profile-field small {
-  color: #899187;
-  font-size: 0.8rem;
-}
-
-/* Category selection */
-
-.profile-categories {
-  margin-top: 10px;
-}
-
-.profile-categories > p {
-  color: #899187;
-  font-size: 0.9rem;
-  margin: 0;
-}
-
-.profile-category-option {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 11px 16px;
-  border: 1px solid #dce6d7;
-  border-radius: 25px;
-  background: #f7f9f3;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.profile-category-option:hover {
-  background: #eaf1e6;
-  border-color: #9ab294;
-}
-
-.profile-category-option input {
-  accent-color: #426348;
-  cursor: pointer;
-}
-
-.profile-category-option span {
-  color: #426348;
-  font-size: 0.88rem;
-}
-
-/* Buttons */
-
-.profile-actions {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-top: 25px;
-}
-
-.profile-actions button {
-  padding: 13px 27px;
-  background: #355d42;
-  color: white;
-  border: none;
-  border-radius: 30px;
-  font-size: 0.92rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.profile-actions button:hover {
-  background: #24452f;
-}
-
-.profile-actions button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.profile-actions .profile-cancel-button {
-  background: #edf0e9;
-  color: #49604b;
-}
-
-.profile-actions .profile-cancel-button:hover {
-  background: #dfe7da;
 }
 
 /* Feedback messages */
@@ -2143,5 +1822,93 @@
 @media (max-width: 550px) {
   .customer-recommended-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+
+/* Account Type Dropdown */
+#account_type {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 8px 0 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #333;
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#account_type:focus {
+  border-color: #387a50;
+  box-shadow: 0 0 0 3px rgba(56, 122, 80, 0.12);
+}
+
+/* Teacher Registration Section */
+.teacher-registration-fields {
+  margin: 10px 0 22px;
+  padding: 20px;
+  background-color: #f5f8f4;
+  border: 1px solid #dce8dc;
+  border-radius: 10px;
+}
+
+.teacher-registration-fields h2 {
+  margin: 0 0 8px;
+  color: #285b3b;
+  font-size: 20px;
+}
+
+.teacher-registration-fields p {
+  margin: 0 0 18px;
+  color: #647268;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.teacher-registration-fields label {
+  display: block;
+  margin: 14px 0 7px;
+  color: #333;
+  font-weight: 500;
+}
+
+.teacher-registration-fields input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.teacher-registration-fields input[type="file"] {
+  padding: 10px;
+  background-color: #fff;
+  border: 1px dashed #a8bca9;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.teacher-registration-fields input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #e3eee3;
+  color: #285b3b;
+  cursor: pointer;
+}
+
+.teacher-registration-fields input[type="file"]::file-selector-button:hover {
+  background-color: #d3e5d4;
+}
+
+@media (max-width: 600px) {
+  .teacher-registration-fields {
+    padding: 15px;
+  }
+
+  .teacher-registration-fields h2 {
+    font-size: 18px;
   }
 }

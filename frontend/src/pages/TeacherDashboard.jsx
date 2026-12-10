@@ -92,9 +92,6 @@ function TeacherDashboard() {
                 <Link to="/profile" className="dashboard-card">
                   <h2>Institute & Account Profile</h2><p>View and update your contact information.</p>
                 </Link>
-                <Link to="/change-password" className="dashboard-card">
-                  <h2>Change Password</h2><p>Keep your institute account secure.</p>
-                </Link>
               </div>
             </section>
           </>

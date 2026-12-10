@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import Navbar from '../components/Navbar'
-import { changePassword } from '../services/passwordService'
-import { useAuth } from '../context/AuthContext'
-import { getDashboardPath } from '../utils/roleRoutes'
+import Navbar from '../../components/Navbar'
+import { changePassword } from '../../services/passwordService'
+import { useAuth } from '../../context/AuthContext'
+import { getDashboardPath } from '../../utils/roleRoutes'
+import './ChangePassword.css'
 
 function ChangePassword() {
     const navigate = useNavigate()

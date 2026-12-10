@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import Navbar from '../components/Navbar'
-import { getManagerDashboard } from '../services/dashboardService'
-import { imageUrl, formatDate } from '../utils/format'
+import Navbar from '../../components/Navbar'
+import { getManagerDashboard } from '../../services/dashboardService'
+import { imageUrl, formatDate } from '../../utils/format'
+import './ManagerDashboard.css'
 
 function ManagerDashboard() {
   const [stats, setStats] = useState(null)
@@ -72,6 +73,46 @@ function ManagerDashboard() {
     },
   ]
 
+const managementCards = [
+  {
+    icon: '🧭',
+    title: 'Manage Packages',
+    description: 'Create, update and manage travel packages.',
+    to: '/manager/packages',
+  },
+  {
+    icon: '🧳',
+    title: 'Manage Bookings',
+    description: 'View customer reservations and update booking status.',
+    to: '/manager/bookings',
+  },
+  {
+    icon: '⭐',
+    title: 'Customer Reviews',
+    description: 'View and manage customer feedback and ratings.',
+    to: '/manager/reviews',
+  },
+  {
+    icon: '✉️',
+    title: 'Enquiries',
+    description: 'View and respond to customer enquiries.',
+    to: '/manager/enquiries',
+  },
+  {
+    icon: '🧑‍✈️',
+    title: 'Manage Guides',
+    description: 'Add, update and manage tour guides.',
+    to: '/manager/guides',
+  },
+  {
+    icon: '🎓',
+    title: 'Teacher Verification',
+    description: 'Review and approve teacher applications.',
+    to: '/manager/teacher-applications',
+  },
+]
+
+
   const monthly = stats?.monthly_bookings || []
   const maxBookings = Math.max(
     ...monthly.map(item => item.total),
@@ -135,6 +176,41 @@ function ManagerDashboard() {
                 </Link>
               ))}
             </section>
+
+
+            {/* Management shortcuts */}
+            <section className="manager-management-section">
+              <div className="manager-section-heading">
+                <div>
+                  <h2>Management</h2>
+                  <p>Access and manage all your travel operations.</p>
+                </div>
+              </div>
+
+              <div className="manager-management-grid">
+                {managementCards.map(card => (
+                  <Link
+                    to={card.to}
+                    key={card.title}
+                    className="manager-management-card"
+                  >
+                    <div className="manager-management-icon">
+                      {card.icon}
+                    </div>
+
+                    <div className="manager-management-content">
+                      <h3>{card.title}</h3>
+                      <p>{card.description}</p>
+                    </div>
+
+                    <span className="manager-management-arrow">
+                      →
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+
 
             {/* Analytics */}
             <section className="manager-analytics-grid">
